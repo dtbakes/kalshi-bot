@@ -92,6 +92,7 @@ class FairValue:
     books: int  # how many bookmakers went into the estimate
     max_shift: float = 0.0  # biggest line adjustment used, in points (0 = exact line)
     by_book: dict[str, float] = field(default_factory=dict)
+    book_lines: list[float] = field(default_factory=list)  # the books' own lines (spread/total)
 
 
 def _two_way(market: dict) -> list[dict] | None:
@@ -99,11 +100,22 @@ def _two_way(market: dict) -> list[dict] | None:
     return outcomes if len(outcomes) >= 2 else None
 
 
+def crosses_key_number(a: float, b: float, key_numbers: tuple[int, ...]) -> bool:
+    """True if a final margin equal to a key number would land between the two lines.
+    Moving -2.5 to -3.5 crosses 3; moving -3.5 to -4.5 doesn't."""
+    lo, hi = sorted((a, b))
+    return any(lo < k < hi or (lo < k == hi) for k in key_numbers)
+
+
 def book_probability(book: dict, kind: str, *, team: str | None, line: float | None,
-                     sd: float, max_shift: float) -> tuple[float, float] | None:
+                     sd: float, max_shift: float,
+                     key_numbers: tuple[int, ...] = ()) -> tuple[float, float, float | None] | None:
     """One bookmaker's fair probability for a Kalshi-style question, plus how far the line
-    had to be moved. kind: 'winner' (team wins), 'spread' (team wins by more than line),
-    'total' (combined points over line). None if this book doesn't offer it."""
+    had to be moved, plus the book's own line. kind: 'winner' (team wins), 'spread' (team
+    wins by more than line), 'total' (combined points over line). None if this book doesn't
+    offer it, its line is too far from Kalshi's, or (spreads) moving it would cross a key
+    number like 3 or 7 in the NFL, where a bell curve badly underestimates how often
+    games land exactly on that margin."""
     key = {"winner": "h2h", "spread": "spreads", "total": "totals"}[kind]
     market = next((m for m in book.get("markets", []) if m.get("key") == key), None)
     outcomes = _two_way(market) if market else None
@@ -113,7 +125,7 @@ def book_probability(book: dict, kind: str, *, team: str | None, line: float | N
     by_name = {o["name"]: (o, p) for o, p in zip(outcomes, fair)}
 
     if kind == "winner":
-        return (by_name[team][1], 0.0) if team in by_name else None
+        return (by_name[team][1], 0.0, None) if team in by_name else None
 
     if kind == "spread":
         if team not in by_name or by_name[team][0].get("point") is None:
@@ -128,26 +140,33 @@ def book_probability(book: dict, kind: str, *, team: str | None, line: float | N
 
     shift = abs(line - book_line)
     if shift < 1e-9:
-        return prob, 0.0
+        return prob, 0.0, book_line
     if shift > max_shift:
         return None
-    return shift_line(prob, book_line, line, sd), shift
+    if kind == "spread" and crosses_key_number(book_line, line, key_numbers):
+        return None
+    return shift_line(prob, book_line, line, sd), shift, book_line
 
 
 def fair_value(game: dict, kind: str, *, team: str | None = None, line: float | None = None,
-               sd: float = 13.0, max_shift: float = 1.5, min_books: int = 2) -> FairValue | None:
+               sd: float = 13.0, max_shift: float = 1.5, min_books: int = 2,
+               key_numbers: tuple[int, ...] = ()) -> FairValue | None:
     """Median fair probability across bookmakers. None if fewer than `min_books` offer it
     (at or near the Kalshi line)."""
     by_book: dict[str, float] = {}
-    shifts = []
+    shifts, lines = [], []
     for book in game.get("bookmakers", []):
-        result = book_probability(book, kind, team=team, line=line, sd=sd, max_shift=max_shift)
+        result = book_probability(book, kind, team=team, line=line, sd=sd, max_shift=max_shift,
+                                  key_numbers=key_numbers)
         if result:
             by_book[book.get("title") or book.get("key", "?")] = result[0]
             shifts.append(result[1])
+            if result[2] is not None:
+                lines.append(result[2])
     if len(by_book) < min_books:
         return None
-    return FairValue(statistics.median(by_book.values()), len(by_book), max(shifts), by_book)
+    return FairValue(statistics.median(by_book.values()), len(by_book), max(shifts), by_book,
+                     sorted(set(lines)))
 
 
 def commence_time(game: dict) -> datetime | None:

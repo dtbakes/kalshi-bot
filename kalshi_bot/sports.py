@@ -31,6 +31,7 @@ class League:
     margin_sd: float  # typical spread between final margin and the closing spread, in points
     total_sd: float  # same for the combined score vs the closing total
     max_shift: float  # furthest we'll move a sportsbook line to match Kalshi's line
+    key_numbers: tuple[int, ...] = ()  # common final margins a spread line must not be moved across
 
     @property
     def table(self) -> TeamTable | None:
@@ -44,7 +45,7 @@ LEAGUES = {
                   margin_sd=12.0, total_sd=18.0, max_shift=2.0),
     "nfl": League("nfl", "NFL", "americanfootball_nfl",
                   {"KXNFLGAME": "winner", "KXNFLSPREAD": "spread", "KXNFLTOTAL": "total"},
-                  margin_sd=13.5, total_sd=13.5, max_shift=1.0),
+                  margin_sd=13.5, total_sd=13.5, max_shift=1.0, key_numbers=(3, 7)),
     # College: softer lines but thinner Kalshi books. Series tickers not yet checked against
     # live data; the run prints how many markets each series returned.
     "ncaab": League("ncaab", "NCAA basketball", "basketball_ncaab",
@@ -52,7 +53,7 @@ LEAGUES = {
                     margin_sd=11.0, total_sd=16.0, max_shift=1.5),
     "ncaaf": League("ncaaf", "NCAA football", "americanfootball_ncaaf",
                     {"KXNCAAFGAME": "winner", "KXNCAAFSPREAD": "spread", "KXNCAAFTOTAL": "total"},
-                    margin_sd=15.5, total_sd=16.0, max_shift=1.0),
+                    margin_sd=15.5, total_sd=16.0, max_shift=1.0, key_numbers=(3, 7)),
 }
 
 _TICKER = re.compile(
@@ -186,6 +187,16 @@ class Edge:
         return odds.commence_time(self.game)
 
     @property
+    def book_lines(self) -> str:
+        """The sportsbooks' own line, e.g. "New York Giants -2.5" or "total 220.5"."""
+        lines = self.fair.book_lines
+        if not lines:
+            return ""
+        if self.sm.kind == "spread":
+            return f"{self.team} " + " / ".join(f"{-x:+g}" for x in lines)
+        return "total " + " / ".join(f"{x:g}" for x in lines)
+
+    @property
     def bet(self) -> str:
         """What you're actually betting on, in sportsbook terms."""
         other = next((t for t in (self.game["away_team"], self.game["home_team"]) if t != self.team), "")
@@ -200,10 +211,12 @@ class Edge:
 
 
 def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
-               leagues: list[League], *, min_books: int = 2,
-               stats: Counter | None = None) -> list[Edge]:
+               leagues: list[League], *, min_books: int = 2, max_days: float | None = None,
+               now: datetime | None = None, stats: Counter | None = None) -> list[Edge]:
     """Every Kalshi side with a sportsbook fair price, best edge first (including negative
-    edges, so callers can show near misses)."""
+    edges, so callers can show near misses). Pass every game the odds feed returned, with
+    `max_days`: games that already started or start later are skipped here, with the reason."""
+    now = now or datetime.now(timezone.utc)
     stats = stats if stats is not None else Counter()
     groups: dict[tuple, list[SportsMarket]] = defaultdict(list)
     for m in markets:
@@ -215,12 +228,26 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
         else:
             stats["not a winner/spread/total market we can read"] += 1
 
+    def skip_reason(group: list[SportsMarket], game: dict | None) -> str | None:
+        start = odds.commence_time(game) if game else None
+        if start and start <= now:
+            return "game already started"
+        if max_days is not None:
+            too_far = (start > now + timedelta(days=max_days) if start else
+                       group[0].game_date > (now + timedelta(days=max_days)).astimezone(EASTERN).date())
+            if too_far:
+                return f"game more than {max_days:g} days out (--days)"
+        if not game:
+            return "no sportsbook odds for this game (not posted yet, or team names didn't match)"
+        return None
+
     edges: list[Edge] = []
     for group in groups.values():
         league = group[0].league
         game = match_game(group, games_by_league.get(league.key, []))
-        if not game:
-            stats["no matching upcoming sportsbook game (started, too far out, or name mismatch)"] += len(group)
+        reason = skip_reason(group, game)
+        if reason:
+            stats[reason] += len(group)
             continue
         for sm in group:
             team = market_team(sm, game) if sm.kind != "total" else None
@@ -229,9 +256,11 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
                 continue
             sd = league.total_sd if sm.kind == "total" else league.margin_sd
             fair = odds.fair_value(game, sm.kind, team=team, line=sm.line, sd=sd,
-                                   max_shift=league.max_shift, min_books=min_books)
+                                   max_shift=league.max_shift, min_books=min_books,
+                                   key_numbers=league.key_numbers)
             if not fair:
-                stats[f"fewer than {min_books} sportsbooks at or near Kalshi's line"] += 1
+                stats[f"fewer than {min_books} sportsbooks at or near Kalshi's line "
+                      f"(Kalshi lists many alternate lines)"] += 1
                 continue
             m = sm.market
             no_ask = m.no_ask or (round(1 - m.yes_bid, 2) if m.yes_bid else None)

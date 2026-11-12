@@ -168,8 +168,8 @@ def test_sample_finds_value_and_explains_skips(sample):
     markets, games, books = sample
     stats = Counter()
     edges = sports.find_edges(markets, games, [NBA, NFL], stats=stats)
-    assert stats["no matching upcoming sportsbook game (started, too far out, or name mismatch)"] == 1
-    assert stats["fewer than 2 sportsbooks at or near Kalshi's line"] == 1  # NFL spread 2 pts off
+    assert stats["no sportsbook odds for this game (not posted yet, or team names didn't match)"] == 1
+    assert stats["fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)"] == 1
     picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get, stats=stats)
     by_ticker = {p.edge.sm.market.ticker.split("-")[-1]: p for p in picks}
     assert set(by_ticker) == {"DEN", "221"}
@@ -255,3 +255,26 @@ def test_college_games_match_by_name():
     game = sports.match_game(group, games)
     assert game["home_team"] == "Duke Blue Devils"
     assert sports.market_team(group[1], game) == "Army Knights"
+
+
+def test_nfl_spreads_never_move_across_3_or_7():
+    assert odds.crosses_key_number(2.5, 3.5, (3, 7))
+    assert odds.crosses_key_number(7.5, 6.5, (3, 7))
+    assert not odds.crosses_key_number(3.5, 4.5, (3, 7))
+    game = {"bookmakers": [_book(b, "New York Giants", "Washington Commanders", (-140, 120), 2.5, 44.5)
+                           for b in "ABC"]}
+    kw = dict(team="New York Giants", sd=13.5, max_shift=1.0, key_numbers=(3, 7))
+    assert odds.fair_value(game, "spread", line=3.5, **kw) is None  # -2.5 -> -3.5 crosses 3
+    ok = odds.fair_value(game, "spread", line=1.5, **kw)  # -2.5 -> -1.5 is fine
+    assert ok and ok.book_lines == [2.5] and ok.max_shift == 1.0
+
+
+def test_skip_reasons_say_started_or_too_far(sample):
+    markets, games, books = sample
+    now = datetime.now(timezone.utc)
+    stats = Counter()
+    sports.find_edges(markets, games, [NBA, NFL], max_days=1, stats=stats)
+    assert stats["game more than 1 days out (--days)"] == 2  # both NFL markets, game in 50h
+    later = Counter()
+    sports.find_edges(markets, games, [NBA, NFL], now=now + timedelta(hours=7), stats=later)
+    assert later["game already started"] == 3  # the three Denver markets

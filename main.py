@@ -110,7 +110,8 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
     e, s = pick.edge, pick.sizing
     m = e.sm.market
     fair_src = f"median of {e.fair.books} sportsbooks, " + (
-        "exact line" if e.fair.max_shift == 0 else f"lines moved up to {e.fair.max_shift:g} points to match Kalshi")
+        "exact line" if e.fair.max_shift == 0 else
+        f"books have {e.book_lines}, moved up to {e.fair.max_shift:g} pt to Kalshi's line")
     book = "order book checked" if pick.liquidity_known else "order book not checked; confirm the price"
     return "\n".join([
         f"{i}. {e.sm.league.name}  ·  {e.matchup}  ·  {_et(e.starts)}",
@@ -154,11 +155,12 @@ def run_sports(args: argparse.Namespace) -> int:
             except odds.OddsAPIError as e:
                 print(f"  {league.name}: {e}")
                 continue
-            games_by_league[league.key] = [g for g in odds.upcoming(games) if sports.in_window(g, args.days)]
+            games_by_league[league.key] = games
+            soon = [g for g in odds.upcoming(games) if sports.in_window(g, args.days)]
             note = "from cache, no credits used" if remaining == "cached" else f"{remaining} credits left this month"
-            print(f"  {league.name}: {len(games_by_league[league.key])} games in the next {args.days:g} days "
+            print(f"  {league.name}: {len(soon)} games in the next {args.days:g} days "
                   f"from the sportsbooks ({note})")
-            if not games_by_league[league.key]:
+            if not soon:
                 continue  # don't spend Kalshi requests on a league with no games
             for series in league.series:
                 try:
@@ -172,7 +174,8 @@ def run_sports(args: argparse.Namespace) -> int:
 
     markets = kalshi.parse_markets(raw_markets)
     stats: Counter = Counter()
-    edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books, stats=stats)
+    edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books,
+                              max_days=args.days, stats=stats)
     picks = sports.choose_picks(
         edges, bankroll=args.bankroll, kelly_mult=args.kelly, max_pct=args.max_stake_pct / 100,
         min_pct=args.min_stake_pct / 100, min_edge=args.min_edge, max_picks=args.max_picks,
@@ -190,7 +193,13 @@ def run_sports(args: argparse.Namespace) -> int:
     else:
         print(f"\nNo Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees right now.")
         print("That's normal: Kalshi's sports prices usually track the books closely.")
-    near = [e for e in edges if e.edge < args.min_edge][:5]
+    near, seen = [], set()
+    for e in edges:
+        # YES on one team and NO on the other is the same bet; show it once.
+        key = (e.sm.game_id, e.sm.kind, e.bet.split(" (")[0])
+        if e.edge < args.min_edge and key not in seen and len(near) < 5:
+            seen.add(key)
+            near.append(e)
     if near:
         print("\nClosest calls (not recommended):")
         for e in near:
