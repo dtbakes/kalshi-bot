@@ -23,6 +23,7 @@ ESTIMATE_FIELDS = ["logged_at", "ticker", "market", "category", "resolves_at",
 SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", "bet", "side",
                  "price", "contracts", "fee", "cost", "fair_prob", "edge", "books", "line_shift",
                  "limited_by", "result", "pnl"]
+BOLD_FIELDS = ["logged_at", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl"]
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
@@ -109,6 +110,45 @@ def record_sports_picks(picks, out_dir: Path) -> int:
     return added
 
 
+def record_bold_slip(slip, stake: float, out_dir: Path) -> bool:
+    """Log a bold slip (kalshi_bot.sports.BoldSlip) unless the same legs are already open.
+    Legs are stored as TICKER:SIDE;TICKER:SIDE. P/L assumes the legs-multiplied price."""
+    path = out_dir / "bold_slips.csv"
+    rows = _read(path)
+    legs = ";".join(f"{e.sm.market.ticker}:{e.side}" for e in slip.legs)
+    if any(r["legs"] == legs and not r["result"] for r in rows):
+        return False
+    rows.append({
+        "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "legs": legs,
+        "bets": " + ".join(e.bet for e in slip.legs), "fair_prob": round(slip.win_prob, 4),
+        "price": round(slip.price, 4), "stake": stake, "result": "", "pnl": "",
+    })
+    _write(path, BOLD_FIELDS, rows)
+    return True
+
+
+def _settle_slips(rows: list[dict], results: dict[str, str | None]) -> int:
+    """A slip loses as soon as one leg loses, and wins once every leg has won."""
+    settled = 0
+    for r in rows:
+        if r["result"]:
+            continue
+        outcomes = []
+        for leg in r["legs"].split(";"):
+            ticker, side = leg.rsplit(":", 1)
+            result = results.get(ticker)
+            outcomes.append(None if not result else result == side.lower())
+        if False in outcomes:
+            r["result"], r["pnl"] = "lost", -float(r["stake"])
+        elif all(outcomes):
+            r["result"] = "won"
+            r["pnl"] = round(float(r["stake"]) * (1 / float(r["price"]) - 1), 2)
+        else:
+            continue
+        settled += 1
+    return settled
+
+
 def fetch_result(ticker: str) -> str | None:
     """'yes' or 'no' once Kalshi has settled the market, otherwise None."""
     market = _get_with_retry(f"{BASE_URL}/markets/{ticker}", {}, timeout=20, attempts=2).get("market", {})
@@ -119,10 +159,13 @@ def fetch_result(ticker: str) -> str | None:
 def settle(out_dir: Path, fetch=fetch_result) -> int:
     """Look up results for every open row. Returns how many rows newly settled."""
     est_path, trade_path = out_dir / "estimates.csv", out_dir / "paper_trades.csv"
-    sports_path = out_dir / "sports_trades.csv"
+    sports_path, bold_path = out_dir / "sports_trades.csv", out_dir / "bold_slips.csv"
     est_rows, trade_rows, sports_rows = _read(est_path), _read(trade_path), _read(sports_path)
+    bold_rows = _read(bold_path)
     results: dict[str, str | None] = {}
-    for ticker in {r["ticker"] for r in est_rows + trade_rows + sports_rows if not r["result"]}:
+    tickers = {r["ticker"] for r in est_rows + trade_rows + sports_rows if not r["result"]}
+    tickers |= {leg.rsplit(":", 1)[0] for r in bold_rows if not r["result"] for leg in r["legs"].split(";")}
+    for ticker in tickers:
         try:
             results[ticker] = fetch(ticker)
         except Exception:
@@ -148,6 +191,9 @@ def settle(out_dir: Path, fetch=fetch_result) -> int:
         _write(trade_path, TRADE_FIELDS, trade_rows)
     if sports_rows:
         _write(sports_path, SPORTS_FIELDS, sports_rows)
+    if bold_rows:
+        settled += _settle_slips(bold_rows, results)
+        _write(bold_path, BOLD_FIELDS, bold_rows)
     return settled
 
 
@@ -189,6 +235,17 @@ def scoreboard(out_dir: Path) -> str:
                 f"  Fake profit/loss: ${pnl:+.2f} on ${staked:.2f} staked ({pnl / staked:+.1%}); "
                 f"expected ${expected:+.2f}",
             ]
+
+    bold_rows = _read(out_dir / "bold_slips.csv")
+    if bold_rows:
+        bdone = [r for r in bold_rows if r["result"]]
+        lines += ["", f"Bold slips (for fun): {len(bold_rows)} logged, {len(bdone)} settled"]
+        if bdone:
+            hits = sum(r["result"] == "won" for r in bdone)
+            expected = sum(float(r["fair_prob"]) for r in bdone)
+            pnl = sum(float(r["pnl"]) for r in bdone)
+            lines.append(f"  Hit {hits} of {len(bdone)}; fair odds expected {expected:.1f} hits. "
+                         f"Fun-money P/L at legs-multiplied prices: ${pnl:+.2f}")
 
     scored = [r for r in est_rows if r["result"]]
     lines += ["", f"Accuracy on every market analyzed ({len(scored)} settled of {len(est_rows)}):"]

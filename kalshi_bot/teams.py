@@ -87,14 +87,39 @@ class TeamTable:
 TABLES = {"nba": TeamTable(NBA), "nfl": TeamTable(NFL)}
 
 
+# Words that continue a school's name, so "Kansas" must not match "Kansas St Wildcats"
+# and "Miami" must not match "Miami (OH) RedHawks".
+_SCHOOL_CONTINUES = {"st", "tech", "a", "am", "and", "southern", "northern", "eastern", "western",
+                     "central", "international", "christian", "oh", "fl", "baptist", "poly", "city"}
+# Kalshi short names -> how The Odds API starts the same school's name.
+_COLLEGE_ALIASES = {"unc": "north carolina", "pitt": "pittsburgh", "umass": "massachusetts",
+                    "cal": "california", "ole miss": "ole miss", "uva": "virginia",
+                    "ucf": "ucf", "usf": "south florida", "fiu": "florida international",
+                    "fau": "florida atlantic", "smu": "smu", "tcu": "tcu", "lsu": "lsu",
+                    "byu": "byu", "uconn": "uconn"}
+
+
+def college_norm(text: str) -> str:
+    """Spell schools one way: "Iowa St." / "Iowa State" -> "iowa st", "Saint Mary's" ->
+    "st mary s", "Texas A&M" -> "texas am"."""
+    words = norm(text.replace("A&M", "AM").replace("a&m", "am")).split()
+    words = ["st" if w in ("state", "saint") else w for w in words]
+    return " ".join(words)
+
+
 def name_matches(full_name: str, query: str, table: TeamTable | None = None) -> bool:
     """Does `query` (from Kalshi) refer to the team `full_name` (from the sportsbook)?
-    Exact alias for pro teams; for college, the school name at the start
-    ("Duke" -> "Duke Blue Devils") or the whole name."""
-    q = norm(query)
+    Pro teams: an exact alias from the table. College: the school name at the start
+    ("Duke" -> "Duke Blue Devils", "Iowa St." -> "Iowa State Cyclones"), as long as the
+    next word isn't part of a longer school name ("Kansas" is not "Kansas State")."""
+    if table and full_name in table.aliases:
+        return norm(query) in table.aliases[full_name]
+    q, n = college_norm(query), college_norm(full_name)
     if not q:
         return False
-    if table and full_name in table.aliases:
-        return q in table.aliases[full_name]
-    n = norm(full_name)
-    return q == n or n.startswith(q + " ")
+    q = college_norm(_COLLEGE_ALIASES.get(q, q))
+    if q == n:
+        return True
+    if not n.startswith(q + " "):
+        return False
+    return n[len(q) + 1:].split()[0] not in _SCHOOL_CONTINUES

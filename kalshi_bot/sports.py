@@ -46,8 +46,8 @@ LEAGUES = {
     "nfl": League("nfl", "NFL", "americanfootball_nfl",
                   {"KXNFLGAME": "winner", "KXNFLSPREAD": "spread", "KXNFLTOTAL": "total"},
                   margin_sd=13.5, total_sd=13.5, max_shift=1.0, key_numbers=(3, 7)),
-    # College: softer lines but thinner Kalshi books. Series tickers not yet checked against
-    # live data; the run prints how many markets each series returned.
+    # College: softer lines but thinner Kalshi books. Tickers look like
+    # KXNCAAMBGAME-26NOV06CSNKSU and team names like "Iowa St.", matched by school name.
     "ncaab": League("ncaab", "NCAA basketball", "basketball_ncaab",
                     {"KXNCAAMBGAME": "winner", "KXNCAAMBSPREAD": "spread", "KXNCAAMBTOTAL": "total"},
                     margin_sd=11.0, total_sd=16.0, max_shift=1.5),
@@ -212,10 +212,12 @@ class Edge:
 
 def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
                leagues: list[League], *, min_books: int = 2, max_days: float | None = None,
-               now: datetime | None = None, stats: Counter | None = None) -> list[Edge]:
+               now: datetime | None = None, stats: Counter | None = None,
+               unmatched: list[str] | None = None) -> list[Edge]:
     """Every Kalshi side with a sportsbook fair price, best edge first (including negative
     edges, so callers can show near misses). Pass every game the odds feed returned, with
-    `max_days`: games that already started or start later are skipped here, with the reason."""
+    `max_days`: games that already started or start later are skipped here, with the reason.
+    Pass a list as `unmatched` to collect games that should have matched but didn't."""
     now = now or datetime.now(timezone.utc)
     stats = stats if stats is not None else Counter()
     groups: dict[tuple, list[SportsMarket]] = defaultdict(list)
@@ -248,6 +250,10 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
         reason = skip_reason(group, game)
         if reason:
             stats[reason] += len(group)
+            if not game and unmatched is not None and reason.startswith("no sportsbook"):
+                title = next((sm.market.event_title for sm in group if _MATCHUP.match(sm.market.event_title or "")),
+                             group[0].market.event_title)
+                unmatched.append(f"{league.name} {group[0].game_date:%b %d}: {title}  [{group[0].market.event_ticker}]")
             continue
         for sm in group:
             team = market_team(sm, game) if sm.kind != "total" else None
@@ -341,6 +347,22 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
     return picks
 
 
+def kalshi_games_in_window(markets: list[Market], league: League, max_days: float,
+                           now: datetime | None = None) -> int:
+    """How many distinct games this league has on Kalshi from today through `max_days` out,
+    judged by the date in the ticker. Free to compute, so a run can skip the odds call
+    (3 credits) for a league with nothing on Kalshi, like college football midweek."""
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(EASTERN).date()
+    last = (now + timedelta(days=max_days)).astimezone(EASTERN).date()
+    games = set()
+    for m in markets:
+        sm = parse_sports_market(m, league)
+        if sm and today <= sm.game_date <= last:
+            games.add(sm.game_id)
+    return len(games)
+
+
 def in_window(game: dict, max_days: float, now: datetime | None = None) -> bool:
     now = now or datetime.now(timezone.utc)
     start = odds.commence_time(game)
@@ -373,3 +395,52 @@ def load_sample(path) -> tuple[list[dict], dict[str, list[dict]], dict[str, TopO
             books[raw["ticker"]] = TopOfBook(**raw.pop("book"))
         markets.append(raw)
     return markets, games_by_league, books
+
+
+@dataclass
+class BoldSlip:
+    """A multi-leg slip for fun: the best-value side from each of several different games.
+    Each leg is priced at or near the sportsbooks' fair price, but stacking legs multiplies
+    the risk, so this is a long shot, not an edge bet."""
+    legs: list[Edge]
+
+    @property
+    def win_prob(self) -> float:
+        """Assumes legs from different games are independent, which is close to true."""
+        result = 1.0
+        for leg in self.legs:
+            result *= leg.win_prob
+        return result
+
+    @property
+    def price(self) -> float:
+        """What the slip costs per $1 payout if Kalshi priced it as the legs multiplied.
+        Kalshi's real combo quote is usually higher."""
+        result = 1.0
+        for leg in self.legs:
+            result *= leg.price
+        return result
+
+    @property
+    def fair_payout(self) -> float:
+        """Fair payout multiple, e.g. 12.5 means a $1 bet should return $12.50."""
+        return 1 / self.win_prob
+
+
+def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02,
+                    min_prob: float = 0.30, max_prob: float = 0.80) -> BoldSlip | None:
+    """Best edge from each game, up to `legs` games. Legs must be close to or better than
+    fair before Kalshi's fee (`min_edge`), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so
+    every leg has a reason behind it. None if there aren't enough games."""
+    chosen: list[Edge] = []
+    games: set[tuple] = set()
+    for e in edges:  # already sorted best edge first
+        if len(chosen) >= legs:
+            break
+        if e.edge < min_edge:
+            break
+        if e.sm.game_id in games or not min_prob <= e.win_prob <= max_prob:
+            continue
+        chosen.append(e)
+        games.add(e.sm.game_id)
+    return BoldSlip(chosen) if len(chosen) >= min(legs, 3) else None

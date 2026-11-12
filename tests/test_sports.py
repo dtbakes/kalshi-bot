@@ -278,3 +278,59 @@ def test_skip_reasons_say_started_or_too_far(sample):
     later = Counter()
     sports.find_edges(markets, games, [NBA, NFL], now=now + timedelta(hours=7), stats=later)
     assert later["game already started"] == 3  # the three Denver markets
+
+
+def test_college_names_kalshi_style():
+    assert name_matches("Iowa State Cyclones", "Iowa St.")
+    assert name_matches("St. John's Red Storm", "St. John's")
+    assert name_matches("Saint Mary's Gaels", "St. Mary's")
+    assert name_matches("Texas A&M Aggies", "Texas A&M")
+    assert name_matches("North Carolina Tar Heels", "UNC")
+    assert not name_matches("Kansas State Wildcats", "Kansas")  # different school
+    assert not name_matches("Texas Tech Red Raiders", "Texas")
+    assert not name_matches("Miami (OH) RedHawks", "Miami")
+
+
+def test_college_game_from_vs_title_and_spread_text():
+    ncaab = sports.LEAGUES["ncaab"]
+    start = datetime(2026, 11, 14, 1, 0, tzinfo=timezone.utc).isoformat()  # Nov 13, 8pm ET
+    books = [_book(b, "Kansas Jayhawks", "Iowa State Cyclones", (-180, 150), 4.5, 141.5) for b in "ABC"]
+    games = [{"home_team": "Kansas Jayhawks", "away_team": "Iowa State Cyclones", "commence_time": start,
+              "bookmakers": books},
+             {"home_team": "Kansas State Wildcats", "away_team": "Army Knights", "commence_time": start,
+              "bookmakers": []}]
+    markets = [_market("KXNCAAMBGAME-26NOV13ISUKU-KU", "Iowa St. vs Kansas Winner?", "Kansas", ya=0.60),
+               _market("KXNCAAMBSPREAD-26NOV13ISUKU-KU4", "Kansas wins by over 4.5 points?", strike=4.5),
+               _market("KXNCAAMBTOTAL-26NOV13ISUKU-141", "Iowa St. vs Kansas: Over 141.5 points?", strike=141.5)]
+    stats = Counter()
+    edges = sports.find_edges(markets, {"ncaab": games}, [ncaab], max_days=3,
+                              now=datetime(2026, 11, 13, 12, tzinfo=timezone.utc), stats=stats)
+    kinds = {(e.sm.kind, e.team) for e in edges}
+    assert kinds == {("winner", "Kansas Jayhawks"), ("spread", "Kansas Jayhawks"), ("total", None)}
+    assert not stats
+
+
+def test_skip_odds_call_when_kalshi_has_no_games(sample):
+    markets, _, _ = sample
+    assert sports.kalshi_games_in_window(markets, NBA, max_days=3) == 3
+    assert sports.kalshi_games_in_window(markets, NFL, max_days=1) == 0  # NFL game is ~50h out
+    assert sports.kalshi_games_in_window(markets, sports.LEAGUES["ncaaf"], max_days=3) == 0
+
+
+def test_bold_slip_one_leg_per_game_and_settles(tmp_path, sample):
+    from kalshi_bot import tracker
+    markets, games, _ = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    slip = sports.build_bold_slip(edges, legs=4)
+    assert slip and len(slip.legs) == 3  # only 3 games in the sample
+    assert len({e.sm.game_id for e in slip.legs}) == 3
+    assert all(e.edge >= -0.02 and 0.3 <= e.win_prob <= 0.8 for e in slip.legs)
+    assert slip.win_prob == pytest.approx(0.522 * 0.580 * 0.457, abs=0.002)
+    assert sports.build_bold_slip(edges, legs=4, min_edge=0.04) is None  # not enough good legs
+
+    assert tracker.record_bold_slip(slip, 5, tmp_path)
+    assert not tracker.record_bold_slip(slip, 5, tmp_path)  # same open slip isn't logged twice
+    first = slip.legs[0]
+    losing = "no" if first.side == "YES" else "yes"
+    assert tracker.settle(tmp_path, fetch={first.sm.market.ticker: losing}.get) == 1  # one leg lost = slip lost
+    assert "Bold slips (for fun): 1 logged, 1 settled" in tracker.scoreboard(tmp_path)
