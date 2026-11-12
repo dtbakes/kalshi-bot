@@ -1,6 +1,11 @@
 # Kalshi Picks Bot
 
-A Python command-line tool that scans open [Kalshi](https://kalshi.com) prediction markets, pulls recent news for each one, asks Claude to estimate the real probability, and prints a short list of suggested trades: single picks, 2 to 3 leg combos, or nothing at all when there's no edge.
+A Python command-line tool with two modes:
+
+- **Sports mode** (`--sports`, the main one): compares Kalshi's NBA and NFL game markets (winners, spreads, totals) with sportsbook odds, flags Kalshi prices that are cheaper than the sportsbooks' fair price after Kalshi's fee, and sizes each bet with fractional Kelly.
+- **General mode**: scans other open [Kalshi](https://kalshi.com) prediction markets (economics, politics, weather...), pulls recent news for each one, asks Claude to estimate the real probability, and prints a short list of suggested trades: single picks, 2 to 3 leg combos, or nothing at all when there's no edge.
+
+> **Status: work in progress.** The pipeline runs end to end against live Kalshi data, and I'm paper trading it now to see whether its picks actually beat the market before adding alerts or anything else.
 
 > **Research tool, not financial advice.** It never places orders. Prediction markets already price in most public news, so expect "no recommended trades" often. That's the bot being honest, not broken.
 
@@ -24,7 +29,13 @@ picks.py ───────────► edge = bot's win chance − price 
 | `kalshi_bot/news.py` | Gets recent headlines from Google News RSS (free, no key) |
 | `kalshi_bot/analyst.py` | Sends markets + news to Claude and gets structured estimates back |
 | `kalshi_bot/picks.py` | Edge math, fees, ranking, combos |
+| `kalshi_bot/tracker.py` | Paper trading: logs every estimate and pick, settles them, prints the scoreboard |
+| `kalshi_bot/sports.py` | Sports mode: reads Kalshi game markets, matches them to sportsbook games, finds edges, picks and sizes bets |
+| `kalshi_bot/odds.py` | Sportsbook odds from The Odds API, vig removal, consensus fair price, small line adjustments |
+| `kalshi_bot/sizing.py` | Kalshi taker fee per order and fractional Kelly stake sizing with caps |
+| `kalshi_bot/teams.py` | NBA/NFL team names and ticker abbreviations, for matching Kalshi to sportsbooks |
 | `tests/test_picks.py` | Unit tests that run offline against `sample_data/events.json` |
+| `tests/test_sports.py` | Sports-mode tests that run offline against `sample_data/sports.json` |
 
 ## Setup (VS Code, first time)
 
@@ -70,7 +81,9 @@ Useful options:
 
 ```bash
 python main.py --category economics      # only one category (economics, sports, politics, crypto...)
-python main.py --markets 8 --days 7      # fewer markets, closing within a week
+python main.py --markets 8 --days 7      # fewer markets, resolving within a week
+python main.py --min-hours 24            # skip anything resolving in the next 24 hours
+python main.py --category sports         # general mode skips sports unless you ask (use --sports)
 python main.py --min-edge 0.03           # lower the bar (more picks, less conviction)
 python main.py --save                    # also write results to output/picks-<time>.json
 python main.py --help                    # everything else
@@ -92,6 +105,87 @@ COMBOS
    ...
 ```
 
+## Sports mode
+
+```
+The Odds API ──► NBA/NFL games with moneyline, spread and total odds from ~8 US sportsbooks
+                     │  remove each book's vig, take the median across books = fair price
+Kalshi API ────► open markets in KXNBAGAME / KXNBASPREAD / KXNBATOTAL (and the NFL ones)
+                     │  match each market to its game, adjust the book line by up to 1-2 points
+                     │  if Kalshi's line is different (e.g. Kalshi 8.5, books 7.5)
+sports.py ─────► edge = fair chance − Kalshi ask − Kalshi fee, best edges first
+                     │  re-check Kalshi's live order book for price and contracts available
+sizing.py ─────► quarter Kelly, capped at 2% of bankroll (1% if the fair price is shakier),
+                    the contracts offered at that price, and 2% total per game
+```
+
+No Claude call is needed here, so a run costs nothing but Odds API credits.
+
+### Sports mode setup (one time, about 5 minutes)
+
+1. Go to **https://the-odds-api.com**, click **Get API Key**, pick the **Starter (free)** plan and enter your email. The key arrives by email (a long string of letters and numbers).
+2. In VS Code, open the `.env` file in the `kalshi-bot` folder (the same file that has your Anthropic key).
+3. Add this line at the bottom, pasting your key after the `=` with no spaces or quotes:
+
+   ```
+   ODDS_API_KEY=paste-your-key-here
+   ```
+
+4. Save the file (**Cmd+S**). `.env` is in `.gitignore`, so the key never goes to GitHub.
+5. In the VS Code terminal, with the virtual environment active, run:
+
+   ```bash
+   python main.py --sports
+   ```
+
+The free plan gives 500 credits a month. Each league costs 3 credits per run (winners, spreads and totals from US books), so an NBA + NFL run costs 6, which is about 80 runs a month. Re-running within 10 minutes reuses the saved odds and costs nothing. The output shows how many credits are left. The $30/month plan (20,000 credits) is the upgrade for full slates, more leagues and more frequent runs.
+
+### Running sports mode
+
+```bash
+python main.py --sports                            # NBA + NFL, games in the next 3 days
+python main.py --sports --sample                   # offline demo with made-up prices
+python main.py --sports --leagues nba,nfl,ncaab,ncaaf   # add college (thinner Kalshi books)
+python main.py --sports --days 1                   # tonight and tomorrow only
+python main.py --sports --bankroll 1500 --kelly 0.25 --max-stake-pct 2 --min-stake-pct 1
+python main.py --sports --min-edge 0.03            # stricter: 3 cents of edge per contract
+```
+
+Each pick shows the bet in sportsbook terms (for example "Denver Nuggets -8.5"), the Kalshi side and price to buy, the fair chance, the edge per contract after fees, the stake (contracts, cost, fee, and what limited the size), and the payoff if it wins or loses.
+
+How stakes are sized, for a $1,500 bankroll:
+
+- Start from **quarter Kelly**: a quarter of the bankroll share the Kelly formula says to bet given the fair chance and the Kalshi price plus fee.
+- Cap at **2% ($30)** when the fair price is solid: 3 or more sportsbooks at exactly Kalshi's line, and Kalshi's order book was checked.
+- Cap at **1% ($15)** otherwise: only 2 books, or the line had to be adjusted.
+- Never more contracts than are offered at the best Kalshi price (**top of book**).
+- At most 2% ($30) total on one game, since a team's winner and spread markets win or lose together. Only one pick per game per bet type.
+
+Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to the cent once per order. Some series use a different rate; check kalshi.com/fee-schedule.
+
+Every sports pick is logged to `output/sports_trades.csv` with its stake, and `python main.py --scoreboard` settles them along with the general-mode picks. Player props aren't included yet: their settlement rules and liquidity need checking first.
+
+## Paper trading (do this before using real money)
+
+Every full run logs to two files in `output/`:
+
+- `estimates.csv`: every market Claude analyzed, with its odds next to the market's odds.
+- `paper_trades.csv`: every pick, with a pretend stake (`--stake`, default $10).
+
+After the games or events finish, run:
+
+```bash
+python main.py --scoreboard
+```
+
+It asks Kalshi for the results, fills in wins, losses and fake profit, and prints:
+
+- **Fake profit/loss** on the picks, after fees.
+- **Error score** (a Brier score) for the bot and for the market across every analyzed market. Lower is better. If the bot's score isn't lower than the market's over a few hundred markets, it has no edge.
+- **Calibration**: when the bot says 70%, does it happen about 70% of the time?
+
+Give it about 50 settled picks before trusting anything it says.
+
 ## Reading the output
 
 - **Edge** is the expected profit on one $1 contract: the bot's chance of winning minus what you pay minus Kalshi's taker fee (7% × P × (1−P), rounded up per contract). An edge of $0.05 means "if the bot's estimate is right, you'd make 5 cents per contract on average."
@@ -110,9 +204,10 @@ Then create an empty repo on github.com (no README), and run the two `git remote
 ## Ideas for v2
 
 - Let Claude search the web itself (Claude's web search tool) instead of relying on RSS headlines.
-- Track every pick in a CSV and score it after the market settles, so you can measure whether the bot actually beats the market (calibration / Brier score). This is the most valuable addition for a portfolio.
-- Run it on a schedule and send picks to Discord or email.
-- Paper-trade mode, then (much later, carefully) order placement via Kalshi's authenticated API.
+- Run it on a schedule and send picks to Discord or Telegram.
+- Sports: track closing line value (did Kalshi's price move toward our side before the game?), which shows skill much sooner than win/loss does.
+- Sports: player props, once their settlement rules and liquidity are checked.
+- Once paper trading shows an edge (much later, carefully): order placement via Kalshi's authenticated API.
 
 ## Notes
 

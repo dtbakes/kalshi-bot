@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +33,7 @@ class Market:
     close_time: datetime | None
     resolves_at: datetime | None = None  # when the outcome is known (e.g. game end); trading closes later
     rules: str = ""
+    floor_strike: float | None = None  # the line for spread/total markets, e.g. 8.5
     news: list[dict] = field(default_factory=list)
 
     @property
@@ -74,6 +76,13 @@ def _int(raw: dict, name: str) -> int:
         return 0
 
 
+def _float(value) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _time(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -102,6 +111,7 @@ def _to_market(raw: dict, event: dict | None = None) -> Market:
         resolves_at=_time(raw.get("expected_expiration_time") or raw.get("occurrence_datetime")
                           or raw.get("close_time")),
         rules=(raw.get("rules_primary") or "")[:600],
+        floor_strike=_float(raw.get("floor_strike")),
     )
 
 
@@ -119,20 +129,69 @@ def parse_markets(raw_markets: list[dict]) -> list[Market]:
     return [_to_market(raw) for raw in raw_markets if _is_open(raw)]
 
 
-def _get_with_retry(url: str, params: dict, timeout: int, attempts: int = 4) -> dict:
-    """GET JSON, retrying timeouts and 5xx errors (Kalshi sometimes returns 504 under load)."""
-    for attempt in range(attempts):
+class _RateLimiter:
+    """Spaces out requests across threads. Kalshi's basic API tier allows about 20 reads
+    per second; we stay well under that so long market scans don't get cut off with 429s."""
+
+    def __init__(self, per_second: float):
+        self.interval = 1 / per_second
+        self.next_ok = 0.0
+        self.lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self.lock:
+            now = time.monotonic()
+            delay = self.next_ok - now
+            self.next_ok = max(now, self.next_ok) + self.interval
+        if delay > 0:
+            time.sleep(delay)
+
+    def back_off(self, seconds: float) -> None:
+        """After a 429, hold every thread back, not just the one that got it."""
+        with self.lock:
+            self.next_ok = max(self.next_ok, time.monotonic() + seconds)
+
+
+RATE_LIMIT = _RateLimiter(per_second=8)
+
+
+def _retry_after(resp, attempt: int) -> float:
+    """Seconds to wait after a 429: Kalshi's Retry-After header if it sends one, else backoff."""
+    header = (getattr(resp, "headers", None) or {}).get("Retry-After")
+    try:
+        return min(max(float(header), 0.5), 30)
+    except (TypeError, ValueError):
+        return min(2 ** attempt, 30)
+
+
+def _get_with_retry(url: str, params: dict, timeout: int, attempts: int = 4,
+                    rate_limit_attempts: int = 8) -> dict:
+    """GET JSON. Retries timeouts and 5xx errors (Kalshi sometimes returns 504 under load)
+    up to `attempts` times, and "429 Too Many Requests" up to `rate_limit_attempts` times,
+    waiting as long as Kalshi asks. Every request goes through the shared rate limiter."""
+    failures = throttled = 0
+    while True:
+        RATE_LIMIT.wait()
         try:
             resp = requests.get(url, params=params, timeout=timeout)
+            if resp.status_code == 429:
+                throttled += 1
+                if throttled >= rate_limit_attempts:
+                    raise requests.HTTPError("429 Too Many Requests from Kalshi (still limited after retries)")
+                wait = _retry_after(resp, throttled - 1)
+                RATE_LIMIT.back_off(wait)
+                time.sleep(wait)
+                continue
             if resp.status_code < 500:
                 resp.raise_for_status()
                 return resp.json()
             error: Exception = requests.HTTPError(f"{resp.status_code} from Kalshi")
         except (requests.Timeout, requests.ConnectionError) as e:
             error = e
-        if attempt < attempts - 1:
-            time.sleep(2 ** attempt)
-    raise error
+        failures += 1
+        if failures >= attempts:
+            raise error
+        time.sleep(2 ** (failures - 1))
 
 
 def fetch_open_markets(max_days: float, min_hours: float = 0, max_pages: int = 150,
@@ -167,6 +226,59 @@ def fetch_open_markets(max_days: float, min_hours: float = 0, max_pages: int = 1
     return markets
 
 
+def fetch_series_markets(series_ticker: str, max_pages: int = 20, timeout: int = 30) -> list[dict]:
+    """Open markets in one series, e.g. KXNBAGAME (NBA game winners). Far smaller than
+    scanning every open market, so sports runs need a handful of requests, not hundreds."""
+    params = {"status": "open", "limit": 200, "series_ticker": series_ticker}
+    markets: list[dict] = []
+    for _ in range(max_pages):
+        data = _get_with_retry(f"{BASE_URL}/markets", params, timeout)
+        markets.extend(data.get("markets", []))
+        if not data.get("cursor"):
+            break
+        params["cursor"] = data["cursor"]
+    return markets
+
+
+@dataclass
+class TopOfBook:
+    """Best price you could buy each side at right now, and how many contracts are there."""
+    yes_ask: float | None
+    yes_ask_size: int
+    no_ask: float | None
+    no_ask_size: int
+
+
+def _levels(book: dict, side: str) -> list[tuple[float, int]]:
+    """Bid levels for one side as (dollars, contracts). Kalshi has sent both
+    orderbook_fp.yes_dollars [["0.4500", "120.00"], ...] and orderbook.yes [[45, 120], ...]."""
+    fp = book.get("orderbook_fp") or {}
+    if fp.get(f"{side}_dollars"):
+        return [(float(p), int(float(q))) for p, q in fp[f"{side}_dollars"]]
+    legacy = (book.get("orderbook") or {}).get(side) or []
+    return [(float(p) / 100, int(float(q))) for p, q in legacy]
+
+
+def parse_top_of_book(book: dict) -> TopOfBook:
+    """Kalshi's order book lists bids only. A NO bid at 55c is a YES offer at 45c for the
+    same number of contracts, so the best YES ask comes from the best NO bid and vice versa."""
+    def best_ask(other_side: str) -> tuple[float | None, int]:
+        levels = _levels(book, other_side)
+        if not levels:
+            return None, 0
+        price, size = max(levels)  # highest bid on the other side = cheapest ask on this one
+        return round(1 - price, 4), size
+
+    yes_ask, yes_size = best_ask("no")
+    no_ask, no_size = best_ask("yes")
+    return TopOfBook(yes_ask, yes_size, no_ask, no_size)
+
+
+def fetch_top_of_book(ticker: str, timeout: int = 20) -> TopOfBook:
+    data = _get_with_retry(f"{BASE_URL}/markets/{ticker}/orderbook", {"depth": 5}, timeout, attempts=2)
+    return parse_top_of_book(data)
+
+
 def attach_event_info(markets: list[Market], timeout: int = 20) -> None:
     """Fill in event title and category (one request per distinct event, a few at a time)."""
 
@@ -177,7 +289,7 @@ def attach_event_info(markets: list[Market], timeout: int = 20) -> None:
             return {}
 
     tickers = sorted({m.event_ticker for m in markets})
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         events = dict(zip(tickers, pool.map(fetch, tickers)))
     for m in markets:
         event = events.get(m.event_ticker, {})

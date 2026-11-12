@@ -1,0 +1,280 @@
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from kalshi_bot import kalshi, odds, sports
+from kalshi_bot.kalshi import TopOfBook
+from kalshi_bot.sizing import kelly_fraction, order_fee, size_bet
+from kalshi_bot.teams import TABLES, name_matches
+
+SAMPLE = Path(__file__).parent.parent / "sample_data" / "sports.json"
+NBA, NFL = sports.LEAGUES["nba"], sports.LEAGUES["nfl"]
+
+
+# --- Kalshi rate limiting ---------------------------------------------------
+
+class Resp:
+    def __init__(self, status, data=None, headers=None):
+        self.status_code, self.data, self.headers = status, data or {}, headers or {}
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.data
+
+
+def test_429_waits_and_retries_instead_of_truncating(monkeypatch):
+    replies = iter([Resp(429, headers={"Retry-After": "3"}), Resp(429), Resp(200, {"markets": [1]})])
+    sleeps = []
+    monkeypatch.setattr(kalshi.requests, "get", lambda *a, **k: next(replies))
+    monkeypatch.setattr(kalshi.time, "sleep", sleeps.append)
+    assert kalshi._get_with_retry("u", {}, 5) == {"markets": [1]}
+    assert 3.0 in sleeps  # honored Retry-After
+
+
+def test_429_gives_up_eventually(monkeypatch):
+    monkeypatch.setattr(kalshi.requests, "get", lambda *a, **k: Resp(429))
+    monkeypatch.setattr(kalshi.time, "sleep", lambda s: None)
+    with pytest.raises(kalshi.requests.HTTPError):
+        kalshi._get_with_retry("u", {}, 5, rate_limit_attempts=3)
+
+
+def test_rate_limiter_spaces_requests(monkeypatch):
+    clock = [100.0]
+    sleeps = []
+    monkeypatch.setattr(kalshi.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(kalshi.time, "sleep", sleeps.append)
+    limiter = kalshi._RateLimiter(per_second=4)
+    for _ in range(3):
+        limiter.wait()
+    assert sleeps == [pytest.approx(0.25), pytest.approx(0.5)]
+
+
+def test_top_of_book_from_bids():
+    book = {"orderbook_fp": {"yes_dollars": [["0.4000", "50.00"], ["0.4200", "10.00"]],
+                             "no_dollars": [["0.5500", "120.00"], ["0.5000", "300.00"]]}}
+    top = kalshi.parse_top_of_book(book)
+    assert (top.yes_ask, top.yes_ask_size) == (pytest.approx(0.45), 120)
+    assert (top.no_ask, top.no_ask_size) == (pytest.approx(0.58), 10)
+    legacy = kalshi.parse_top_of_book({"orderbook": {"yes": [[42, 10]], "no": [[55, 120]]}})
+    assert legacy.yes_ask == pytest.approx(0.45)
+
+
+# --- odds math ---------------------------------------------------------------
+
+def test_american_odds_and_devig():
+    assert odds.american_to_prob(-150) == pytest.approx(0.6)
+    assert odds.american_to_prob(130) == pytest.approx(100 / 230)
+    fair = odds.devig([odds.american_to_prob(-110), odds.american_to_prob(-110)])
+    assert fair == [pytest.approx(0.5), pytest.approx(0.5)]
+
+
+def test_shift_line_moves_probability_the_right_way():
+    assert odds.shift_line(0.5, 3.5, 3.5, 12) == pytest.approx(0.5)
+    harder = odds.shift_line(0.5, 3.5, 5.5, 12)  # must win by more
+    assert 0.40 < harder < 0.5
+    assert odds.shift_line(0.5, 220.5, 219.5, 18) > 0.5  # lower total, easier over
+
+
+def _book(title, team_a, team_b, ml, spread, total):
+    return {"title": title, "markets": [
+        {"key": "h2h", "outcomes": [{"name": team_a, "price": ml[0]}, {"name": team_b, "price": ml[1]}]},
+        {"key": "spreads", "outcomes": [{"name": team_a, "price": -110, "point": -spread},
+                                        {"name": team_b, "price": -110, "point": spread}]},
+        {"key": "totals", "outcomes": [{"name": "Over", "price": -110, "point": total},
+                                       {"name": "Under", "price": -110, "point": total}]}]}
+
+
+def test_fair_value_median_and_line_limits():
+    game = {"bookmakers": [_book("A", "Denver Nuggets", "OKC", (-150, 130), 3.5, 228.5),
+                           _book("B", "Denver Nuggets", "OKC", (-160, 140), 3.5, 228.5),
+                           _book("C", "Denver Nuggets", "OKC", (-140, 120), 4.5, 229.5)]}
+    win = odds.fair_value(game, "winner", team="Denver Nuggets")
+    assert win.books == 3 and 0.57 < win.prob < 0.60
+    exact = odds.fair_value(game, "spread", team="Denver Nuggets", line=3.5, sd=12, max_shift=0)
+    assert exact.books == 2 and exact.prob == pytest.approx(0.5) and exact.max_shift == 0
+    near = odds.fair_value(game, "spread", team="Denver Nuggets", line=3.5, sd=12, max_shift=1)
+    assert near.books == 3 and near.max_shift == 1
+    assert odds.fair_value(game, "total", line=235.5, sd=18, max_shift=2) is None  # too far from every book
+
+
+# --- fees and sizing ---------------------------------------------------------
+
+def test_order_fee_rounds_up_once_per_order():
+    assert order_fee(1, 0.50) == pytest.approx(0.02)
+    assert order_fee(100, 0.50) == pytest.approx(1.75)  # not 100 x $0.02
+    assert order_fee(10, 0.90) == pytest.approx(0.07)
+
+
+def test_kelly_and_caps():
+    assert kelly_fraction(0.6, 0.5) == pytest.approx(0.2)
+    assert kelly_fraction(0.5, 0.55) < 0
+    s = size_bet(0.60, 0.50, bankroll=1500, kelly_mult=0.25, max_stake=30, available=None)
+    assert s.limited_by == "max stake" and s.cost <= 30 and s.contracts == 57
+    small = size_bet(0.60, 0.50, bankroll=1500, kelly_mult=0.25, max_stake=30, available=12)
+    assert small.contracts == 12 and small.limited_by == "top of book"
+    kelly = size_bet(0.53, 0.50, bankroll=1500, kelly_mult=0.25, max_stake=30, available=None)
+    assert kelly.limited_by == "kelly" and kelly.cost < 30
+    assert size_bet(0.51, 0.50, bankroll=1500, kelly_mult=0.25, max_stake=30, available=None) is None
+
+
+# --- team and market parsing -------------------------------------------------
+
+def test_team_names_and_ticker_codes():
+    nba = TABLES["nba"]
+    assert nba.split_code("LALBOS") == ("Los Angeles Lakers", "Boston Celtics")
+    assert nba.split_code("NOPSAS") == ("New Orleans Pelicans", "San Antonio Spurs")
+    assert name_matches("Los Angeles Lakers", "LA Lakers", nba)
+    assert name_matches("Golden State Warriors", "GS Warriors", nba)
+    assert name_matches("Los Angeles Lakers", "Los Angeles L", nba)
+    assert not name_matches("Los Angeles Clippers", "Los Angeles", nba)  # ambiguous city
+    assert name_matches("Duke Blue Devils", "Duke")  # college: school name prefix
+    assert not name_matches("Duke Blue Devils", "Duk")
+
+
+def _market(ticker, title="", sub="", strike=None, ya=0.5, yb=0.48):
+    raw = {"ticker": ticker, "event_ticker": ticker.rsplit("-", 1)[0], "title": title,
+           "yes_sub_title": sub, "yes_ask_dollars": str(ya), "yes_bid_dollars": str(yb),
+           "no_ask_dollars": str(round(1 - yb, 2)), "no_bid_dollars": str(round(1 - ya, 2))}
+    if strike is not None:
+        raw["floor_strike"] = strike
+    return kalshi.parse_markets([raw])[0]
+
+
+def test_parses_spread_and_total_markets():
+    spread = sports.parse_sports_market(
+        _market("KXNBASPREAD-26NOV12OKCDEN-DEN8", "Denver wins by over 8.5 points?", strike=8.5), NBA)
+    assert (spread.kind, spread.line, spread.game_code) == ("spread", 8.5, "OKCDEN")
+    assert spread.game_date.isoformat() == "2026-11-12"
+    no_strike = sports.parse_sports_market(
+        _market("KXNFLTOTAL-26NOV16KCBUF-47", "Over 47.5 points scored?"), NFL)
+    assert no_strike.line == 47.5  # read from the title when floor_strike is missing
+    assert sports.parse_sports_market(_market("KXNBAGAME-26NOV12OKCDEN-DEN"), NFL) is None
+    assert sports.parse_sports_market(_market("KXFED-26DEC-H0"), NBA) is None
+
+
+# --- end to end on the sample ----------------------------------------------
+
+@pytest.fixture
+def sample():
+    raw, games, books = sports.load_sample(SAMPLE)
+    return kalshi.parse_markets(raw), games, books
+
+
+def test_sample_finds_value_and_explains_skips(sample):
+    markets, games, books = sample
+    stats = Counter()
+    edges = sports.find_edges(markets, games, [NBA, NFL], stats=stats)
+    assert stats["no sportsbook odds for this game (not posted yet, or team names didn't match)"] == 1
+    assert stats["fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)"] == 1
+    picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get, stats=stats)
+    by_ticker = {p.edge.sm.market.ticker.split("-")[-1]: p for p in picks}
+    assert set(by_ticker) == {"DEN", "221"}
+
+    den = by_ticker["DEN"]
+    assert den.edge.side == "YES" and den.edge.bet == "Denver Nuggets to win"
+    assert den.max_stake == 30  # 4 books, exact line, order book checked -> 2% cap
+    total = by_ticker["221"]
+    assert total.edge.side == "NO" and total.edge.bet.startswith("Under 221.5")
+    assert total.max_stake == 15  # line was moved 1 point -> 1% cap
+    assert total.sizing.contracts == 20 and total.sizing.limited_by == "top of book"
+    assert stats["already have a pick of this type on this game"] == 1  # OKC NO = Denver win again
+
+
+def test_per_game_cap_and_live_price(sample):
+    markets, games, books = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    moved = {t: (TopOfBook(0.57, 100, 0.45, 100) if t.endswith("-DEN") else
+                 TopOfBook(0.44, 100, 0.58, 100) if t.endswith("-OKC") else b) for t, b in books.items()}
+    stats = Counter()
+    picks = sports.choose_picks(edges, bankroll=1500, top_of_book=moved.get, stats=stats)
+    assert [p.edge.sm.market.ticker[-3:] for p in picks] == ["221"]  # Denver now costs $0.57
+    assert stats["edge disappeared at the live order-book price"] == 2
+
+    capped = sports.choose_picks(edges, bankroll=1500, game_cap_pct=0.005, top_of_book=books.get)
+    assert all(p.sizing.cost <= 7.5 for p in capped)
+
+
+def test_started_games_are_dropped():
+    now = datetime.now(timezone.utc)
+    games = [{"commence_time": (now - timedelta(minutes=5)).isoformat()},
+             {"commence_time": (now + timedelta(hours=2)).isoformat()}]
+    assert len(odds.upcoming(games)) == 1
+    assert sports.in_window(games[1], max_days=1) and not sports.in_window(games[1], max_days=0.05)
+
+
+def test_sports_paper_trades_settle(tmp_path, sample):
+    from kalshi_bot import tracker
+    markets, games, books = sample
+    picks = sports.choose_picks(sports.find_edges(markets, games, [NBA, NFL]), bankroll=1500,
+                                top_of_book=books.get)
+    assert tracker.record_sports_picks(picks, tmp_path) == 2
+    assert tracker.record_sports_picks(picks, tmp_path) == 0  # no double logging
+    results = {p.edge.sm.market.ticker: "yes" for p in picks}
+    assert tracker.settle(tmp_path, fetch=results.get) == 2
+    board = tracker.scoreboard(tmp_path)
+    assert "Sports picks: 2 logged, 2 settled" in board and "Won 1 of 2" in board
+
+
+def test_odds_fetch_caches_and_hides_key(monkeypatch, tmp_path):
+    calls = []
+
+    class R:
+        status_code, headers = 200, {"x-requests-remaining": "497"}
+
+        def json(self):
+            return [{"id": "g"}]
+
+    monkeypatch.setattr(odds.requests, "get", lambda url, params, timeout: calls.append(params) or R())
+    games, left = odds.fetch_odds("basketball_nba", "SECRET", cache_dir=tmp_path)
+    assert games == [{"id": "g"}] and left == "497"
+    assert calls[0]["markets"] == "h2h,spreads,totals"
+    assert odds.fetch_odds("basketball_nba", "SECRET", cache_dir=tmp_path)[1] == "cached"
+    assert len(calls) == 1  # second run spent no credits
+
+    def boom(*a, **k):
+        raise odds.requests.ConnectionError("https://api.the-odds-api.com/?apiKey=SECRET")
+    monkeypatch.setattr(odds.requests, "get", boom)
+    with pytest.raises(odds.OddsAPIError) as err:
+        odds.fetch_odds("americanfootball_nfl", "SECRET")
+    assert "SECRET" not in str(err.value)
+
+
+def test_college_games_match_by_name():
+    ncaab = sports.LEAGUES["ncaab"]
+    start = datetime(2026, 11, 13, 0, 0, tzinfo=timezone.utc).isoformat()  # Nov 12, 7pm ET
+    games = [{"home_team": "Duke Blue Devils", "away_team": "Army Knights", "commence_time": start,
+              "bookmakers": []},
+             {"home_team": "Kansas Jayhawks", "away_team": "Kentucky Wildcats", "commence_time": start,
+              "bookmakers": []}]
+    group = [sports.parse_sports_market(_market("KXNCAAMBGAME-26NOV12ARMYDUKE-DUKE", sub="Duke"), ncaab),
+             sports.parse_sports_market(_market("KXNCAAMBGAME-26NOV12ARMYDUKE-ARMY", sub="Army"), ncaab)]
+    game = sports.match_game(group, games)
+    assert game["home_team"] == "Duke Blue Devils"
+    assert sports.market_team(group[1], game) == "Army Knights"
+
+
+def test_nfl_spreads_never_move_across_3_or_7():
+    assert odds.crosses_key_number(2.5, 3.5, (3, 7))
+    assert odds.crosses_key_number(7.5, 6.5, (3, 7))
+    assert not odds.crosses_key_number(3.5, 4.5, (3, 7))
+    game = {"bookmakers": [_book(b, "New York Giants", "Washington Commanders", (-140, 120), 2.5, 44.5)
+                           for b in "ABC"]}
+    kw = dict(team="New York Giants", sd=13.5, max_shift=1.0, key_numbers=(3, 7))
+    assert odds.fair_value(game, "spread", line=3.5, **kw) is None  # -2.5 -> -3.5 crosses 3
+    ok = odds.fair_value(game, "spread", line=1.5, **kw)  # -2.5 -> -1.5 is fine
+    assert ok and ok.book_lines == [2.5] and ok.max_shift == 1.0
+
+
+def test_skip_reasons_say_started_or_too_far(sample):
+    markets, games, books = sample
+    now = datetime.now(timezone.utc)
+    stats = Counter()
+    sports.find_edges(markets, games, [NBA, NFL], max_days=1, stats=stats)
+    assert stats["game more than 1 days out (--days)"] == 2  # both NFL markets, game in 50h
+    later = Counter()
+    sports.find_edges(markets, games, [NBA, NFL], now=now + timedelta(hours=7), stats=later)
+    assert later["game already started"] == 3  # the three Denver markets
