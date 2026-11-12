@@ -21,6 +21,12 @@ from .teams import TABLES, TeamTable, name_matches
 
 EASTERN = ZoneInfo("America/New_York")
 
+# Fine-tuning knobs for how much a fair price is trusted.
+NUDGE_PENALTY = 0.015  # extra edge needed per point the sportsbooks' line was moved to Kalshi's
+SUSPECT_EDGE = 0.08  # an edge this big on a game market is more often a data problem than a gift
+BOOKS_AGREE = 0.04  # sportsbooks within 4 points of each other count as agreeing
+MIN_LEAD = timedelta(minutes=5)  # skip games about to start: no time to act, odds are going live
+
 
 @dataclass(frozen=True)
 class League:
@@ -98,6 +104,23 @@ class SportsMarket:
     def matchup_queries(self) -> list[str]:
         hit = _MATCHUP.match(self.market.event_title or "")
         return [hit.group(1), hit.group(2)] if hit else []
+
+
+def ticker_game(ticker: str) -> tuple[tuple, str] | None:
+    """(game id, bet type) read from a Kalshi sports ticker alone, e.g.
+    "KXNBASPREAD-26NOV12OKCDEN-DEN8" -> (("nba", date(2026, 11, 12), "OKCDEN"), "spread").
+    Lets saved paper trades be tied back to their game. None for anything else."""
+    hit = _TICKER.match(ticker or "")
+    if not hit or hit["mon"] not in _MONTHS:
+        return None
+    for league in LEAGUES.values():
+        if hit["series"] in league.series:
+            try:
+                day = date(2000 + int(hit["yy"]), _MONTHS[hit["mon"]], int(hit["dd"]))
+            except ValueError:
+                return None
+            return (league.key, day, hit["code"]), league.series[hit["series"]]
+    return None
 
 
 def parse_sports_market(m: Market, league: League) -> SportsMarket | None:
@@ -179,6 +202,26 @@ class Edge:
         return self.win_prob - self.price - fee_per_contract(self.price)
 
     @property
+    def score(self) -> float:
+        """The edge, marked down when the sportsbooks' line had to be moved to Kalshi's
+        line: the further the move, the rougher the fair price. Picks and slip legs are
+        ranked and judged by this, so a nudged line has to clear a higher bar."""
+        return self.edge - NUDGE_PENALTY * self.fair.max_shift
+
+    @property
+    def suspect(self) -> bool:
+        """Too good to be true? Kalshi's game markets rarely sit this far from the books."""
+        return self.edge >= SUSPECT_EDGE
+
+    @property
+    def mark(self) -> float | None:
+        """What this side is worth on Kalshi right now: the middle of the bid and ask."""
+        mid = self.sm.market.implied_probability
+        if mid is None:
+            return None
+        return mid if self.side == "YES" else 1 - mid
+
+    @property
     def matchup(self) -> str:
         return f"{self.game['away_team']} at {self.game['home_team']}"
 
@@ -214,8 +257,8 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
                leagues: list[League], *, min_books: int = 2, max_days: float | None = None,
                now: datetime | None = None, stats: Counter | None = None,
                unmatched: list[str] | None = None) -> list[Edge]:
-    """Every Kalshi side with a sportsbook fair price, best edge first (including negative
-    edges, so callers can show near misses). Pass every game the odds feed returned, with
+    """Every Kalshi side with a sportsbook fair price, best first by `Edge.score` (including
+    negative edges, so callers can show near misses). Pass every game the odds feed returned, with
     `max_days`: games that already started or start later are skipped here, with the reason.
     Pass a list as `unmatched` to collect games that should have matched but didn't."""
     now = now or datetime.now(timezone.utc)
@@ -234,6 +277,8 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
         start = odds.commence_time(game) if game else None
         if start and start <= now:
             return "game already started"
+        if start and start <= now + MIN_LEAD:
+            return f"game starts in under {MIN_LEAD.seconds // 60} minutes"
         if max_days is not None:
             too_far = (start > now + timedelta(days=max_days) if start else
                        group[0].game_date > (now + timedelta(days=max_days)).astimezone(EASTERN).date())
@@ -273,7 +318,7 @@ def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
             for side, price, prob in (("YES", m.yes_ask, fair.prob), ("NO", no_ask, 1 - fair.prob)):
                 if price and 0.02 <= price <= 0.98:
                     edges.append(Edge(sm, game, team, fair, side, price, prob))
-    edges.sort(key=lambda e: e.edge, reverse=True)
+    edges.sort(key=lambda e: e.score, reverse=True)
     return edges
 
 
@@ -283,10 +328,20 @@ class SportsPick:
     sizing: Sizing
     liquidity_known: bool
     max_stake: float  # the cap that applied to this pick, in dollars
+    max_price: float = 0.0  # still a pick up to this Kalshi price; above it the edge is too thin
 
     @property
     def expected_roi(self) -> float:
         return self.sizing.expected_profit / self.sizing.cost
+
+
+def price_limit(e: Edge, min_edge: float) -> float:
+    """The highest Kalshi price at which this is still a pick. Prices move between the
+    post and the trade, so this is the number to check against before buying."""
+    price = e.price
+    while price + 0.01 < 0.99 and replace(e, price=round(price + 0.01, 2)).score >= min_edge:
+        price = round(price + 0.01, 2)
+    return price
 
 
 def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25,
@@ -294,30 +349,53 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
                  min_edge: float = 0.02, max_picks: int = 5,
                  min_prob: float = 0.15, max_prob: float = 0.85,
                  top_of_book: Callable[[str], TopOfBook | None] | None = None,
+                 held: list[dict] | None = None, max_open_pct: float | None = None,
                  stats: Counter | None = None) -> list[SportsPick]:
     """Pick the best edges, at most one per game and bet type, and size them.
 
     Stake caps: `max_pct` of bankroll (2% = $30 on $1,500) when the fair price is solid
-    (3+ sportsbooks at Kalshi's exact line, and the order book was checked). Otherwise
-    `min_pct` (1% = $15). The total on any one game is capped at `game_cap_pct` (default:
-    the same as max_pct), since a team's winner and spread markets move together.
+    (3+ sportsbooks at Kalshi's exact line that agree with each other, the order book was
+    checked, and the edge isn't suspiciously large). Otherwise `min_pct` (1% = $15). The
+    total on any one game is capped at `game_cap_pct` (default: the same as max_pct), since
+    a team's winner and spread markets move together.
     Sides with a fair chance outside `min_prob`..`max_prob` are skipped: the fair price is
     least reliable for long shots and heavy favorites.
+    `held` is the paper trades still open from earlier runs (rows with ticker, side, cost).
+    They aren't picked again, they count toward their game's cap, and with `max_open_pct`
+    the total at risk across all open trades stays under that share of the bankroll.
     Kalshi's order book is checked right before sizing, so the price is current and the
     size never exceeds what's offered at that price."""
     stats = stats if stats is not None else Counter()
     game_cap = bankroll * (game_cap_pct if game_cap_pct is not None else max_pct)
     exposure: Counter = Counter()
     taken: set[tuple] = set()
+    holding: set[tuple[str, str]] = set()
+    at_risk = 0.0
+    for row in held or []:
+        try:
+            cost = float(row.get("cost") or 0)
+        except ValueError:
+            cost = 0.0
+        at_risk += cost
+        holding.add((row.get("ticker", ""), (row.get("side") or "").upper()))
+        game = ticker_game(row.get("ticker", ""))
+        if game:
+            exposure[game[0]] += cost
+            taken.add(game)
+    open_room = bankroll * max_open_pct - at_risk if max_open_pct is not None else None
+
     picks: list[SportsPick] = []
     for e in edges:
-        if len(picks) >= max_picks or e.edge < min_edge:
+        if len(picks) >= max_picks or e.score < min_edge:
             break
         if not min_prob <= e.win_prob <= max_prob:
-            # Removing the vig proportionally overstates big underdogs (books pad long shots
-            # the most), so a "5% fair chance" at 3 cents is usually not a real edge.
+            # Sportsbook prices are least reliable at the extremes, so a "5% fair chance"
+            # at 3 cents is usually not a real edge.
             stats[f"long shot or heavy favorite (fair chance outside {min_prob:.0%}-{max_prob:.0%}); "
                   f"sportsbook odds are unreliable there"] += 1
+            continue
+        if (e.sm.market.ticker, e.side) in holding:
+            stats["already an open paper trade from an earlier run"] += 1
             continue
         slot = (e.sm.game_id, e.sm.kind)
         if slot in taken:
@@ -327,6 +405,9 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
         if room < 1:
             stats["already at the per-game limit"] += 1
             continue
+        if open_room is not None and open_room < 1:
+            stats[f"open paper trades already at {max_open_pct:.0%} of bankroll (--max-open-pct)"] += 1
+            break
 
         available = None
         if top_of_book:
@@ -340,19 +421,22 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
                     stats["no one is selling that side right now"] += 1
                     continue
                 e = replace(e, price=price)  # a copy, so the caller's list is untouched
-                if e.edge < min_edge:
+                if e.score < min_edge:
                     stats["edge disappeared at the live order-book price"] += 1
                     continue
-        solid = e.fair.books >= 3 and e.fair.max_shift == 0 and available is not None
+        solid = (e.fair.books >= 3 and e.fair.max_shift == 0 and available is not None
+                 and e.fair.book_range <= BOOKS_AGREE and not e.suspect)
         cap = bankroll * (max_pct if solid else min_pct)
         sizing = size_bet(e.win_prob, e.price, bankroll=bankroll, kelly_mult=kelly_mult,
-                          max_stake=cap, available=available, game_room=room)
+                          max_stake=cap, available=available, game_room=room, open_room=open_room)
         if not sizing:
             stats["Kelly stake is less than one contract"] += 1
             continue
-        picks.append(SportsPick(e, sizing, available is not None, cap))
+        picks.append(SportsPick(e, sizing, available is not None, cap, price_limit(e, min_edge)))
         taken.add(slot)
         exposure[e.sm.game_id] += sizing.cost
+        if open_room is not None:
+            open_room -= sizing.cost
     return picks
 
 
@@ -436,6 +520,12 @@ class Slip:
         """Fair payout multiple, e.g. 12.5 means a $1 bet should return $12.50."""
         return 1 / self.win_prob
 
+    @property
+    def first_start(self) -> datetime | None:
+        """When the earliest leg's game starts: the slip has to be placed before then."""
+        starts = [leg.starts for leg in self.legs if leg.starts]
+        return min(starts) if starts else None
+
 
 BoldSlip = Slip  # older name
 
@@ -444,19 +534,22 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
                     min_prob: float = 0.30, max_prob: float = 0.80,
                     min_legs: int | None = None, exact_only: bool = False) -> Slip | None:
     """Best edge from each game, up to `legs` games. Legs must be close to or better than
-    fair before Kalshi's fee (`min_edge`), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so
-    every leg has a reason behind it. None if fewer than `min_legs` games qualify
+    fair after Kalshi's fee (`min_edge`, judged on `Edge.score` so nudged lines need a bit
+    more), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so every leg has
+    a reason behind it. None if fewer than `min_legs` games qualify
     (default: 3, or `legs` if smaller). Used for BOLD (4 legs), CRAZY (6 to 8) and, with
     `exact_only`, SHARP: legs whose fair price needed no line adjustment at all."""
     chosen: list[Edge] = []
     games: set[tuple] = set()
-    for e in edges:  # already sorted best edge first
+    for e in edges:  # already sorted best first
         if len(chosen) >= legs:
             break
-        if e.edge < min_edge:
+        if e.score < min_edge:
             break
         if e.sm.game_id in games or not min_prob <= e.win_prob <= max_prob:
             continue
+        if e.suspect:
+            continue  # an edge that big is likelier a data problem; don't build a slip on it
         if exact_only and e.fair.max_shift > 0:
             continue  # SHARP: only legs where the sportsbooks' line is exactly Kalshi's line
         chosen.append(e)

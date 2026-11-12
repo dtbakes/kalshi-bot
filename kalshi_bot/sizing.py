@@ -40,15 +40,16 @@ class Sizing:
     profit_if_win: float
     expected_profit: float
     kelly_full: float  # full-Kelly share of bankroll
-    limited_by: str  # what set the size: "kelly", "max stake", "game cap", "top of book"
+    limited_by: str  # what set the size: "kelly", "max stake", "game cap", "open-trades cap", "top of book"
 
 
 def size_bet(win_prob: float, price: float, *, bankroll: float, kelly_mult: float,
              max_stake: float, available: int | None, rate: float = TAKER_FEE_RATE,
-             game_room: float | None = None) -> Sizing | None:
+             game_room: float | None = None, open_room: float | None = None) -> Sizing | None:
     """How many contracts to buy. Starts from `kelly_mult` x Kelly, then caps at
-    `max_stake` dollars, at the money still allowed on this game (`game_room`), and at the
-    contracts offered at the best price (`available`; None = unknown, no cap).
+    `max_stake` dollars, at the money still allowed on this game (`game_room`) and across
+    all open trades (`open_room`), and at the contracts offered at the best price
+    (`available`; None = unknown, no cap).
     Returns None when the bet isn't worth one contract or has no edge after fees."""
     full = kelly_fraction(win_prob, price + fee_per_contract(price, rate))
     if full <= 0:
@@ -57,6 +58,8 @@ def size_bet(win_prob: float, price: float, *, bankroll: float, kelly_mult: floa
     limits = {"kelly": bankroll * kelly_mult * full, "max stake": max_stake}
     if game_room is not None:
         limits["game cap"] = game_room
+    if open_room is not None:
+        limits["open-trades cap"] = open_room
     budget_reason = min(limits, key=limits.get)
     contracts = math.floor(limits[budget_reason] / unit)
     limited_by = budget_reason

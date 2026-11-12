@@ -6,8 +6,9 @@ Research tool only. It never places orders.
     python main.py --no-ai          # just list candidate markets and their news
     python main.py --sample         # use bundled sample data instead of live Kalshi data
     python main.py --category economics --markets 8
-    python main.py --sports         # NBA + NFL: Kalshi vs sportsbook odds, Kelly-sized stakes
-    python main.py --sports --leagues nba,nfl,ncaab,ncaaf --bankroll 1500
+    python main.py --sports         # NBA, NFL, college: Kalshi vs sportsbook odds, Kelly-sized stakes
+    python main.py --sports --leagues nba,nfl --bankroll 1500
+    python main.py --check          # is everything set up and working?
 """
 
 from __future__ import annotations
@@ -17,17 +18,20 @@ import json
 import math
 import os
 import sys
+import traceback
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from kalshi_bot import discord, kalshi, news, odds, sports, tracker
+from kalshi_bot import discord, kalshi, news, odds, sports, state, tracker
 from kalshi_bot.picks import Combo, Pick, build_combos, rank_singles
 from kalshi_bot.sizing import size_bet
 
 ROOT = Path(__file__).parent
+OUTPUT = ROOT / "output"  # paper trades, saved runs, the odds cache (never goes to GitHub)
+LOW_CREDITS = 60  # warn when the odds feed has fewer credits than this left for the month
 DISCLAIMER = (
     "Research only, not financial advice. These are an AI's estimates and prediction "
     "markets are usually priced efficiently. Never risk money you can't afford to lose."
@@ -89,6 +93,11 @@ def parse_args() -> argparse.Namespace:
                         "long-shot edges are usually fake")
     s.add_argument("--min-books", type=int, default=2,
                    help="sportsbooks needed to trust a fair price (default 2)")
+    s.add_argument("--max-open-pct", type=float, default=20.0,
+                   help="most of the bankroll at risk across all open SAFE paper trades, %% (default 20)")
+    p.add_argument("--check", action="store_true",
+                   help="check the setup: keys, Kalshi, odds credits, Discord, the schedule (posts nothing "
+                        "unless you add --discord)")
     args = p.parse_args()
     if args.min_edge is None:
         args.min_edge = 0.02 if args.sports else 0.05
@@ -123,8 +132,9 @@ def bot_name() -> str:
     return os.getenv("CHOPPA_NAME", "").strip() or discord.BOT_NAME
 
 
-def _et(dt) -> str:
-    return dt.astimezone(sports.EASTERN).strftime("%a %b %d, %-I:%M %p ET") if dt else "time TBD"
+def _local(dt) -> str:
+    """A game time on this computer's clock, e.g. "Thu Nov 12, 4:00 PM PST"."""
+    return dt.astimezone().strftime("%a %b %d, %-I:%M %p %Z") if dt else "time TBD"
 
 
 def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: float) -> str:
@@ -134,12 +144,16 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
         "exact line" if e.fair.max_shift == 0 else
         f"books have {e.book_lines}, moved up to {e.fair.max_shift:g} pt to Kalshi's line")
     book = "order book checked" if pick.liquidity_known else "order book not checked; confirm the price"
+    limit = (f"still a pick up to ${pick.max_price:.2f}" if pick.max_price > e.price + 0.001
+             else "only at this price or lower")
+    warning = ("  ** unusually big: check the teams, line and start time on Kalshi first **"
+               if e.suspect else "")
     return "\n".join([
-        f"{i}. {e.sm.league.name}  ·  {e.matchup}  ·  {_et(e.starts)}",
+        f"{i}. {e.sm.league.name}  ·  {e.matchup}  ·  {_local(e.starts)}",
         f"   BET:    {e.bet}",
-        f"   Kalshi: BUY {e.side} @ ${e.price:.2f}  ({book})",
+        f"   Kalshi: BUY {e.side} @ ${e.price:.2f}  ({book}; {limit})",
         f"   Fair:   {e.win_prob:.1%} ({fair_src})",
-        f"   Edge:   ${e.edge:+.3f} per contract after Kalshi's fee",
+        f"   Edge:   ${e.edge:+.3f} per contract after Kalshi's fee{warning}",
         f"   Stake:  {s.contracts} contracts = ${s.contracts * s.price:.2f} + ${s.fee:.2f} fee = ${s.cost:.2f} "
         f"({s.cost / bankroll:.1%} of bankroll; set by {s.limited_by}, cap ${pick.max_stake:.0f})",
         f"   Payoff: win +${s.profit_if_win:.2f}  |  lose -${s.cost:.2f}  |  "
@@ -155,6 +169,8 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
         nudged = f", line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
                      f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged})")
+    if slip.first_start:
+        lines.append(f"   First game starts {_local(slip.first_start)}.")
     lines += [
         f"   Hits {slip.win_prob:.1%} of the time (about 1 in {slip.fair_payout:.0f}). "
         f"Fair payout: {slip.fair_payout:.1f}x, so ${stake:.2f} should pay about ${stake * slip.fair_payout:.2f}.",
@@ -165,6 +181,31 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
     return "\n".join(lines)
 
 
+def _remember_credits(seen: int | None) -> int | None:
+    """Save the odds-credit count when the feed just reported one. Otherwise (this run
+    used saved odds, or skipped every league) reuse a count saved in the last day."""
+    now = datetime.now(timezone.utc)
+    if seen is not None:
+        state.update(OUTPUT, odds_credits=seen, odds_credits_at=now.isoformat(timespec="seconds"))
+        return seen
+    saved = state.load(OUTPUT)
+    try:
+        fresh = now - datetime.fromisoformat(saved["odds_credits_at"]) < timedelta(days=1)
+        return int(saved["odds_credits"]) if fresh else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _post(message: dict, done: str) -> None:
+    """Send to Discord if a webhook is set up; say what happened either way."""
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    try:
+        posts = discord.send(webhook, message)
+        print(done if posts == 1 else f"{done} ({posts} posts, Discord's size limit)")
+    except discord.DiscordError as e:
+        print(f"Couldn't post to Discord: {e}")
+
+
 def run_sports(args: argparse.Namespace) -> int:
     try:
         leagues = [sports.LEAGUES[k.strip().lower()] for k in args.leagues.split(",") if k.strip()]
@@ -172,6 +213,9 @@ def run_sports(args: argparse.Namespace) -> int:
         print(f"Unknown league {e}. Choose from: {', '.join(sports.LEAGUES)}")
         return 1
 
+    live = not args.sample
+    problems: list[str] = []  # things worth knowing about this run; shown in Discord too
+    credits: int | None = None
     if args.sample:
         raw_markets, games_by_league, books = sports.load_sample(ROOT / "sample_data" / "sports.json")
         top_of_book = books.get
@@ -185,7 +229,7 @@ def run_sports(args: argparse.Namespace) -> int:
             return 1
         regions = os.getenv("ODDS_REGIONS", "us")
         raw_markets, games_by_league = [], {}
-        remaining = None
+        seen_credits = None
         for league in leagues:
             # Kalshi first: it's free, and if Kalshi has no games for this league in the
             # window, there's no reason to spend Odds API credits on it.
@@ -194,7 +238,9 @@ def run_sports(args: argparse.Namespace) -> int:
                 try:
                     found += kalshi.fetch_series_markets(series)
                 except Exception as e:
-                    print(f"  Kalshi {series}: couldn't fetch ({e})")
+                    print(f"  Kalshi {series}: couldn't fetch ({discord.scrub(str(e))})")
+                    problems.append(f"Kalshi didn't answer for {league.name} ({series}), "
+                                    f"so those markets were skipped this run.")
             n_games = sports.kalshi_games_in_window(kalshi.parse_markets(found), league, args.days)
             print(f"  {league.name}: {len(found)} open Kalshi markets, {n_games} games in the next {args.days:g} days")
             if not n_games:
@@ -202,44 +248,67 @@ def run_sports(args: argparse.Namespace) -> int:
                 continue
             try:
                 games, remaining = odds.fetch_odds(league.odds_sport, api_key, regions=regions,
-                                                   cache_dir=ROOT / "output" / "odds_cache",
+                                                   cache_dir=OUTPUT / "odds_cache",
                                                    cache_minutes=args.odds_cache_minutes)
             except odds.OddsAPIError as e:
                 print(f"  {league.name}: {e}")
+                problems.append(f"{league.name}: {e}")
                 continue
             games_by_league[league.key] = games
             raw_markets.extend(found)
             soon = [g for g in odds.upcoming(games) if sports.in_window(g, args.days)]
-            note = "from cache, no credits used" if remaining == "cached" else f"{remaining} credits left this month"
+            if remaining == "cached":
+                note = "from cache, no credits used"
+            else:
+                note = f"{remaining} credits left this month"
+                seen_credits = odds.credits_left(remaining) if odds.credits_left(remaining) is not None else seen_credits
             print(f"  {league.name}: {len(soon)} games with sportsbook odds ({note})")
-        if remaining not in (None, "cached") and remaining.isdigit() and int(remaining) < 60:
-            print(f"  Heads up: only {remaining} Odds API credits left this month. Each league costs "
-                  f"{odds.CREDITS_PER_CALL} per run; --leagues nba,nfl uses fewer.")
+        credits = _remember_credits(seen_credits)
+        if credits is not None and credits < LOW_CREDITS:
+            warning = (f"Only {credits} sportsbook-odds credits left this month. A run uses "
+                       f"{odds.CREDITS_PER_CALL} per league (up to {odds.CREDITS_PER_CALL * len(leagues)}); "
+                       f"--leagues nba,nfl uses fewer.")
+            print(f"  Heads up: {warning}")
+            problems.append(warning)
         top_of_book = kalshi.fetch_top_of_book
+
+    # Settle first, so a pick whose game just finished isn't still counted as held.
+    settled_now: list[dict] = []
+    held: list[dict] = []
+    if live:
+        try:
+            tracker.settle(OUTPUT, newly=settled_now)
+        except Exception as e:
+            print(f"Couldn't check results on Kalshi ({discord.scrub(str(e))}); will try next run.")
+            problems.append("Couldn't check results on Kalshi this run; it will try again next run.")
+        held = tracker.open_trades(OUTPUT)["safe"]
 
     markets = kalshi.parse_markets(raw_markets)
     stats: Counter = Counter()
     unmatched: list[str] = []
     edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books,
                               max_days=args.days, stats=stats, unmatched=unmatched)
+    compared = len({id(e.sm) for e in edges})
     picks = sports.choose_picks(
         edges, bankroll=args.bankroll, kelly_mult=args.kelly, max_pct=args.max_stake_pct / 100,
         min_pct=args.min_stake_pct / 100, min_edge=args.min_edge, max_picks=args.max_picks,
         min_prob=args.min_prob, max_prob=1 - args.min_prob,
-        top_of_book=top_of_book, stats=stats)
+        top_of_book=top_of_book, held=held, max_open_pct=args.max_open_pct / 100, stats=stats)
 
     print("\n" + "=" * 72)
     print(f"KALSHI SPORTS PICKS  ·  {datetime.now():%Y-%m-%d %H:%M}  ·  bankroll ${args.bankroll:,.0f}")
     print("=" * 72)
-    print(f"Compared {len({id(e.sm) for e in edges})} Kalshi markets with sportsbook prices.")
+    print(f"Compared {compared} Kalshi markets with sportsbook prices.")
     if picks:
         print(f"\nSAFE PICKS  ·  each has an edge over the sportsbooks, sized with {args.kelly:g}x Kelly")
         for i, pick in enumerate(picks, 1):
             print("\n" + fmt_sports_pick(i, pick, args.bankroll, args.kelly))
         total = sum(p.sizing.cost for p in picks)
-        print(f"\nTotal at risk on SAFE picks: ${total:.2f} ({total / args.bankroll:.1%} of bankroll)")
+        print(f"\nTotal at risk on new SAFE picks: ${total:.2f} ({total / args.bankroll:.1%} of bankroll)")
+    elif problems and not compared:
+        print("\nSAFE PICKS: none, because nothing could be compared this run (see the problems below).")
     else:
-        print(f"\nSAFE PICKS: none. No Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees.")
+        print(f"\nSAFE PICKS: none new. No Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees.")
         print("That's normal: Kalshi's sports prices usually track the books closely.")
 
     slips: list[tuple[str, sports.Slip, float]] = []
@@ -283,14 +352,15 @@ def run_sports(args: argparse.Namespace) -> int:
     for e in edges:
         # YES on one team and NO on the other is the same bet; show it once.
         key = (e.sm.game_id, e.sm.kind, e.bet.split(" (")[0])
-        if e.edge < args.min_edge and key not in seen and len(near) < 5:
+        if e.score < args.min_edge and key not in seen and len(near) < 5:
             seen.add(key)
             near.append(e)
     if near:
         print("\nClosest calls (not recommended):")
         for e in near:
+            nudged = f" (line nudged {e.fair.max_shift:g} pt, so it needs more)" if e.fair.max_shift else ""
             print(f"  {e.edge:+.3f}  {e.sm.league.name} {e.matchup}: {e.bet}, "
-                  f"Kalshi {e.side} ${e.price:.2f} vs fair {e.win_prob:.1%}")
+                  f"Kalshi {e.side} ${e.price:.2f} vs fair {e.win_prob:.1%}{nudged}")
     if stats:
         print("\nSkipped:")
         for reason, count in stats.most_common():
@@ -304,41 +374,91 @@ def run_sports(args: argparse.Namespace) -> int:
     print("\nSportsbook odds can move before you trade. Check the Kalshi price again first.")
     print(SPORTS_DISCLAIMER + "\n")
 
-    # Paper trading first, so the Discord post can say what was logged and what settled.
-    out_dir = ROOT / "output"
-    settled_now: list[dict] = []
+    # Paper trading, before the Discord post, so the post can say what was logged and what settled.
     summary: dict = {}
+    still_open: dict = {}
     paper_note = ""
-    if not args.sample:
+    if live:
+        tracker.record_marks(edges, OUTPUT)  # the line check on picks from earlier runs
         logged = [tier for tier, slip, stake in slips
-                  if tracker.record_bold_slip(slip, stake, out_dir, tier=tier)]
-        added = tracker.record_sports_picks(picks, out_dir) if picks else 0
+                  if tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier)]
+        added = tracker.record_sports_picks(picks, OUTPUT) if picks else 0
         if added or logged:
             parts = ([f"{added} SAFE pick{'s' if added != 1 else ''}"] if added else []) + [t.upper() for t in logged]
             paper_note = "Paper-traded this run: " + ", ".join(parts) + "."
             print(paper_note + " Saved in output/ and scored automatically.")
-        try:
-            tracker.settle(out_dir, newly=settled_now)
-        except Exception as e:
-            print(f"Couldn't check results on Kalshi ({e}); will try next run.")
+        not_logged = [tier.upper() for tier, _, _ in slips if tier not in logged]
+        if not_logged:
+            print(f"Not logged again ({', '.join(not_logged)}): one slip per tier per day is paper-traded.")
         for s_ in settled_now:
-            print(f"  {'WON ' if s_['won'] else 'LOST'} {s_['label']}: {s_['text']} ({s_['pnl']:+.2f})")
-        summary = tracker.summary(out_dir)
+            verdict = "VOID" if s_.get("void") else "WON " if s_["won"] else "LOST"
+            print(f"  {verdict} {s_['label']}: {s_['text']} ({s_['pnl']:+.2f})")
+        summary = tracker.summary(OUTPUT)
+        still_open = tracker.open_trades(OUTPUT)
+        if still_open["safe"]:
+            print(f"\nOPEN PAPER TRADES  ·  ${still_open['at_risk']:.2f} at risk, slips included")
+            for r in still_open["safe"]:
+                now_text = (f"  |  Kalshi now ${float(r['last_mark']):.2f}, books' fair {float(r['last_fair']):.0%}"
+                            if r.get("last_mark") and r.get("last_fair") else "")
+                print(f"  {r['bet']}  ({r['game']})  {r['side']} @ ${float(r['price']):.2f}, "
+                      f"${float(r['cost']):.2f} at risk{now_text}")
+    if problems:
+        print("\nProblems this run:")
+        for line in problems:
+            print(f"  - {line}")
 
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
-    if webhook and not args.no_discord and (args.discord or not args.sample):
-        message = discord.build_message(picks=picks, slips=slips, bankroll=args.bankroll,
-                                        compared=len({id(e.sm) for e in edges}),
-                                        min_edge=args.min_edge, sample=args.sample,
-                                        settled=settled_now, summary=summary, note=paper_note,
-                                        name=bot_name())
-        try:
-            discord.send(webhook, message)
-            print("Posted to Discord.")
-        except discord.DiscordError as e:
-            print(f"Couldn't post to Discord: {e}")
+    if webhook and not args.no_discord and (args.discord or live):
+        _post(discord.build_message(
+            picks=picks, slips=slips, bankroll=args.bankroll, compared=compared, min_edge=args.min_edge,
+            sample=args.sample, settled=settled_now, summary=summary, note=paper_note, name=bot_name(),
+            open_trades=still_open, problems=problems, credits=credits,
+            mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
     elif args.discord and not webhook:
         print("DISCORD_WEBHOOK_URL isn't set in .env, so nothing was posted (see README, \"Discord alerts\").")
+    return 0
+
+
+def report_crash(error: Exception, args: argparse.Namespace) -> int:
+    """A run died partway. Say why in the terminal and the saved run file, and in Discord
+    too, since that's where the picks were expected. Secrets are blanked out everywhere."""
+    frames = traceback.extract_tb(error.__traceback__)[-3:]  # the last few steps, innermost last
+    where = " > ".join(f"{Path(f.filename).name}:{f.lineno}" for f in frames) or "unknown"
+    text = discord.scrub(f"{type(error).__name__}: {error}\nWhere: {where}")
+    print("\nThe run stopped on an error:\n" + text + "\n")
+    print(discord.scrub("".join(traceback.format_exception(type(error), error, error.__traceback__))))
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord and (args.discord or not args.sample):
+        _post(discord.crash_message(text, name=bot_name()), "Reported the error to Discord.")
+    return 1
+
+
+def run_check(args: argparse.Namespace) -> int:
+    from kalshi_bot import doctor
+
+    print("Checking the setup (this spends no odds credits)...\n")
+    results = doctor.run(ROOT, OUTPUT)
+    text = doctor.report(results)
+    print(text + "\n")
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if args.discord and webhook:
+        _post({"username": bot_name(),
+               "embeds": [{"title": f"🩺 {bot_name()}'s checkup", "color": discord.COLORS["header"],
+                           "description": text[:4000]}]}, "Posted the checkup to Discord.")
+    return 1 if any(status == doctor.BAD for status, _ in results) else 0
+
+
+def run_scoreboard(args: argparse.Namespace) -> int:
+    print("Checking Kalshi for results...")
+    settled_now: list[dict] = []
+    settled = tracker.settle(OUTPUT, newly=settled_now)
+    print(f"{settled} results updated.")
+    print(tracker.scoreboard(OUTPUT))
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord:
+        _post(discord.scoreboard_message(tracker.summary(OUTPUT), settled_now, name=bot_name(),
+                                         open_trades=tracker.open_trades(OUTPUT), bankroll=args.bankroll),
+              "Posted the scoreboard to Discord.")
     return 0
 
 
@@ -346,24 +466,13 @@ def main() -> int:
     load_dotenv(ROOT / ".env")
     args = parse_args()
 
-    if args.scoreboard:
-        print("Checking Kalshi for results...")
-        settled_now: list[dict] = []
-        settled = tracker.settle(ROOT / "output", newly=settled_now)
-        print(f"{settled} results updated.")
-        print(tracker.scoreboard(ROOT / "output"))
-        webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
-        if webhook and not args.no_discord:
-            try:
-                discord.send(webhook, discord.scoreboard_message(
-                    tracker.summary(ROOT / "output"), settled_now, name=bot_name()))
-                print("Posted the scoreboard to Discord.")
-            except discord.DiscordError as e:
-                print(f"Couldn't post to Discord: {e}")
-        return 0
-
-    if args.sports:
-        return run_sports(args)
+    if args.check:
+        return run_check(args)
+    if args.scoreboard or args.sports:
+        try:
+            return run_scoreboard(args) if args.scoreboard else run_sports(args)
+        except Exception as e:  # report it where it'll be seen, instead of dying quietly
+            return report_crash(e, args)
 
     print("Fetching open Kalshi markets...")
     if args.sample:
@@ -450,12 +559,12 @@ def main() -> int:
     print(f"\n{DISCLAIMER}\n")
 
     if not args.sample:
-        added = tracker.record_run(candidates, estimates, singles, ROOT / "output", stake=args.stake)
+        added = tracker.record_run(candidates, estimates, singles, OUTPUT, stake=args.stake)
         print(f"Paper trading: logged {len(estimates)} estimates and {added} new picks to output/. "
               f"Run `python3 main.py --scoreboard` after they settle.")
 
     if args.save:
-        out = ROOT / "output"
+        out = OUTPUT
         out.mkdir(exist_ok=True)
         path = out / f"picks-{datetime.now():%Y%m%d-%H%M%S}.json"
         path.write_text(json.dumps({

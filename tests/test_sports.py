@@ -72,6 +72,17 @@ def test_american_odds_and_devig():
     assert fair == [pytest.approx(0.5), pytest.approx(0.5)]
 
 
+def test_devig_takes_the_same_off_each_side():
+    # -300 / +250: scaling both sides would call the underdog 27.6%. Books pad the
+    # underdog more than that, so the same amount comes off each side: 26.8%.
+    favorite, underdog = odds.devig([odds.american_to_prob(-300), odds.american_to_prob(250)])
+    assert favorite + underdog == pytest.approx(1)
+    assert underdog == pytest.approx(0.2679, abs=0.0005)
+    long_shot = odds.devig([odds.american_to_prob(1700), odds.american_to_prob(-5000)])[0]
+    assert 0.03 < long_shot < 0.04  # was 5.4% the old way, which made a 3-cent contract look cheap
+    assert odds.devig([0.5, 0.3, 0.3]) == [pytest.approx(0.5 / 1.1), pytest.approx(0.3 / 1.1), pytest.approx(0.3 / 1.1)]
+
+
 def test_shift_line_moves_probability_the_right_way():
     assert odds.shift_line(0.5, 3.5, 3.5, 12) == pytest.approx(0.5)
     harder = odds.shift_line(0.5, 3.5, 5.5, 12)  # must win by more
@@ -261,6 +272,16 @@ def test_nfl_spreads_never_move_across_3_or_7():
     assert odds.crosses_key_number(2.5, 3.5, (3, 7))
     assert odds.crosses_key_number(7.5, 6.5, (3, 7))
     assert not odds.crosses_key_number(3.5, 4.5, (3, 7))
+    # A sportsbook line of exactly -3 (bet refunded on a 3-point win) can't be turned into
+    # Kalshi's "wins by over 3.5" or "over 2.5" either: that's all about the margin being 3.
+    assert odds.crosses_key_number(3, 3.5, (3, 7)) and odds.crosses_key_number(3, 2.5, (3, 7))
+    assert odds.crosses_key_number(7, 7.5, (3, 7))
+    assert odds.crosses_key_number(-0.5, 0.5, ())  # games don't end level
+    assert not odds.crosses_key_number(4, 4.5, (3, 7))
+    on_three = {"bookmakers": [_book(b, "West Virginia Mountaineers", "Colorado Buffaloes", (-160, 135), 3, 55.5)
+                               for b in "ABC"]}
+    assert odds.fair_value(on_three, "spread", team="West Virginia Mountaineers", line=3.5, sd=15.5,
+                           max_shift=1.0, key_numbers=(3, 7)) is None
     game = {"bookmakers": [_book(b, "New York Giants", "Washington Commanders", (-140, 120), 2.5, 44.5)
                            for b in "ABC"]}
     kw = dict(team="New York Giants", sd=13.5, max_shift=1.0, key_numbers=(3, 7))
@@ -424,15 +445,15 @@ def test_choppa_posts_results_and_scoreboard(tmp_path, sample):
 
 
 def test_safe_picks_skip_long_shots():
-    # Boston College at +1700 / Notre Dame at -5000: proportional devig says 5.4%, Kalshi asks 3 cents.
+    # Boston College at +1200 / Notre Dame at -5000: fair chance about 4.8%, Kalshi asks 2 cents.
     game = {"home_team": "Notre Dame Fighting Irish", "away_team": "Boston College Eagles",
             "commence_time": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
             "bookmakers": [{"title": b, "markets": [{"key": "h2h", "outcomes": [
-                {"name": "Boston College Eagles", "price": 1700},
+                {"name": "Boston College Eagles", "price": 1200},
                 {"name": "Notre Dame Fighting Irish", "price": -5000}]}]} for b in "ABCD"]}
     date = (datetime.now(timezone.utc) + timedelta(days=2)).astimezone(sports.EASTERN).strftime("%y%b%d").upper()
     m = _market(f"KXNCAAFGAME-{date}BCND-BC", "Boston College at Notre Dame Winner?", "Boston College",
-                ya=0.03, yb=0.02)
+                ya=0.02, yb=0.01)
     edges = sports.find_edges([m], {"ncaaf": [game]}, [sports.LEAGUES["ncaaf"]])
     assert edges[0].side == "YES" and edges[0].edge > 0.02 and edges[0].win_prob < 0.06
     stats = Counter()
