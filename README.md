@@ -5,7 +5,7 @@ A Python command-line tool with two modes:
 - **Sports mode** (`--sports`, the main one): compares Kalshi's NBA, NFL and college basketball/football game markets (winners, spreads, totals) with sportsbook odds, flags Kalshi prices that are cheaper than the sportsbooks' fair price after Kalshi's fee, and sizes each bet with fractional Kelly.
 - **General mode**: scans other open [Kalshi](https://kalshi.com) prediction markets (economics, politics, weather...), pulls recent news for each one, asks Claude to estimate the real probability, and prints a short list of suggested trades: single picks, 2 to 3 leg combos, or nothing at all when there's no edge.
 
-> **Status: work in progress.** The pipeline runs end to end against live Kalshi data, and I'm paper trading it now to see whether its picks actually beat the market before adding alerts or anything else.
+> **Status: paper trading.** Sports mode runs on a schedule and posts to Discord as Choppa. It's paper trading until about 50 SAFE picks have settled, to see whether the picks actually beat the market.
 
 > **Research tool, not financial advice.** It never places orders. Prediction markets already price in most public news, so expect "no recommended trades" often. That's the bot being honest, not broken.
 
@@ -34,6 +34,9 @@ picks.py ───────────► edge = bot's win chance − price 
 | `kalshi_bot/odds.py` | Sportsbook odds from The Odds API, vig removal, consensus fair price, small line adjustments |
 | `kalshi_bot/sizing.py` | Kalshi taker fee per order and fractional Kelly stake sizing with caps |
 | `kalshi_bot/teams.py` | NBA/NFL team names and ticker abbreviations, for matching Kalshi to sportsbooks |
+| `kalshi_bot/discord.py` | Discord cards, splitting big posts, hiding secrets from anything posted |
+| `kalshi_bot/doctor.py` | `--check`: is everything set up and working? |
+| `kalshi_bot/state.py` | Small facts kept between runs (odds credits left) |
 | `tests/test_picks.py` | Unit tests that run offline against `sample_data/events.json` |
 | `tests/test_sports.py` | Sports-mode tests that run offline against `sample_data/sports.json` |
 
@@ -67,6 +70,18 @@ You need Python 3.10 or newer. Check with `python --version` (on Mac it may be `
    ANTHROPIC_API_KEY=sk-ant-...
    ```
    `.env` is in `.gitignore`, so your key won't end up on GitHub.
+
+## Daily cheat sheet
+
+You shouldn't need the terminal day to day: Choppa posts every scheduled run to Discord. When you do:
+
+```bash
+python main.py --check              # is everything working? keys, Kalshi, odds credits, Discord, schedule
+python main.py --check --discord    # same, and post the checkup to Discord
+python main.py --scoreboard         # results so far (also posted to Discord)
+bash scripts/run_picks.sh           # run the picks right now, same as the schedule does
+git pull                            # get the latest version after a pull request is merged
+```
 
 ## Running it
 
@@ -162,6 +177,17 @@ How stakes are sized, for a $1,500 bankroll:
 - Never more contracts than are offered at the best Kalshi price (**top of book**).
 - No long shots or heavy favorites: SAFE picks need a fair chance between 15% and 85% (`--min-prob`). Sportsbooks pad long-shot prices the most, so a 3-cent contract that looks 2 cents underpriced usually isn't.
 - At most 2% ($30) total on one game, since a team's winner and spread markets win or lose together. Only one pick per game per bet type.
+- Picks from earlier runs that haven't settled count too: they're never recommended again, they use up their game's 2%, and all open SAFE picks together stay under 20% of the bankroll (`--max-open-pct`).
+
+How the fair price is kept honest:
+
+- **Vig removal**: each book's margin comes off both sides equally (for two outcomes this is Shin's method). Scaling both sides instead overstates underdogs, which is how a 3-cent long shot once looked like a SAFE pick.
+- **Exact lines first**: when 3 or more books post Kalshi's exact line, books at other lines are ignored.
+- **Nudged lines need more edge**: 1.5 cents more per point the line was moved.
+- **Football key numbers**: a spread is never moved onto or across 3 or 7 (or 0). A book line of exactly -3 refunds bets on a 3-point win, so it says little about Kalshi's "wins by over 3.5".
+- **Too good to be true**: an edge of 8 cents or more is flagged "check by hand", kept at the 1% cap, and never used in a slip. On game markets that size is usually a data problem.
+- Books that disagree with each other by more than 4 points also keep a pick at the 1% cap, and games starting within 5 minutes are skipped.
+- Each pick says how high the Kalshi price can go before it stops being a pick ("still a pick up to $0.54").
 
 Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to the cent once per order. Some series use a different rate; check kalshi.com/fee-schedule.
 
@@ -177,7 +203,7 @@ College games are matched by school name ("Iowa St." to "Iowa State Cyclones"), 
 | **BOLD** | Best-value leg from each of 4 games (`--bold-legs`) | Fun money, $5 (`--bold-stake`) |
 | **CRAZY** | Same idea with 7 legs (`--crazy-legs`, needs at least 6 games) | Lottery-ticket money, $2 (`--crazy-stake`) |
 
-When Kalshi's spread or total line differs from the sportsbooks' line, the bot nudges the fair price by a point or two; those legs are marked "line nudged" and are a bit less reliable. SHARP uses none of them. SHARP, BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`.
+When Kalshi's spread or total line differs from the sportsbooks' line, the bot nudges the fair price by a point or two; those legs are marked "line nudged" and are a bit less reliable. SHARP uses none of them. SHARP, BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`. SHARP, BOLD and CRAZY are paper-traded once per day each, so the scoreboard doesn't count the same bet several times.
 
 ### Discord alerts
 
@@ -204,13 +230,13 @@ Setup, one time (about 5 minutes):
 
    Cards marked "SAMPLE DATA" should appear in the channel within a few seconds.
 
-The bot posts as **Choppa** (set `CHOPPA_NAME=` in `.env` to rename it). Besides the picks, each post says which picks and slips Choppa paper-traded this run, lists paper trades that just settled with a ✅ or ❌ and the pretend profit or loss, and ends with a **scoreboard** card: wins, P/L and what was expected for SAFE, SAFE COMBO, BOLD and CRAZY. Results are checked on every run, so you never need the terminal for the scoreboard. `python main.py --scoreboard` still works and posts the scoreboard to Discord too.
+The bot posts as **Choppa** (set `CHOPPA_NAME=` in `.env` to rename it). Set `DISCORD_MENTION=@everyone` to get pinged only when there are new SAFE picks. Busy runs go out as two or three posts (Discord allows 10 cards per post), and a run that hits a problem (odds credits out, Kalshi down) says so in a ⚠️ card instead of looking like a quiet day. If a run crashes, Choppa posts the error, with keys and the webhook blanked out. Besides the picks, each post says which picks and slips Choppa paper-traded this run, lists paper trades that just settled with a ✅ or ❌ and the pretend profit or loss, shows the **open paper trades** still waiting (with Kalshi's price now), and ends with a **scoreboard** card: overall P/L, wins, P/L and what was expected for each tier, by league and bet type once there are enough, and a **line check**: for picks looked at again before the game, did the edge hold up and did Kalshi's price move our way? That shows whether the edges are real much sooner than wins and losses do. Kalshi games settled with no winner show as ⚪ void, and anything Kalshi never settles is voided after 10 days so it stops counting as open. Results are checked on every run, so you never need the terminal for the scoreboard. `python main.py --scoreboard` still works and posts the scoreboard to Discord too.
 
 From then on, every `python main.py --sports` run, including the scheduled ones, posts to Discord. Use `--no-discord` to skip a run. Treat the webhook URL like a password: anyone who has it can post in your channel. It lives only in `.env`, which never goes to GitHub. If it leaks, delete the webhook in Discord and make a new one.
 
 ### Automatic runs (Mac)
 
-The best time to look is shortly after injury news, when sportsbooks move first and Kalshi sometimes lags. The schedule runs every day at **2:30 PM** (NBA and college basketball game-day injury updates are out, first tip is around 4 PM Pacific) and **Sundays at 9:00 AM** (NFL inactives come out 90 minutes before the 10 AM Pacific kickoffs). That's about 320 Odds API credits a month, inside the free 500.
+The best time to look is shortly after injury news, when sportsbooks move first and Kalshi sometimes lags. The schedule runs every day at **2:30 PM** (NBA and college basketball game-day injury updates are out, first tip is around 4 PM Pacific) and **Sundays at 9:00 AM** (NFL inactives come out 90 minutes before the 10 AM Pacific kickoffs). With all four leagues in season a run uses up to 12 Odds API credits, so about 400 a month, inside the free 500. `python main.py --check` shows how many are left, and so does the Discord header.
 
 Set it up once, from the `kalshi-bot` folder in the VS Code terminal:
 
@@ -218,7 +244,7 @@ Set it up once, from the `kalshi-bot` folder in the VS Code terminal:
 bash scripts/install_schedule.sh
 ```
 
-It runs a test right away. Each run saves its output to `output/runs/` (the newest is always `output/runs/latest.txt`), shows a Mac notification, and opens the results in TextEdit when there are SAFE picks.
+It runs a test right away. Each run saves its output to `output/runs/` (the newest is always `output/runs/latest.txt`) and shows a Mac notification. Without Discord set up it also opens the results in TextEdit when there are SAFE picks. After the Mac wakes up, the run waits up to 2 minutes for the internet to come back.
 
 - Other times: `DAILY=15:00 SUNDAY=09:15 bash scripts/install_schedule.sh`
 - Run it by hand the same way: `bash scripts/run_picks.sh`
@@ -267,8 +293,7 @@ Then create an empty repo on github.com (no README), and run the two `git remote
 ## Ideas for v2
 
 - Let Claude search the web itself (Claude's web search tool) instead of relying on RSS headlines.
-- Run it on a schedule and send picks to Discord or Telegram.
-- Sports: track closing line value (did Kalshi's price move toward our side before the game?), which shows skill much sooner than win/loss does.
+- Run it in the cloud (e.g. GitHub Actions) so the Mac doesn't have to be awake.
 - Sports: player props, once their settlement rules and liquidity are checked.
 - Once paper trading shows an edge (much later, carefully): order placement via Kalshi's authenticated API.
 

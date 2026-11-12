@@ -12,6 +12,14 @@ else PY=python3
 fi
 
 mkdir -p output/runs
+
+# Right after the Mac wakes up, Wi-Fi can take a minute to reconnect. Wait up to 2 minutes
+# for Kalshi to answer, so a wake-up run doesn't fail on "no internet".
+for _ in $(seq 1 24); do
+  curl -s -o /dev/null -m 5 https://api.elections.kalshi.com/trade-api/v2/exchange/status && break
+  sleep 5
+done
+
 out="output/runs/$(date +%Y-%m-%d_%H%M).txt"
 "$PY" main.py --sports "$@" > "$out" 2>&1
 status=$?
@@ -29,7 +37,11 @@ else
   msg="No SAFE picks right now. BOLD/CRAZY slips are in output/runs/latest.txt."
 fi
 osascript -e "display notification \"$msg\" with title \"Kalshi picks\" sound name \"Glass\"" 2>/dev/null
-if [ $status -eq 0 ] && [ "$safe" -gt 0 ] && [ "${OPEN_RESULTS:-1}" = "1" ]; then
+# With Discord set up, the picks are already on your phone, so TextEdit stays closed
+# (set OPEN_RESULTS=1 to open it anyway).
+default_open=1
+grep -qE '^DISCORD_WEBHOOK_URL=.+' .env 2>/dev/null && default_open=0
+if [ $status -eq 0 ] && [ "$safe" -gt 0 ] && [ "${OPEN_RESULTS:-$default_open}" = "1" ]; then
   open -e "$out" 2>/dev/null  # opens in TextEdit
 fi
 exit $status

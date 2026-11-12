@@ -5,8 +5,8 @@ and you get a fair probability for each side. When Kalshi sells that side for le
 fair probability (after Kalshi's fee), that's an edge.
 
 Free tier: 500 credits a month. One call for one league with winners, spreads and totals
-from US books costs 3 credits, so an NBA + NFL run costs 6. Responses are cached for a few
-minutes so re-running doesn't spend credits.
+from US books costs 3 credits, so a run with all four leagues in season costs 12. Responses
+are cached for a few minutes so re-running doesn't spend credits.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from statistics import NormalDist
 import requests
 
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport}/odds"
+SPORTS_URL = "https://api.the-odds-api.com/v4/sports"  # list of sports; costs no credits
 CREDITS_PER_CALL = 3  # one league, three bet types (h2h, spreads, totals), one region
 _NORMAL = NormalDist()
 
@@ -64,6 +65,29 @@ def fetch_odds(sport_key: str, api_key: str, *, regions: str = "us",
     return games, remaining
 
 
+def credits_left(value) -> int | None:
+    """The x-requests-remaining header as a number ("412" or "412.0"), else None."""
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch_credits(api_key: str, timeout: int = 15) -> int | None:
+    """Check the key and read how many credits are left, using an endpoint that costs
+    none. Raises OddsAPIError (never containing the key) if the key is rejected or the
+    service can't be reached. None if the key works but no count came back."""
+    try:
+        resp = requests.get(SPORTS_URL, params={"apiKey": api_key}, timeout=timeout)
+    except requests.RequestException as e:
+        raise OddsAPIError(f"couldn't reach The Odds API ({type(e).__name__})") from None
+    if resp.status_code == 401:
+        raise OddsAPIError("The Odds API rejected the key. Check ODDS_API_KEY in your .env file.")
+    if resp.status_code >= 400:
+        raise OddsAPIError(f"The Odds API returned HTTP {resp.status_code}.")
+    return credits_left(resp.headers.get("x-requests-remaining"))
+
+
 def american_to_prob(price: float) -> float:
     """-150 -> 0.600, +130 -> 0.435 (includes the book's margin)."""
     price = float(price)
@@ -71,7 +95,16 @@ def american_to_prob(price: float) -> float:
 
 
 def devig(probs: list[float]) -> list[float]:
-    """Scale the outcomes' implied probabilities so they add up to 100%."""
+    """Remove the bookmaker's margin so the outcomes add up to 100%.
+
+    Two outcomes (every market this bot reads): take the same amount off each side. For
+    two outcomes that is exactly what Shin's method gives, and it tracks real results
+    better than scaling both sides by one factor, because books pad the underdog's price
+    the most. Example: -300 / +250 makes the underdog 26.8%, where scaling says 27.6%.
+    Any other number of outcomes: scale them, the simple method."""
+    if len(probs) == 2:
+        a, b = probs
+        return [(1 + a - b) / 2, (1 + b - a) / 2]
     total = sum(probs)
     return [p / total for p in probs]
 
@@ -87,6 +120,9 @@ def shift_line(prob_over: float, book_line: float, target_line: float, sd: float
     return 1 - _NORMAL.cdf((target_line - mean) / sd)
 
 
+EXACT_BOOKS = 3  # with this many books at Kalshi's exact line, ignore the books that need nudging
+
+
 @dataclass
 class FairValue:
     prob: float  # fair probability that the Kalshi market resolves YES
@@ -95,6 +131,13 @@ class FairValue:
     by_book: dict[str, float] = field(default_factory=dict)
     book_lines: list[float] = field(default_factory=list)  # the books' own lines (spread/total)
 
+    @property
+    def book_range(self) -> float:
+        """How far apart the books are (highest fair chance minus lowest). A wide range
+        means the line is moving or one book is stale, so the median is less trustworthy."""
+        values = list(self.by_book.values())
+        return max(values) - min(values) if values else 0.0
+
 
 def _two_way(market: dict) -> list[dict] | None:
     outcomes = market.get("outcomes") or []
@@ -102,10 +145,15 @@ def _two_way(market: dict) -> list[dict] | None:
 
 
 def crosses_key_number(a: float, b: float, key_numbers: tuple[int, ...]) -> bool:
-    """True if a final margin equal to a key number would land between the two lines.
-    Moving -2.5 to -3.5 crosses 3; moving -3.5 to -4.5 doesn't."""
+    """True if moving a spread line from `a` to `b` touches a margin that games land on
+    far more (or far less) often than a bell curve expects: a key number such as 3 or 7
+    in football, or 0 (games almost never end level).
+    Both ends count. A sportsbook line of exactly -3 refunds the bet when the margin is 3,
+    so turning it into Kalshi's "wins by over 3.5" depends entirely on how often the
+    margin is exactly 3, which is the one thing the bell curve gets badly wrong.
+    Moving -2.5 to -3.5 or -3 to -3.5 touches 3; moving -3.5 to -4.5 doesn't."""
     lo, hi = sorted((a, b))
-    return any(lo < k < hi or (lo < k == hi) for k in key_numbers)
+    return any(lo <= sign * k <= hi for k in (0, *key_numbers) for sign in (1, -1))
 
 
 def book_probability(book: dict, kind: str, *, team: str | None, line: float | None,
@@ -114,8 +162,8 @@ def book_probability(book: dict, kind: str, *, team: str | None, line: float | N
     """One bookmaker's fair probability for a Kalshi-style question, plus how far the line
     had to be moved, plus the book's own line. kind: 'winner' (team wins), 'spread' (team
     wins by more than line), 'total' (combined points over line). None if this book doesn't
-    offer it, its line is too far from Kalshi's, or (spreads) moving it would cross a key
-    number like 3 or 7 in the NFL, where a bell curve badly underestimates how often
+    offer it, its line is too far from Kalshi's, or (spreads) moving it would touch a key
+    number like 3 or 7 in football, where a bell curve badly underestimates how often
     games land exactly on that margin."""
     key = {"winner": "h2h", "spread": "spreads", "total": "totals"}[kind]
     market = next((m for m in book.get("markets", []) if m.get("key") == key), None)
@@ -153,21 +201,23 @@ def fair_value(game: dict, kind: str, *, team: str | None = None, line: float | 
                sd: float = 13.0, max_shift: float = 1.5, min_books: int = 2,
                key_numbers: tuple[int, ...] = ()) -> FairValue | None:
     """Median fair probability across bookmakers. None if fewer than `min_books` offer it
-    (at or near the Kalshi line)."""
-    by_book: dict[str, float] = {}
-    shifts, lines = [], []
+    (at or near the Kalshi line). When at least EXACT_BOOKS books post Kalshi's exact line,
+    only those are used: a real quote at the line beats one moved there with a formula."""
+    exact: dict[str, tuple] = {}
+    nudged: dict[str, tuple] = {}
     for book in game.get("bookmakers", []):
         result = book_probability(book, kind, team=team, line=line, sd=sd, max_shift=max_shift,
                                   key_numbers=key_numbers)
         if result:
-            by_book[book.get("title") or book.get("key", "?")] = result[0]
-            shifts.append(result[1])
-            if result[2] is not None:
-                lines.append(result[2])
-    if len(by_book) < min_books:
+            name = book.get("title") or book.get("key", "?")
+            (exact if result[1] == 0 else nudged)[name] = result
+    used = exact if len(exact) >= max(min_books, EXACT_BOOKS) else {**exact, **nudged}
+    if len(used) < min_books:
         return None
-    return FairValue(statistics.median(by_book.values()), len(by_book), max(shifts), by_book,
-                     sorted(set(lines)))
+    by_book = {name: r[0] for name, r in used.items()}
+    lines = sorted({r[2] for r in used.values() if r[2] is not None})
+    return FairValue(statistics.median(by_book.values()), len(by_book),
+                     max(r[1] for r in used.values()), by_book, lines)
 
 
 def commence_time(game: dict) -> datetime | None:
