@@ -15,7 +15,7 @@ from .sports import Edge, Slip, SportsPick
 
 BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
 COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C, "bold": 0xE67E22,
-          "crazy": 0x9B59B6, "none": 0x95A5A6}
+          "crazy": 0x9B59B6, "sharp": 0x3498DB, "none": 0x95A5A6}
 _MAX_EMBEDS = 10  # Discord's limit per message
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
 
@@ -58,12 +58,15 @@ def pick_card(i: int, pick: SportsPick, bankroll: float) -> dict:
 
 def _leg(e: Edge) -> str:
     return (f"• **{e.bet}**\n  {e.sm.league.name} · {e.matchup}\n"
-            f"  Kalshi {e.side} ${e.price:.2f} · fair {e.win_prob:.0%} · edge {_cents(e.edge)}")
+            f"  Kalshi {e.side} ${e.price:.2f} · fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
+            + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""))
 
 
 def slip_card(tier: str, slip: Slip, stake: float) -> dict:
     icon, blurb = {
         "safe combo": ("🔷", "SAFE picks stacked. Only take it if Kalshi's combo pays at least the fair payout."),
+        "sharp": ("🔵", "Like BOLD, but only legs where the sportsbooks' line is exactly Kalshi's line. "
+                        "No line nudging, so these fair prices are the most reliable."),
         "bold": ("🟠", "Just for fun, a long shot. Every leg is priced close to fair."),
         "crazy": ("🟣", "Every leg near fair, but it almost never hits. Lottery-ticket money."),
     }[tier]
@@ -109,7 +112,7 @@ def scoreboard_card(summary: dict) -> dict | None:
             line += (f"\nWon {safe['wins']} (books expected {safe['expected_wins']:.1f}) · "
                      f"P/L **{_money(safe['pnl'])}** ({roi:+.1%}) · expected {_money(safe['expected_pnl'])}")
         lines.append(line)
-    for tier, icon in (("safe combo", "🔷"), ("bold", "🟠"), ("crazy", "🟣")):
+    for tier, icon in (("safe combo", "🔷"), ("sharp", "🔵"), ("bold", "🟠"), ("crazy", "🟣")):
         t = summary.get(tier)
         if t:
             line = f"{icon} **{tier.upper()}** · {t['settled']} settled, {t['logged'] - t['settled']} open"

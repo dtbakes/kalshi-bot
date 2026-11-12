@@ -233,7 +233,7 @@ def summary(out_dir: Path) -> dict:
                           "staked": sum(float(r["cost"]) for r in done),
                           "expected_wins": sum(float(r["bot_win_prob"]) for r in done)}
     slips = _read(out_dir / "bold_slips.csv")
-    for tier in ("safe combo", "bold", "crazy"):
+    for tier in ("safe combo", "sharp", "bold", "crazy"):
         rows = [r for r in slips if (r.get("tier") or "bold") == tier]
         if rows:
             done = [r for r in rows if r["result"]]
@@ -284,7 +284,7 @@ def scoreboard(out_dir: Path) -> str:
             ]
 
     bold_rows = _read(out_dir / "bold_slips.csv")
-    for tier in ("safe combo", "bold", "crazy"):
+    for tier in ("safe combo", "sharp", "bold", "crazy"):
         rows = [r for r in bold_rows if (r.get("tier") or "bold") == tier]
         if not rows:
             continue

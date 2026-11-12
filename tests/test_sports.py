@@ -439,3 +439,17 @@ def test_safe_picks_skip_long_shots():
     assert sports.choose_picks(edges, bankroll=1500, stats=stats) == []
     assert any("long shot" in k for k in stats)
     assert len(sports.choose_picks(edges, bankroll=1500, min_prob=0.01, max_prob=0.99)) == 1
+
+
+def test_sharp_slip_uses_exact_line_legs_only(sample):
+    from kalshi_bot import discord
+    markets, games, _ = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    bold = sports.build_bold_slip(edges, legs=4)
+    assert any(e.fair.max_shift > 0 for e in bold.legs)  # the Under 221.5 leg was nudged 1 pt
+    sharp = sports.build_bold_slip(edges, legs=4, exact_only=True, min_legs=2)
+    assert sharp and all(e.fair.max_shift == 0 for e in sharp.legs)
+    assert len({e.sm.game_id for e in sharp.legs}) == len(sharp.legs)
+    assert "line nudged 1 pt" in discord.slip_card("bold", bold, 5)["description"]
+    card = discord.slip_card("sharp", sharp, 5)
+    assert card["title"].startswith("🔵 SHARP") and "nudged" not in card["description"].split("\n", 2)[2]
