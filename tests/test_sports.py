@@ -385,3 +385,39 @@ def test_discord_message_cards(sample, monkeypatch):
     with pytest.raises(discord.DiscordError):
         discord.send("https://example.com/hook", msg)  # not a Discord webhook: never posted
     assert len(sent) == 1
+
+
+def test_choppa_posts_results_and_scoreboard(tmp_path, sample):
+    from kalshi_bot import discord, tracker
+    markets, games, books = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get)
+    bold = sports.build_bold_slip(edges, legs=4)
+    tracker.record_sports_picks(picks, tmp_path)
+    tracker.record_bold_slip(bold, 5, tmp_path, tier="bold")
+
+    newly = []
+    results = {p.edge.sm.market.ticker: "yes" for p in picks}  # DEN YES wins, 221 NO loses
+    tracker.settle(tmp_path, fetch=results.get, newly=newly)
+    assert sorted((n["label"], n["won"]) for n in newly) == [("BOLD", False), ("SAFE", False), ("SAFE", True)]
+    again = []
+    tracker.settle(tmp_path, fetch=results.get, newly=again)
+    assert again == []  # each result is announced once
+
+    summary = tracker.summary(tmp_path)
+    assert summary["safe"]["settled"] == 2 and summary["safe"]["wins"] == 1
+    assert summary["bold"]["settled"] == 1 and summary["bold"]["wins"] == 0
+
+    msg = discord.build_message(picks=picks, slips=[("bold", bold, 5.0)], bankroll=1500, compared=6,
+                                min_edge=0.02, settled=newly, summary=summary,
+                                note="Paper-traded this run: 2 SAFE picks, BOLD.")
+    assert msg["username"] == "Choppa" and "Choppa's picks" in msg["embeds"][0]["title"]
+    assert "Paper-traded this run" in msg["embeds"][0]["description"]
+    titles = [e["title"] for e in msg["embeds"]]
+    assert titles[-2:] == ["🧾 Paper trades that just settled", "📊 Scoreboard"]
+    assert "✅" in msg["embeds"][-2]["description"] and "❌" in msg["embeds"][-2]["description"]
+    assert "Won 1" in msg["embeds"][-1]["description"]
+
+    board = discord.scoreboard_message(summary, [], name="Chop")
+    assert board["username"] == "Chop" and board["embeds"][0]["title"] == "📊 Scoreboard"
+    assert discord.scoreboard_message({}, [])["embeds"][0]["description"] == "No paper trades logged yet."
