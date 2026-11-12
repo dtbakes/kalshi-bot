@@ -177,6 +177,33 @@ College games are matched by school name ("Iowa St." to "Iowa State Cyclones"), 
 
 BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`.
 
+### Discord alerts
+
+Each run can post its picks to a Discord channel as cards that are easy to read on your phone: a summary card, one green card per SAFE pick (bet, price, fair chance, stake, payoff), and one card each for SAFE COMBO, BOLD and CRAZY. Game times show in your own time zone. Scheduled runs post too.
+
+Setup, one time (about 5 minutes):
+
+1. Install Discord (app or discord.com) and sign in.
+2. Make a private server for yourself: click the **+** at the bottom of the server list on the left, choose **Create My Own**, then **For me and my friends**, and name it (e.g. "Kalshi Bot").
+3. Optional: make a channel just for picks. Click **+** next to "Text Channels" and name it `picks`.
+4. Hover over the channel, click the **gear** (Edit Channel), then **Integrations**, then **Webhooks**, then **New Webhook**.
+5. Click the new webhook, name it "Kalshi Picks" if you like, and click **Copy Webhook URL**.
+6. In VS Code, open `.env` and add this line at the bottom, pasting the URL after the `=` with no spaces or quotes, then save (Cmd+S):
+
+   ```
+   DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+   ```
+
+7. Send a test post with the sample data:
+
+   ```bash
+   python main.py --sports --sample --discord
+   ```
+
+   Cards marked "SAMPLE DATA" should appear in the channel within a few seconds.
+
+From then on, every `python main.py --sports` run, including the scheduled ones, posts to Discord. Use `--no-discord` to skip a run. Treat the webhook URL like a password: anyone who has it can post in your channel. It lives only in `.env`, which never goes to GitHub. If it leaks, delete the webhook in Discord and make a new one.
+
 ### Automatic runs (Mac)
 
 The best time to look is shortly after injury news, when sportsbooks move first and Kalshi sometimes lags. The schedule runs every day at **2:30 PM** (NBA and college basketball game-day injury updates are out, first tip is around 4 PM Pacific) and **Sundays at 9:00 AM** (NFL inactives come out 90 minutes before the 10 AM Pacific kickoffs). That's about 320 Odds API credits a month, inside the free 500.

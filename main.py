@@ -23,7 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from kalshi_bot import kalshi, news, odds, sports, tracker
+from kalshi_bot import discord, kalshi, news, odds, sports, tracker
 from kalshi_bot.picks import Combo, Pick, build_combos, rank_singles
 from kalshi_bot.sizing import size_bet
 
@@ -77,6 +77,9 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--crazy-legs", type=int, default=7,
                    help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
     s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
+    s.add_argument("--discord", action="store_true",
+                   help="post to Discord even with --sample (normal runs post whenever DISCORD_WEBHOOK_URL is set)")
+    s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
     s.add_argument("--odds-cache-minutes", type=float, default=10,
                    help="reuse sportsbook odds fetched within this many minutes, at no credit cost (default 10)")
     s.add_argument("--min-books", type=int, default=2,
@@ -276,6 +279,19 @@ def run_sports(args: argparse.Namespace) -> int:
             print(f"  ...and {len(unmatched) - 8} more")
     print("\nSportsbook odds can move before you trade. Check the Kalshi price again first.")
     print(SPORTS_DISCLAIMER + "\n")
+
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord and (args.discord or not args.sample):
+        message = discord.build_message(picks=picks, slips=slips, bankroll=args.bankroll,
+                                        compared=len({id(e.sm) for e in edges}),
+                                        min_edge=args.min_edge, sample=args.sample)
+        try:
+            discord.send(webhook, message)
+            print("Posted to Discord.")
+        except discord.DiscordError as e:
+            print(f"Couldn't post to Discord: {e}")
+    elif args.discord and not webhook:
+        print("DISCORD_WEBHOOK_URL isn't set in .env, so nothing was posted (see README, \"Discord alerts\").")
 
     if not args.sample:
         logged = [tier for tier, slip, stake in slips
