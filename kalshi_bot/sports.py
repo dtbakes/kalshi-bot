@@ -442,11 +442,12 @@ BoldSlip = Slip  # older name
 
 def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02,
                     min_prob: float = 0.30, max_prob: float = 0.80,
-                    min_legs: int | None = None) -> Slip | None:
+                    min_legs: int | None = None, exact_only: bool = False) -> Slip | None:
     """Best edge from each game, up to `legs` games. Legs must be close to or better than
     fair before Kalshi's fee (`min_edge`), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so
     every leg has a reason behind it. None if fewer than `min_legs` games qualify
-    (default: 3, or `legs` if smaller). Used for both BOLD (4 legs) and CRAZY (6 to 8)."""
+    (default: 3, or `legs` if smaller). Used for BOLD (4 legs), CRAZY (6 to 8) and, with
+    `exact_only`, SHARP: legs whose fair price needed no line adjustment at all."""
     chosen: list[Edge] = []
     games: set[tuple] = set()
     for e in edges:  # already sorted best edge first
@@ -456,6 +457,8 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
             break
         if e.sm.game_id in games or not min_prob <= e.win_prob <= max_prob:
             continue
+        if exact_only and e.fair.max_shift > 0:
+            continue  # SHARP: only legs where the sportsbooks' line is exactly Kalshi's line
         chosen.append(e)
         games.add(e.sm.game_id)
     need = min_legs if min_legs is not None else min(legs, 3)

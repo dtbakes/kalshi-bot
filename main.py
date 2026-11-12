@@ -74,6 +74,8 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--bold-legs", type=int, default=4,
                    help="legs on the BOLD slip, each from a different game; 0 to hide it (default 4)")
     s.add_argument("--bold-stake", type=float, default=5.0, help="fun-money dollars for the BOLD slip (default 5)")
+    s.add_argument("--sharp-legs", type=int, default=4,
+                   help="legs on the SHARP slip (only legs at Kalshi's exact line); 0 to hide it (default 4)")
     s.add_argument("--crazy-legs", type=int, default=7,
                    help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
     s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
@@ -150,8 +152,9 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
 def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
     lines = [f"{title}  ·  {len(slip.legs)} legs from different games"]
     for e in slip.legs:
+        nudged = f", line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
-                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f})")
+                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged})")
     lines += [
         f"   Hits {slip.win_prob:.1%} of the time (about 1 in {slip.fair_payout:.0f}). "
         f"Fair payout: {slip.fair_payout:.1f}x, so ${stake:.2f} should pay about ${stake * slip.fair_payout:.2f}.",
@@ -249,6 +252,19 @@ def run_sports(args: argparse.Namespace) -> int:
                                    f"the edge is gone; skip it. Stake ${sizing.cost:.2f} ({args.kelly:g}x Kelly, "
                                    f"capped at {args.min_stake_pct:g}%)."))
             slips.append(("safe combo", combo, sizing.cost))
+    sharp = (sports.build_bold_slip(edges, legs=args.sharp_legs, exact_only=True)
+             if args.sharp_legs > 0 else None)
+    same_as_bold = False
+    if sharp and args.bold_legs > 0:
+        would_be_bold = sports.build_bold_slip(edges, legs=args.bold_legs)
+        same_as_bold = bool(would_be_bold) and (
+            [e.sm.market.ticker for e in would_be_bold.legs] == [e.sm.market.ticker for e in sharp.legs])
+    if same_as_bold:
+        print("\nSHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).")
+    elif sharp:
+        print("\n" + fmt_slip("SHARP  ·  exact-line legs only, no line nudging", sharp, args.bold_stake,
+                               f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
+        slips.append(("sharp", sharp, args.bold_stake))
     bold = sports.build_bold_slip(edges, legs=args.bold_legs) if args.bold_legs > 0 else None
     if bold:
         print("\n" + fmt_slip("BOLD  ·  just for fun, a long shot", bold, args.bold_stake,

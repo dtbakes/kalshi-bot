@@ -167,16 +167,17 @@ Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to t
 
 College games are matched by school name ("Iowa St." to "Iowa State Cyclones"), since there are too many teams for a table. If a Kalshi game can't be matched, the run lists it under "Games on Kalshi with no sportsbook match" so it can be fixed.
 
-### Pick tiers: SAFE, SAFE COMBO, BOLD, CRAZY
+### Pick tiers: SAFE, SAFE COMBO, SHARP, BOLD, CRAZY
 
 | Tier | What it is | Stake |
 |---|---|---|
 | **SAFE** | Single picks where Kalshi is cheaper than the sportsbooks' fair price after fees | Quarter Kelly, capped at 1-2% |
 | **SAFE COMBO** | 2 or 3 SAFE picks from different games, stacked | Quarter Kelly, capped at 1% |
+| **SHARP** | Like BOLD, but only legs where the sportsbooks' line is exactly Kalshi's line (`--sharp-legs`) | Fun money, $5 (`--bold-stake`) |
 | **BOLD** | Best-value leg from each of 4 games (`--bold-legs`) | Fun money, $5 (`--bold-stake`) |
 | **CRAZY** | Same idea with 7 legs (`--crazy-legs`, needs at least 6 games) | Lottery-ticket money, $2 (`--crazy-stake`) |
 
-BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`.
+When Kalshi's spread or total line differs from the sportsbooks' line, the bot nudges the fair price by a point or two; those legs are marked "line nudged" and are a bit less reliable. SHARP uses none of them. SHARP, BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`.
 
 ### Discord alerts
 
