@@ -2,7 +2,7 @@
 
 A Python command-line tool with two modes:
 
-- **Sports mode** (`--sports`, the main one): compares Kalshi's NBA and NFL game markets (winners, spreads, totals) with sportsbook odds, flags Kalshi prices that are cheaper than the sportsbooks' fair price after Kalshi's fee, and sizes each bet with fractional Kelly.
+- **Sports mode** (`--sports`, the main one): compares Kalshi's NBA, NFL and college basketball/football game markets (winners, spreads, totals) with sportsbook odds, flags Kalshi prices that are cheaper than the sportsbooks' fair price after Kalshi's fee, and sizes each bet with fractional Kelly.
 - **General mode**: scans other open [Kalshi](https://kalshi.com) prediction markets (economics, politics, weather...), pulls recent news for each one, asks Claude to estimate the real probability, and prints a short list of suggested trades: single picks, 2 to 3 leg combos, or nothing at all when there's no edge.
 
 > **Status: work in progress.** The pipeline runs end to end against live Kalshi data, and I'm paper trading it now to see whether its picks actually beat the market before adding alerts or anything else.
@@ -108,7 +108,7 @@ COMBOS
 ## Sports mode
 
 ```
-The Odds API ──► NBA/NFL games with moneyline, spread and total odds from ~8 US sportsbooks
+The Odds API ──► NBA/NFL/college games with moneyline, spread and total odds from ~8 US sportsbooks
                      │  remove each book's vig, take the median across books = fair price
 Kalshi API ────► open markets in KXNBAGAME / KXNBASPREAD / KXNBATOTAL (and the NFL ones)
                      │  match each market to its game, adjust the book line by up to 1-2 points
@@ -138,14 +138,15 @@ No Claude call is needed here, so a run costs nothing but Odds API credits.
    python main.py --sports
    ```
 
-The free plan gives 500 credits a month. Each league costs 3 credits per run (winners, spreads and totals from US books), so an NBA + NFL run costs 6, which is about 80 runs a month. Re-running within 10 minutes reuses the saved odds and costs nothing. The output shows how many credits are left. The $30/month plan (20,000 credits) is the upgrade for full slates, more leagues and more frequent runs.
+The free plan gives 500 credits a month. Each league costs 3 credits per run (winners, spreads and totals from US books). The bot checks Kalshi first, which is free, and only buys odds for leagues that have Kalshi games in your `--days` window, so a midweek run usually skips NFL and college football. A typical run costs 6 to 9 credits, worst case 12 for all four leagues: one or two runs a day fits the free plan. Re-running within 10 minutes reuses the saved odds and costs nothing (`--odds-cache-minutes` changes that). The output shows how many credits are left and warns below 60. The $30/month plan (20,000 credits) is the upgrade for full slates and frequent runs.
 
 ### Running sports mode
 
 ```bash
-python main.py --sports                            # NBA + NFL, games in the next 3 days
+python main.py --sports                            # NBA, NFL, college basketball + football, next 3 days
 python main.py --sports --sample                   # offline demo with made-up prices
-python main.py --sports --leagues nba,nfl,ncaab,ncaaf   # add college (thinner Kalshi books)
+python main.py --sports --leagues nba,nfl          # pros only (saves credits)
+python main.py --sports --bold-legs 6 --bold-stake 5    # bigger just-for-fun slip
 python main.py --sports --days 1                   # tonight and tomorrow only
 python main.py --sports --bankroll 1500 --kelly 0.25 --max-stake-pct 2 --min-stake-pct 1
 python main.py --sports --min-edge 0.03            # stricter: 3 cents of edge per contract
@@ -162,6 +163,12 @@ How stakes are sized, for a $1,500 bankroll:
 - At most 2% ($30) total on one game, since a team's winner and spread markets win or lose together. Only one pick per game per bet type.
 
 Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to the cent once per order. Some series use a different rate; check kalshi.com/fee-schedule.
+
+College games are matched by school name ("Iowa St." to "Iowa State Cyclones"), since there are too many teams for a table. If a Kalshi game can't be matched, the run lists it under "Games on Kalshi with no sportsbook match" so it can be fixed.
+
+### Bold slip (just for fun)
+
+Each run also prints a **bold slip**: the best-value side from each of up to 4 different games (`--bold-legs`), each leg priced within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason. It shows how often the slip should hit, the fair payout, and what you'd get if Kalshi priced it as the legs multiplied. Build it as a combo on Kalshi and compare Kalshi's actual payout with the fair payout: if Kalshi pays less, you're paying extra for the fun. It's a long shot by design, staked with fun money (`--bold-stake`, default $5) and never Kelly-sized. Legs are always from different games, since legs from the same game move together. Slips are logged to `output/bold_slips.csv` and scored by `--scoreboard`.
 
 Every sports pick is logged to `output/sports_trades.csv` with its stake, and `python main.py --scoreboard` settles them along with the general-mode picks. Player props aren't included yet: their settlement rules and liquidity need checking first.
 

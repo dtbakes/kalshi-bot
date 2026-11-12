@@ -22,6 +22,7 @@ from statistics import NormalDist
 import requests
 
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport}/odds"
+CREDITS_PER_CALL = 3  # one league, three bet types (h2h, spreads, totals), one region
 _NORMAL = NormalDist()
 
 

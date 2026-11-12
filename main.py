@@ -61,8 +61,8 @@ def parse_args() -> argparse.Namespace:
     s = p.add_argument_group("sports mode (--sports)")
     s.add_argument("--sports", action="store_true",
                    help="compare Kalshi game markets with sportsbook odds (needs ODDS_API_KEY)")
-    s.add_argument("--leagues", default="nba,nfl",
-                   help=f"comma-separated, from {','.join(sports.LEAGUES)} (default nba,nfl)")
+    s.add_argument("--leagues", default="nba,nfl,ncaab,ncaaf",
+                   help=f"comma-separated, from {','.join(sports.LEAGUES)} (default: all four)")
     s.add_argument("--bankroll", type=float, default=1500, help="bankroll in dollars (default 1500)")
     s.add_argument("--kelly", type=float, default=0.25,
                    help="fraction of full Kelly to bet (default 0.25 = quarter Kelly)")
@@ -70,6 +70,12 @@ def parse_args() -> argparse.Namespace:
                    help="most to risk on one pick with a solid fair price, %% of bankroll (default 2)")
     s.add_argument("--min-stake-pct", type=float, default=1.0,
                    help="cap when the fair price is shakier (few books, adjusted line), %% (default 1)")
+    s.add_argument("--bold-legs", type=int, default=4,
+                   help="legs on the just-for-fun bold slip, each from a different game; 0 to hide it (default 4)")
+    s.add_argument("--bold-stake", type=float, default=5.0,
+                   help="fun-money dollars for the bold slip (default 5)")
+    s.add_argument("--odds-cache-minutes", type=float, default=10,
+                   help="reuse sportsbook odds fetched within this many minutes, at no credit cost (default 10)")
     s.add_argument("--min-books", type=int, default=2,
                    help="sportsbooks needed to trust a fair price (default 2)")
     args = p.parse_args()
@@ -128,6 +134,21 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
     ])
 
 
+def fmt_bold_slip(slip: sports.BoldSlip, stake: float) -> str:
+    lines = [f"BOLD SLIP (just for fun, a long shot)  ·  {len(slip.legs)} legs from different games"]
+    for e in slip.legs:
+        lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
+                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f})")
+    lines += [
+        f"   Hits {slip.win_prob:.1%} of the time (about 1 in {slip.fair_payout:.0f}). "
+        f"Fair payout: {slip.fair_payout:.1f}x, so ${stake:.0f} should pay about ${stake * slip.fair_payout:.0f}.",
+        f"   Legs multiplied at Kalshi prices: ${slip.price:.3f} per $1 (pays {1 / slip.price:.1f}x).",
+        f"   Build it as a combo on Kalshi and compare: if Kalshi pays less than {slip.fair_payout:.1f}x,",
+        f"   you're paying extra for the fun. Fun money only (${stake:.0f}).",
+    ]
+    return "\n".join(lines)
+
+
 def run_sports(args: argparse.Namespace) -> int:
     try:
         leagues = [sports.LEAGUES[k.strip().lower()] for k in args.leagues.split(",") if k.strip()]
@@ -148,34 +169,43 @@ def run_sports(args: argparse.Namespace) -> int:
             return 1
         regions = os.getenv("ODDS_REGIONS", "us")
         raw_markets, games_by_league = [], {}
+        remaining = None
         for league in leagues:
+            # Kalshi first: it's free, and if Kalshi has no games for this league in the
+            # window, there's no reason to spend Odds API credits on it.
+            found = []
+            for series in league.series:
+                try:
+                    found += kalshi.fetch_series_markets(series)
+                except Exception as e:
+                    print(f"  Kalshi {series}: couldn't fetch ({e})")
+            n_games = sports.kalshi_games_in_window(kalshi.parse_markets(found), league, args.days)
+            print(f"  {league.name}: {len(found)} open Kalshi markets, {n_games} games in the next {args.days:g} days")
+            if not n_games:
+                print(f"  {league.name}: skipping the sportsbook odds (saves {odds.CREDITS_PER_CALL} credits)")
+                continue
             try:
                 games, remaining = odds.fetch_odds(league.odds_sport, api_key, regions=regions,
-                                                   cache_dir=ROOT / "output" / "odds_cache")
+                                                   cache_dir=ROOT / "output" / "odds_cache",
+                                                   cache_minutes=args.odds_cache_minutes)
             except odds.OddsAPIError as e:
                 print(f"  {league.name}: {e}")
                 continue
             games_by_league[league.key] = games
+            raw_markets.extend(found)
             soon = [g for g in odds.upcoming(games) if sports.in_window(g, args.days)]
             note = "from cache, no credits used" if remaining == "cached" else f"{remaining} credits left this month"
-            print(f"  {league.name}: {len(soon)} games in the next {args.days:g} days "
-                  f"from the sportsbooks ({note})")
-            if not soon:
-                continue  # don't spend Kalshi requests on a league with no games
-            for series in league.series:
-                try:
-                    found = kalshi.fetch_series_markets(series)
-                except Exception as e:
-                    print(f"  Kalshi {series}: couldn't fetch ({e})")
-                    continue
-                print(f"  Kalshi {series}: {len(found)} open markets")
-                raw_markets.extend(found)
+            print(f"  {league.name}: {len(soon)} games with sportsbook odds ({note})")
+        if remaining not in (None, "cached") and remaining.isdigit() and int(remaining) < 60:
+            print(f"  Heads up: only {remaining} Odds API credits left this month. Each league costs "
+                  f"{odds.CREDITS_PER_CALL} per run; --leagues nba,nfl uses fewer.")
         top_of_book = kalshi.fetch_top_of_book
 
     markets = kalshi.parse_markets(raw_markets)
     stats: Counter = Counter()
+    unmatched: list[str] = []
     edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books,
-                              max_days=args.days, stats=stats)
+                              max_days=args.days, stats=stats, unmatched=unmatched)
     picks = sports.choose_picks(
         edges, bankroll=args.bankroll, kelly_mult=args.kelly, max_pct=args.max_stake_pct / 100,
         min_pct=args.min_stake_pct / 100, min_edge=args.min_edge, max_picks=args.max_picks,
@@ -193,6 +223,10 @@ def run_sports(args: argparse.Namespace) -> int:
     else:
         print(f"\nNo Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees right now.")
         print("That's normal: Kalshi's sports prices usually track the books closely.")
+    slip = sports.build_bold_slip(edges, legs=args.bold_legs) if args.bold_legs > 0 else None
+    if slip:
+        print("\n" + fmt_bold_slip(slip, args.bold_stake))
+
     near, seen = [], set()
     for e in edges:
         # YES on one team and NO on the other is the same bet; show it once.
@@ -209,9 +243,17 @@ def run_sports(args: argparse.Namespace) -> int:
         print("\nSkipped:")
         for reason, count in stats.most_common():
             print(f"  {count:>5}  {reason}")
+    if unmatched:
+        print("\nGames on Kalshi with no sportsbook match (send these to Claude if a real game is missing):")
+        for line in unmatched[:8]:
+            print(f"  {line}")
+        if len(unmatched) > 8:
+            print(f"  ...and {len(unmatched) - 8} more")
     print("\nSportsbook odds can move before you trade. Check the Kalshi price again first.")
     print(SPORTS_DISCLAIMER + "\n")
 
+    if slip and not args.sample and tracker.record_bold_slip(slip, args.bold_stake, ROOT / "output"):
+        print("Bold slip logged to output/bold_slips.csv (scored by --scoreboard).")
     if picks and not args.sample:
         added = tracker.record_sports_picks(picks, ROOT / "output")
         print(f"Paper trading: logged {added} new picks to output/sports_trades.csv. "
