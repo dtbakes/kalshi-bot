@@ -4,6 +4,7 @@ Two CSV files in output/ (open them in Excel, Numbers or VS Code):
 - estimates.csv: every market Claude looked at, with its odds and the market's odds.
   This is the real test: over many markets, is the bot more accurate than the market?
 - paper_trades.csv: every pick, with a pretend stake and its profit or loss once settled.
+- sports_trades.csv: sports-mode picks (sportsbook fair price vs Kalshi), sized by Kelly.
 """
 
 from __future__ import annotations
@@ -19,6 +20,9 @@ from .picks import Pick, taker_fee
 
 ESTIMATE_FIELDS = ["logged_at", "ticker", "market", "category", "resolves_at",
                    "market_prob_yes", "bot_prob_yes", "confidence", "result"]
+SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", "bet", "side",
+                 "price", "contracts", "fee", "cost", "fair_prob", "edge", "books", "line_shift",
+                 "limited_by", "result", "pnl"]
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
@@ -80,6 +84,31 @@ def record_run(markets: list[Market], estimates: dict[str, MarketEstimate], pick
     return added
 
 
+def record_sports_picks(picks, out_dir: Path) -> int:
+    """Append sports-mode picks (kalshi_bot.sports.SportsPick) with their Kelly-sized stakes.
+    A ticker that's already logged and unsettled isn't logged again. Returns how many were added."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path = out_dir / "sports_trades.csv"
+    rows = _read(path)
+    open_tickers = {r["ticker"] for r in rows if not r["result"]}
+    added = 0
+    for p in picks:
+        e, s = p.edge, p.sizing
+        if e.sm.market.ticker in open_tickers:
+            continue
+        rows.append({
+            "logged_at": now, "ticker": e.sm.market.ticker, "league": e.sm.league.name,
+            "game": e.matchup, "starts": e.starts.isoformat() if e.starts else "",
+            "bet_type": e.sm.kind, "bet": e.bet, "side": e.side, "price": e.price,
+            "contracts": s.contracts, "fee": s.fee, "cost": s.cost,
+            "fair_prob": round(e.win_prob, 4), "edge": round(e.edge, 4), "books": e.fair.books,
+            "line_shift": e.fair.max_shift, "limited_by": s.limited_by, "result": "", "pnl": "",
+        })
+        added += 1
+    _write(path, SPORTS_FIELDS, rows)
+    return added
+
+
 def fetch_result(ticker: str) -> str | None:
     """'yes' or 'no' once Kalshi has settled the market, otherwise None."""
     market = _get_with_retry(f"{BASE_URL}/markets/{ticker}", {}, timeout=20, attempts=2).get("market", {})
@@ -90,9 +119,10 @@ def fetch_result(ticker: str) -> str | None:
 def settle(out_dir: Path, fetch=fetch_result) -> int:
     """Look up results for every open row. Returns how many rows newly settled."""
     est_path, trade_path = out_dir / "estimates.csv", out_dir / "paper_trades.csv"
-    est_rows, trade_rows = _read(est_path), _read(trade_path)
+    sports_path = out_dir / "sports_trades.csv"
+    est_rows, trade_rows, sports_rows = _read(est_path), _read(trade_path), _read(sports_path)
     results: dict[str, str | None] = {}
-    for ticker in {r["ticker"] for r in est_rows + trade_rows if not r["result"]}:
+    for ticker in {r["ticker"] for r in est_rows + trade_rows + sports_rows if not r["result"]}:
         try:
             results[ticker] = fetch(ticker)
         except Exception:
@@ -103,7 +133,7 @@ def settle(out_dir: Path, fetch=fetch_result) -> int:
         if not r["result"] and results.get(r["ticker"]):
             r["result"] = results[r["ticker"]]
             settled += 1
-    for r in trade_rows:
+    for r in trade_rows + sports_rows:
         result = results.get(r["ticker"])
         if r["result"] or not result:
             continue
@@ -116,6 +146,8 @@ def settle(out_dir: Path, fetch=fetch_result) -> int:
         _write(est_path, ESTIMATE_FIELDS, est_rows)
     if trade_rows:
         _write(trade_path, TRADE_FIELDS, trade_rows)
+    if sports_rows:
+        _write(sports_path, SPORTS_FIELDS, sports_rows)
     return settled
 
 
@@ -142,6 +174,22 @@ def scoreboard(out_dir: Path) -> str:
             f"Fake profit/loss: ${pnl:+.2f} on ${staked:.2f} staked ({pnl / staked:+.1%})",
         ]
 
+    sports_rows = _read(out_dir / "sports_trades.csv")
+    if sports_rows:
+        sdone = [r for r in sports_rows if r["result"]]
+        lines += ["", f"Sports picks: {len(sports_rows)} logged, {len(sdone)} settled"]
+        if sdone:
+            wins = sum(r["result"] == "won" for r in sdone)
+            pnl = sum(float(r["pnl"]) for r in sdone)
+            staked = sum(float(r["cost"]) for r in sdone)
+            expected = sum(float(r["fair_prob"]) * int(r["contracts"]) - float(r["cost"]) for r in sdone)
+            lines += [
+                f"  Won {wins} of {len(sdone)} ({wins / len(sdone):.0%}); "
+                f"sportsbooks gave them {sum(float(r['fair_prob']) for r in sdone) / len(sdone):.0%} on average",
+                f"  Fake profit/loss: ${pnl:+.2f} on ${staked:.2f} staked ({pnl / staked:+.1%}); "
+                f"expected ${expected:+.2f}",
+            ]
+
     scored = [r for r in est_rows if r["result"]]
     lines += ["", f"Accuracy on every market analyzed ({len(scored)} settled of {len(est_rows)}):"]
     if scored:
@@ -158,6 +206,6 @@ def scoreboard(out_dir: Path) -> str:
             if bucket:
                 actual = sum(r["result"] == "yes" for r in bucket) / len(bucket)
                 lines.append(f"    {lo:>3}-{lo + 20}%: YES {actual:.0%} of the time ({len(bucket)} markets)")
-    if len(done) < 50:
+    if len(done) + len([r for r in sports_rows if r["result"]]) < 50:
         lines.append("\nTreat this as noise until about 50 picks have settled.")
     return "\n".join(lines)

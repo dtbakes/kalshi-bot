@@ -1,0 +1,161 @@
+"""Sportsbook odds from The Odds API (the-odds-api.com), turned into fair win probabilities.
+
+Why: sportsbooks set sharp lines on NBA/NFL games. Remove their built-in margin (the "vig")
+and you get a fair probability for each side. When Kalshi sells that side for less than the
+fair probability (after Kalshi's fee), that's an edge.
+
+Free tier: 500 credits a month. One call for one league with winners, spreads and totals
+from US books costs 3 credits, so an NBA + NFL run costs 6. Responses are cached for a few
+minutes so re-running doesn't spend credits.
+"""
+
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from statistics import NormalDist
+
+import requests
+
+ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport}/odds"
+_NORMAL = NormalDist()
+
+
+class OddsAPIError(RuntimeError):
+    pass
+
+
+def fetch_odds(sport_key: str, api_key: str, *, regions: str = "us",
+               cache_dir: Path | None = None, cache_minutes: float = 10,
+               timeout: int = 20) -> tuple[list[dict], str | None]:
+    """Upcoming games with moneyline, spread and total odds from each bookmaker.
+    Returns (games, credits_remaining). Never puts the API key in an error message."""
+    cache = cache_dir / f"{sport_key}-{regions.replace(',', '_')}.json" if cache_dir else None
+    if cache and cache.exists():
+        saved = json.loads(cache.read_text())
+        if time.time() - saved["fetched_at"] < cache_minutes * 60:
+            return saved["games"], "cached"
+
+    params = {"apiKey": api_key, "regions": regions, "markets": "h2h,spreads,totals",
+              "oddsFormat": "american", "dateFormat": "iso"}
+    try:
+        resp = requests.get(ODDS_URL.format(sport=sport_key), params=params, timeout=timeout)
+    except requests.RequestException as e:
+        raise OddsAPIError(f"couldn't reach The Odds API ({type(e).__name__})") from None
+    if resp.status_code == 401:
+        raise OddsAPIError("The Odds API rejected the key. Check ODDS_API_KEY in your .env file.")
+    if resp.status_code == 429:
+        raise OddsAPIError("The Odds API says you're out of credits or sending too fast. "
+                           "The free tier resets monthly.")
+    if resp.status_code == 422:
+        raise OddsAPIError(f"The Odds API doesn't know the sport '{sport_key}' (or it's off-season).")
+    if resp.status_code >= 400:
+        raise OddsAPIError(f"The Odds API returned HTTP {resp.status_code}.")
+    games = resp.json()
+    remaining = resp.headers.get("x-requests-remaining")
+    if cache:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"fetched_at": time.time(), "games": games}))
+    return games, remaining
+
+
+def american_to_prob(price: float) -> float:
+    """-150 -> 0.600, +130 -> 0.435 (includes the book's margin)."""
+    price = float(price)
+    return -price / (-price + 100) if price < 0 else 100 / (price + 100)
+
+
+def devig(probs: list[float]) -> list[float]:
+    """Scale the outcomes' implied probabilities so they add up to 100%."""
+    total = sum(probs)
+    return [p / total for p in probs]
+
+
+def shift_line(prob_over: float, book_line: float, target_line: float, sd: float) -> float:
+    """Move a probability from one line to a nearby one, treating the final margin (or
+    total) as a normal distribution with standard deviation `sd`.
+    prob_over = P(result > book_line); returns P(result > target_line).
+    A rough approximation, especially in the NFL where 3 and 7 are much more common
+    margins than a bell curve says, so callers only allow small shifts."""
+    prob_over = min(max(prob_over, 1e-6), 1 - 1e-6)
+    mean = book_line + sd * _NORMAL.inv_cdf(prob_over)
+    return 1 - _NORMAL.cdf((target_line - mean) / sd)
+
+
+@dataclass
+class FairValue:
+    prob: float  # fair probability that the Kalshi market resolves YES
+    books: int  # how many bookmakers went into the estimate
+    max_shift: float = 0.0  # biggest line adjustment used, in points (0 = exact line)
+    by_book: dict[str, float] = field(default_factory=dict)
+
+
+def _two_way(market: dict) -> list[dict] | None:
+    outcomes = market.get("outcomes") or []
+    return outcomes if len(outcomes) >= 2 else None
+
+
+def book_probability(book: dict, kind: str, *, team: str | None, line: float | None,
+                     sd: float, max_shift: float) -> tuple[float, float] | None:
+    """One bookmaker's fair probability for a Kalshi-style question, plus how far the line
+    had to be moved. kind: 'winner' (team wins), 'spread' (team wins by more than line),
+    'total' (combined points over line). None if this book doesn't offer it."""
+    key = {"winner": "h2h", "spread": "spreads", "total": "totals"}[kind]
+    market = next((m for m in book.get("markets", []) if m.get("key") == key), None)
+    outcomes = _two_way(market) if market else None
+    if not outcomes:
+        return None
+    fair = devig([american_to_prob(o["price"]) for o in outcomes])
+    by_name = {o["name"]: (o, p) for o, p in zip(outcomes, fair)}
+
+    if kind == "winner":
+        return (by_name[team][1], 0.0) if team in by_name else None
+
+    if kind == "spread":
+        if team not in by_name or by_name[team][0].get("point") is None:
+            return None
+        outcome, prob = by_name[team]
+        book_line = -float(outcome["point"])  # "-6.5" means the team must win by more than 6.5
+    else:
+        if "Over" not in by_name or by_name["Over"][0].get("point") is None:
+            return None
+        outcome, prob = by_name["Over"]
+        book_line = float(outcome["point"])
+
+    shift = abs(line - book_line)
+    if shift < 1e-9:
+        return prob, 0.0
+    if shift > max_shift:
+        return None
+    return shift_line(prob, book_line, line, sd), shift
+
+
+def fair_value(game: dict, kind: str, *, team: str | None = None, line: float | None = None,
+               sd: float = 13.0, max_shift: float = 1.5, min_books: int = 2) -> FairValue | None:
+    """Median fair probability across bookmakers. None if fewer than `min_books` offer it
+    (at or near the Kalshi line)."""
+    by_book: dict[str, float] = {}
+    shifts = []
+    for book in game.get("bookmakers", []):
+        result = book_probability(book, kind, team=team, line=line, sd=sd, max_shift=max_shift)
+        if result:
+            by_book[book.get("title") or book.get("key", "?")] = result[0]
+            shifts.append(result[1])
+    if len(by_book) < min_books:
+        return None
+    return FairValue(statistics.median(by_book.values()), len(by_book), max(shifts), by_book)
+
+
+def commence_time(game: dict) -> datetime | None:
+    value = game.get("commence_time")
+    return datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
+
+
+def upcoming(games: list[dict], now: datetime | None = None) -> list[dict]:
+    """Drop games that already started: their odds are live in-game prices."""
+    now = now or datetime.now(timezone.utc)
+    return [g for g in games if (commence_time(g) or now) > now]

@@ -1,0 +1,653 @@
+{
+ "_note": "Made-up prices for testing --sports --sample. Times are relative to now.",
+ "games": {
+  "nba": [
+   {
+    "id": "nba1",
+    "sport_key": "basketball_nba",
+    "home_team": "Denver Nuggets",
+    "away_team": "Oklahoma City Thunder",
+    "starts_in_hours": 6,
+    "bookmakers": [
+     {
+      "key": "draftkings",
+      "title": "DraftKings",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -150
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": 130
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -110,
+          "point": -3.5
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": -110,
+          "point": 3.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 228.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 228.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "fanduel",
+      "title": "FanDuel",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -150
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": 130
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -110,
+          "point": -3.5
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": -110,
+          "point": 3.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 228.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 228.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "betmgm",
+      "title": "BetMGM",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -150
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": 130
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -110,
+          "point": -3.5
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": -110,
+          "point": 3.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 228.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 228.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "caesars",
+      "title": "Caesars",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -150
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": 130
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Denver Nuggets",
+          "price": -110,
+          "point": -3.5
+         },
+         {
+          "name": "Oklahoma City Thunder",
+          "price": -110,
+          "point": 3.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 228.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 228.5
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nba2",
+    "sport_key": "basketball_nba",
+    "home_team": "Boston Celtics",
+    "away_team": "Los Angeles Lakers",
+    "starts_in_hours": 8,
+    "bookmakers": [
+     {
+      "key": "draftkings",
+      "title": "DraftKings",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -200
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": 170
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -110,
+          "point": -5.5
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": -110,
+          "point": 5.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 220.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 220.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "fanduel",
+      "title": "FanDuel",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -200
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": 170
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -110,
+          "point": -5.5
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": -110,
+          "point": 5.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 220.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 220.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "betmgm",
+      "title": "BetMGM",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -200
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": 170
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Boston Celtics",
+          "price": -110,
+          "point": -5.5
+         },
+         {
+          "name": "Los Angeles Lakers",
+          "price": -110,
+          "point": 5.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 220.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 220.5
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "nfl": [
+   {
+    "id": "nfl1",
+    "sport_key": "americanfootball_nfl",
+    "home_team": "Buffalo Bills",
+    "away_team": "Kansas City Chiefs",
+    "starts_in_hours": 50,
+    "bookmakers": [
+     {
+      "key": "draftkings",
+      "title": "DraftKings",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -130
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": 110
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -110,
+          "point": -1.5
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": -110,
+          "point": 1.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 47.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 47.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "fanduel",
+      "title": "FanDuel",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -130
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": 110
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -110,
+          "point": -1.5
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": -110,
+          "point": 1.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 47.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 47.5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "betmgm",
+      "title": "BetMGM",
+      "markets": [
+       {
+        "key": "h2h",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -130
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": 110
+         }
+        ]
+       },
+       {
+        "key": "spreads",
+        "outcomes": [
+         {
+          "name": "Buffalo Bills",
+          "price": -110,
+          "point": -1.5
+         },
+         {
+          "name": "Kansas City Chiefs",
+          "price": -110,
+          "point": 1.5
+         }
+        ]
+       },
+       {
+        "key": "totals",
+        "outcomes": [
+         {
+          "name": "Over",
+          "price": -110,
+          "point": 47.5
+         },
+         {
+          "name": "Under",
+          "price": -110,
+          "point": 47.5
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "markets": [
+  {
+   "ticker": "KXNBAGAME-{DATE}OKCDEN-DEN",
+   "starts_in_hours": 6,
+   "status": "active",
+   "title": "Oklahoma City at Denver Winner?",
+   "yes_sub_title": "Denver",
+   "yes_ask_dollars": "0.5300",
+   "yes_bid_dollars": "0.5100",
+   "no_ask_dollars": "0.4900",
+   "no_bid_dollars": "0.4700",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00",
+   "book": {
+    "yes_ask": 0.53,
+    "yes_ask_size": 120,
+    "no_ask": 0.49,
+    "no_ask_size": 300
+   }
+  },
+  {
+   "ticker": "KXNBAGAME-{DATE}OKCDEN-OKC",
+   "starts_in_hours": 6,
+   "status": "active",
+   "title": "Oklahoma City at Denver Winner?",
+   "yes_sub_title": "Oklahoma City",
+   "yes_ask_dollars": "0.4800",
+   "yes_bid_dollars": "0.4600",
+   "no_ask_dollars": "0.5400",
+   "no_bid_dollars": "0.5200",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00",
+   "book": {
+    "yes_ask": 0.48,
+    "yes_ask_size": 200,
+    "no_ask": 0.54,
+    "no_ask_size": 150
+   }
+  },
+  {
+   "ticker": "KXNBASPREAD-{DATE}OKCDEN-DEN3",
+   "starts_in_hours": 6,
+   "status": "active",
+   "title": "Denver wins by over 3.5 points?",
+   "yes_sub_title": "Denver wins by over 3.5 Points",
+   "yes_ask_dollars": "0.5100",
+   "yes_bid_dollars": "0.4900",
+   "no_ask_dollars": "0.5100",
+   "no_bid_dollars": "0.4900",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00",
+   "floor_strike": 3.5
+  },
+  {
+   "ticker": "KXNBATOTAL-{DATE}LALBOS-221",
+   "starts_in_hours": 8,
+   "status": "active",
+   "title": "Over 221.5 points scored?",
+   "yes_sub_title": "Over 221.5 points scored",
+   "yes_ask_dollars": "0.5600",
+   "yes_bid_dollars": "0.5400",
+   "no_ask_dollars": "0.4600",
+   "no_bid_dollars": "0.4400",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00",
+   "floor_strike": 221.5,
+   "book": {
+    "yes_ask": 0.56,
+    "yes_ask_size": 80,
+    "no_ask": 0.46,
+    "no_ask_size": 20
+   }
+  },
+  {
+   "ticker": "KXNBAGAME-{DATE}LALBOS-BOS",
+   "starts_in_hours": 8,
+   "status": "active",
+   "title": "Los Angeles L at Boston Winner?",
+   "yes_sub_title": "Boston",
+   "yes_ask_dollars": "0.6600",
+   "yes_bid_dollars": "0.6400",
+   "no_ask_dollars": "0.3600",
+   "no_bid_dollars": "0.3400",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00"
+  },
+  {
+   "ticker": "KXNFLGAME-{DATE}KCBUF-KC",
+   "starts_in_hours": 50,
+   "status": "active",
+   "title": "Kansas City at Buffalo Winner?",
+   "yes_sub_title": "Kansas City",
+   "yes_ask_dollars": "0.4700",
+   "yes_bid_dollars": "0.4500",
+   "no_ask_dollars": "0.5500",
+   "no_bid_dollars": "0.5300",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00"
+  },
+  {
+   "ticker": "KXNFLSPREAD-{DATE}KCBUF-BUF3",
+   "starts_in_hours": 50,
+   "status": "active",
+   "title": "Buffalo wins by over 3.5 points?",
+   "yes_sub_title": "Buffalo wins by over 3.5 Points",
+   "yes_ask_dollars": "0.4000",
+   "yes_bid_dollars": "0.3800",
+   "no_ask_dollars": "0.6200",
+   "no_bid_dollars": "0.6000",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00",
+   "floor_strike": 3.5
+  },
+  {
+   "ticker": "KXNBAGAME-{DATE}MIAWAS-MIA",
+   "starts_in_hours": 10,
+   "status": "active",
+   "title": "Miami at Washington Winner?",
+   "yes_sub_title": "Miami",
+   "yes_ask_dollars": "0.7000",
+   "yes_bid_dollars": "0.6800",
+   "no_ask_dollars": "0.3200",
+   "no_bid_dollars": "0.3000",
+   "volume_24h_fp": "5000.00",
+   "open_interest_fp": "20000.00"
+  }
+ ]
+}
