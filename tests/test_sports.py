@@ -353,3 +353,35 @@ def test_safe_combo_and_crazy_tiers(tmp_path, sample):
     assert tracker.record_bold_slip(combo, 15, tmp_path, tier="safe combo")
     board = tracker.scoreboard(tmp_path)
     assert "SAFE COMBO slips: 1 logged, 0 settled" in board
+
+
+def test_discord_message_cards(sample, monkeypatch):
+    from kalshi_bot import discord
+    markets, games, books = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get)
+    slips = [("safe combo", sports.build_safe_combo(picks), 14.89),
+             ("bold", sports.build_bold_slip(edges, legs=4), 5.0)]
+    msg = discord.build_message(picks=picks, slips=slips, bankroll=1500, compared=6, min_edge=0.02, sample=True)
+    titles = [e["title"] for e in msg["embeds"]]
+    assert "SAMPLE" in titles[0]
+    assert titles[1].startswith("🟢 SAFE 1") and titles[3].startswith("🔷 SAFE COMBO") and titles[4].startswith("🟠 BOLD")
+    assert all(len(e["description"]) <= 4096 for e in msg["embeds"])
+    assert "<t:" in msg["embeds"][1]["description"]  # shows in the viewer's time zone
+
+    empty = discord.build_message(picks=[], slips=[], bankroll=1500, compared=0, min_edge=0.02)
+    assert empty["embeds"][1]["title"] == "No SAFE picks right now"
+
+    sent = []
+
+    class R:
+        status_code, text = 404, "Unknown Webhook"
+
+    monkeypatch.setattr(discord.requests, "post", lambda url, json, timeout: sent.append(json) or R())
+    url = "https://discord.com/api/webhooks/123/SECRETTOKEN"
+    with pytest.raises(discord.DiscordError) as err:
+        discord.send(url, msg)
+    assert "SECRETTOKEN" not in str(err.value) and sent
+    with pytest.raises(discord.DiscordError):
+        discord.send("https://example.com/hook", msg)  # not a Discord webhook: never posted
+    assert len(sent) == 1
