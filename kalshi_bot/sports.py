@@ -292,6 +292,7 @@ class SportsPick:
 def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25,
                  max_pct: float = 0.02, min_pct: float = 0.01, game_cap_pct: float | None = None,
                  min_edge: float = 0.02, max_picks: int = 5,
+                 min_prob: float = 0.15, max_prob: float = 0.85,
                  top_of_book: Callable[[str], TopOfBook | None] | None = None,
                  stats: Counter | None = None) -> list[SportsPick]:
     """Pick the best edges, at most one per game and bet type, and size them.
@@ -300,6 +301,8 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
     (3+ sportsbooks at Kalshi's exact line, and the order book was checked). Otherwise
     `min_pct` (1% = $15). The total on any one game is capped at `game_cap_pct` (default:
     the same as max_pct), since a team's winner and spread markets move together.
+    Sides with a fair chance outside `min_prob`..`max_prob` are skipped: the fair price is
+    least reliable for long shots and heavy favorites.
     Kalshi's order book is checked right before sizing, so the price is current and the
     size never exceeds what's offered at that price."""
     stats = stats if stats is not None else Counter()
@@ -310,6 +313,12 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
     for e in edges:
         if len(picks) >= max_picks or e.edge < min_edge:
             break
+        if not min_prob <= e.win_prob <= max_prob:
+            # Removing the vig proportionally overstates big underdogs (books pad long shots
+            # the most), so a "5% fair chance" at 3 cents is usually not a real edge.
+            stats[f"long shot or heavy favorite (fair chance outside {min_prob:.0%}-{max_prob:.0%}); "
+                  f"sportsbook odds are unreliable there"] += 1
+            continue
         slot = (e.sm.game_id, e.sm.kind)
         if slot in taken:
             stats["already have a pick of this type on this game"] += 1
