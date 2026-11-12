@@ -23,7 +23,7 @@ ESTIMATE_FIELDS = ["logged_at", "ticker", "market", "category", "resolves_at",
 SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", "bet", "side",
                  "price", "contracts", "fee", "cost", "fair_prob", "edge", "books", "line_shift",
                  "limited_by", "result", "pnl"]
-BOLD_FIELDS = ["logged_at", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl"]
+BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl"]
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
@@ -110,8 +110,9 @@ def record_sports_picks(picks, out_dir: Path) -> int:
     return added
 
 
-def record_bold_slip(slip, stake: float, out_dir: Path) -> bool:
-    """Log a bold slip (kalshi_bot.sports.BoldSlip) unless the same legs are already open.
+def record_bold_slip(slip, stake: float, out_dir: Path, tier: str = "bold") -> bool:
+    """Log a slip (kalshi_bot.sports.Slip) unless the same legs are already open.
+    `tier` is "safe combo", "bold" or "crazy".
     Legs are stored as TICKER:SIDE;TICKER:SIDE. P/L assumes the legs-multiplied price."""
     path = out_dir / "bold_slips.csv"
     rows = _read(path)
@@ -119,7 +120,7 @@ def record_bold_slip(slip, stake: float, out_dir: Path) -> bool:
     if any(r["legs"] == legs and not r["result"] for r in rows):
         return False
     rows.append({
-        "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "legs": legs,
+        "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tier": tier, "legs": legs,
         "bets": " + ".join(e.bet for e in slip.legs), "fair_prob": round(slip.win_prob, 4),
         "price": round(slip.price, 4), "stake": stake, "result": "", "pnl": "",
     })
@@ -237,15 +238,18 @@ def scoreboard(out_dir: Path) -> str:
             ]
 
     bold_rows = _read(out_dir / "bold_slips.csv")
-    if bold_rows:
-        bdone = [r for r in bold_rows if r["result"]]
-        lines += ["", f"Bold slips (for fun): {len(bold_rows)} logged, {len(bdone)} settled"]
-        if bdone:
-            hits = sum(r["result"] == "won" for r in bdone)
-            expected = sum(float(r["fair_prob"]) for r in bdone)
-            pnl = sum(float(r["pnl"]) for r in bdone)
-            lines.append(f"  Hit {hits} of {len(bdone)}; fair odds expected {expected:.1f} hits. "
-                         f"Fun-money P/L at legs-multiplied prices: ${pnl:+.2f}")
+    for tier in ("safe combo", "bold", "crazy"):
+        rows = [r for r in bold_rows if (r.get("tier") or "bold") == tier]
+        if not rows:
+            continue
+        done = [r for r in rows if r["result"]]
+        lines += ["", f"{tier.upper()} slips: {len(rows)} logged, {len(done)} settled"]
+        if done:
+            hits = sum(r["result"] == "won" for r in done)
+            expected = sum(float(r["fair_prob"]) for r in done)
+            pnl = sum(float(r["pnl"]) for r in done)
+            lines.append(f"  Hit {hits} of {len(done)}; fair odds expected {expected:.1f} hits. "
+                         f"P/L at legs-multiplied prices: ${pnl:+.2f}")
 
     scored = [r for r in est_rows if r["result"]]
     lines += ["", f"Accuracy on every market analyzed ({len(scored)} settled of {len(est_rows)}):"]

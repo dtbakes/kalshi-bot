@@ -166,9 +166,34 @@ Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to t
 
 College games are matched by school name ("Iowa St." to "Iowa State Cyclones"), since there are too many teams for a table. If a Kalshi game can't be matched, the run lists it under "Games on Kalshi with no sportsbook match" so it can be fixed.
 
-### Bold slip (just for fun)
+### Pick tiers: SAFE, SAFE COMBO, BOLD, CRAZY
 
-Each run also prints a **bold slip**: the best-value side from each of up to 4 different games (`--bold-legs`), each leg priced within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason. It shows how often the slip should hit, the fair payout, and what you'd get if Kalshi priced it as the legs multiplied. Build it as a combo on Kalshi and compare Kalshi's actual payout with the fair payout: if Kalshi pays less, you're paying extra for the fun. It's a long shot by design, staked with fun money (`--bold-stake`, default $5) and never Kelly-sized. Legs are always from different games, since legs from the same game move together. Slips are logged to `output/bold_slips.csv` and scored by `--scoreboard`.
+| Tier | What it is | Stake |
+|---|---|---|
+| **SAFE** | Single picks where Kalshi is cheaper than the sportsbooks' fair price after fees | Quarter Kelly, capped at 1-2% |
+| **SAFE COMBO** | 2 or 3 SAFE picks from different games, stacked | Quarter Kelly, capped at 1% |
+| **BOLD** | Best-value leg from each of 4 games (`--bold-legs`) | Fun money, $5 (`--bold-stake`) |
+| **CRAZY** | Same idea with 7 legs (`--crazy-legs`, needs at least 6 games) | Lottery-ticket money, $2 (`--crazy-stake`) |
+
+BOLD and CRAZY legs are each within 2 cents of the sportsbooks' fair price and between a 30% and 80% chance, so every leg has a reason, but stacking them makes the slip a long shot. Every slip uses legs from different games only, since legs from the same game move together. Each slip shows how often it should hit and its fair payout. Build it as a combo on Kalshi and compare Kalshi's payout with the fair payout: if Kalshi pays less, a SAFE COMBO has lost its edge (skip it) and a BOLD or CRAZY slip costs extra for the fun. All slips are logged to `output/bold_slips.csv` and scored by tier in `--scoreboard`.
+
+### Automatic runs (Mac)
+
+The best time to look is shortly after injury news, when sportsbooks move first and Kalshi sometimes lags. The schedule runs every day at **2:30 PM** (NBA and college basketball game-day injury updates are out, first tip is around 4 PM Pacific) and **Sundays at 9:00 AM** (NFL inactives come out 90 minutes before the 10 AM Pacific kickoffs). That's about 320 Odds API credits a month, inside the free 500.
+
+Set it up once, from the `kalshi-bot` folder in the VS Code terminal:
+
+```bash
+bash scripts/install_schedule.sh
+```
+
+It runs a test right away. Each run saves its output to `output/runs/` (the newest is always `output/runs/latest.txt`), shows a Mac notification, and opens the results in TextEdit when there are SAFE picks.
+
+- Other times: `DAILY=15:00 SUNDAY=09:15 bash scripts/install_schedule.sh`
+- Run it by hand the same way: `bash scripts/run_picks.sh`
+- Stop it: `bash scripts/uninstall_schedule.sh`
+- If the Mac is asleep at run time, the run happens as soon as it wakes. It can't run while the Mac is shut down.
+- If the test says it couldn't produce results, macOS is blocking scheduled jobs from the Desktop folder. The installer prints the fix (allow `/bin/bash` under System Settings > Privacy & Security > Full Disk Access).
 
 Every sports pick is logged to `output/sports_trades.csv` with its stake, and `python main.py --scoreboard` settles them along with the general-mode picks. Player props aren't included yet: their settlement rules and liquidity need checking first.
 

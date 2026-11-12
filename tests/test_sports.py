@@ -333,4 +333,23 @@ def test_bold_slip_one_leg_per_game_and_settles(tmp_path, sample):
     first = slip.legs[0]
     losing = "no" if first.side == "YES" else "yes"
     assert tracker.settle(tmp_path, fetch={first.sm.market.ticker: losing}.get) == 1  # one leg lost = slip lost
-    assert "Bold slips (for fun): 1 logged, 1 settled" in tracker.scoreboard(tmp_path)
+    assert "BOLD slips: 1 logged, 1 settled" in tracker.scoreboard(tmp_path)
+
+
+def test_safe_combo_and_crazy_tiers(tmp_path, sample):
+    from kalshi_bot import tracker
+    markets, games, books = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get)
+    combo = sports.build_safe_combo(picks)
+    assert combo and len(combo.legs) == 2 and all(e.edge > 0 for e in combo.legs)
+    assert len({e.sm.game_id for e in combo.legs}) == 2
+    assert sports.build_safe_combo(picks[:1]) is None  # a combo needs 2 games
+
+    # CRAZY needs at least 6 games; the sample has 3.
+    assert sports.build_bold_slip(edges, legs=7, min_legs=6) is None
+    assert sports.build_bold_slip(edges, legs=7, min_legs=3)
+
+    assert tracker.record_bold_slip(combo, 15, tmp_path, tier="safe combo")
+    board = tracker.scoreboard(tmp_path)
+    assert "SAFE COMBO slips: 1 logged, 0 settled" in board

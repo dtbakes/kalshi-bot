@@ -398,10 +398,11 @@ def load_sample(path) -> tuple[list[dict], dict[str, list[dict]], dict[str, TopO
 
 
 @dataclass
-class BoldSlip:
-    """A multi-leg slip for fun: the best-value side from each of several different games.
-    Each leg is priced at or near the sportsbooks' fair price, but stacking legs multiplies
-    the risk, so this is a long shot, not an edge bet."""
+class Slip:
+    """A multi-leg slip (Kalshi combo) with every leg from a different game.
+    SAFE COMBO slips are built from SAFE picks (each with a real edge). BOLD and CRAZY
+    slips use the best-value side from each game, priced at or near the sportsbooks' fair
+    price; stacking legs multiplies the risk, so those are long shots, not edge bets."""
     legs: list[Edge]
 
     @property
@@ -427,11 +428,16 @@ class BoldSlip:
         return 1 / self.win_prob
 
 
+BoldSlip = Slip  # older name
+
+
 def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02,
-                    min_prob: float = 0.30, max_prob: float = 0.80) -> BoldSlip | None:
+                    min_prob: float = 0.30, max_prob: float = 0.80,
+                    min_legs: int | None = None) -> Slip | None:
     """Best edge from each game, up to `legs` games. Legs must be close to or better than
     fair before Kalshi's fee (`min_edge`), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so
-    every leg has a reason behind it. None if there aren't enough games."""
+    every leg has a reason behind it. None if fewer than `min_legs` games qualify
+    (default: 3, or `legs` if smaller). Used for both BOLD (4 legs) and CRAZY (6 to 8)."""
     chosen: list[Edge] = []
     games: set[tuple] = set()
     for e in edges:  # already sorted best edge first
@@ -443,4 +449,17 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
             continue
         chosen.append(e)
         games.add(e.sm.game_id)
-    return BoldSlip(chosen) if len(chosen) >= min(legs, 3) else None
+    need = min_legs if min_legs is not None else min(legs, 3)
+    return Slip(chosen) if len(chosen) >= need else None
+
+
+def build_safe_combo(picks: list[SportsPick], *, max_legs: int = 3) -> Slip | None:
+    """The best SAFE picks from different games, 2 or 3 legs. Every leg has an edge on its
+    own, so the combo does too, if Kalshi prices it close to the legs multiplied."""
+    chosen: list[Edge] = []
+    games: set[tuple] = set()
+    for p in sorted(picks, key=lambda p: p.edge.edge, reverse=True):
+        if len(chosen) < max_legs and p.edge.sm.game_id not in games:
+            chosen.append(p.edge)
+            games.add(p.edge.sm.game_id)
+    return Slip(chosen) if len(chosen) >= 2 else None

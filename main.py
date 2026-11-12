@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 
 from kalshi_bot import kalshi, news, odds, sports, tracker
 from kalshi_bot.picks import Combo, Pick, build_combos, rank_singles
+from kalshi_bot.sizing import size_bet
 
 ROOT = Path(__file__).parent
 DISCLAIMER = (
@@ -71,9 +72,11 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--min-stake-pct", type=float, default=1.0,
                    help="cap when the fair price is shakier (few books, adjusted line), %% (default 1)")
     s.add_argument("--bold-legs", type=int, default=4,
-                   help="legs on the just-for-fun bold slip, each from a different game; 0 to hide it (default 4)")
-    s.add_argument("--bold-stake", type=float, default=5.0,
-                   help="fun-money dollars for the bold slip (default 5)")
+                   help="legs on the BOLD slip, each from a different game; 0 to hide it (default 4)")
+    s.add_argument("--bold-stake", type=float, default=5.0, help="fun-money dollars for the BOLD slip (default 5)")
+    s.add_argument("--crazy-legs", type=int, default=7,
+                   help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
+    s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
     s.add_argument("--odds-cache-minutes", type=float, default=10,
                    help="reuse sportsbook odds fetched within this many minutes, at no credit cost (default 10)")
     s.add_argument("--min-books", type=int, default=2,
@@ -134,17 +137,17 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
     ])
 
 
-def fmt_bold_slip(slip: sports.BoldSlip, stake: float) -> str:
-    lines = [f"BOLD SLIP (just for fun, a long shot)  ·  {len(slip.legs)} legs from different games"]
+def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
+    lines = [f"{title}  ·  {len(slip.legs)} legs from different games"]
     for e in slip.legs:
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
                      f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f})")
     lines += [
         f"   Hits {slip.win_prob:.1%} of the time (about 1 in {slip.fair_payout:.0f}). "
-        f"Fair payout: {slip.fair_payout:.1f}x, so ${stake:.0f} should pay about ${stake * slip.fair_payout:.0f}.",
+        f"Fair payout: {slip.fair_payout:.1f}x, so ${stake:.2f} should pay about ${stake * slip.fair_payout:.2f}.",
         f"   Legs multiplied at Kalshi prices: ${slip.price:.3f} per $1 (pays {1 / slip.price:.1f}x).",
         f"   Build it as a combo on Kalshi and compare: if Kalshi pays less than {slip.fair_payout:.1f}x,",
-        f"   you're paying extra for the fun. Fun money only (${stake:.0f}).",
+        f"   {note}",
     ]
     return "\n".join(lines)
 
@@ -216,16 +219,38 @@ def run_sports(args: argparse.Namespace) -> int:
     print("=" * 72)
     print(f"Compared {len({id(e.sm) for e in edges})} Kalshi markets with sportsbook prices.")
     if picks:
+        print(f"\nSAFE PICKS  ·  each has an edge over the sportsbooks, sized with {args.kelly:g}x Kelly")
         for i, pick in enumerate(picks, 1):
             print("\n" + fmt_sports_pick(i, pick, args.bankroll, args.kelly))
         total = sum(p.sizing.cost for p in picks)
-        print(f"\nTotal at risk: ${total:.2f} ({total / args.bankroll:.1%} of bankroll)")
+        print(f"\nTotal at risk on SAFE picks: ${total:.2f} ({total / args.bankroll:.1%} of bankroll)")
     else:
-        print(f"\nNo Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees right now.")
+        print(f"\nSAFE PICKS: none. No Kalshi price beats the sportsbooks by {args.min_edge:.2f} or more after fees.")
         print("That's normal: Kalshi's sports prices usually track the books closely.")
-    slip = sports.build_bold_slip(edges, legs=args.bold_legs) if args.bold_legs > 0 else None
-    if slip:
-        print("\n" + fmt_bold_slip(slip, args.bold_stake))
+
+    slips: list[tuple[str, sports.Slip, float]] = []
+    combo = sports.build_safe_combo(picks)
+    if combo:
+        sizing = size_bet(combo.win_prob, combo.price, bankroll=args.bankroll, kelly_mult=args.kelly,
+                          max_stake=args.bankroll * args.min_stake_pct / 100, available=None)
+        if sizing:
+            print("\n" + fmt_slip("SAFE COMBO  ·  SAFE picks stacked", combo, sizing.cost,
+                                   f"the edge is gone; skip it. Stake ${sizing.cost:.2f} ({args.kelly:g}x Kelly, "
+                                   f"capped at {args.min_stake_pct:g}%)."))
+            slips.append(("safe combo", combo, sizing.cost))
+    bold = sports.build_bold_slip(edges, legs=args.bold_legs) if args.bold_legs > 0 else None
+    if bold:
+        print("\n" + fmt_slip("BOLD  ·  just for fun, a long shot", bold, args.bold_stake,
+                               f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
+        slips.append(("bold", bold, args.bold_stake))
+    crazy = (sports.build_bold_slip(edges, legs=args.crazy_legs, min_legs=min(6, args.crazy_legs))
+             if args.crazy_legs > 0 else None)
+    if crazy:
+        print("\n" + fmt_slip("CRAZY  ·  every leg near fair, but it almost never hits", crazy, args.crazy_stake,
+                               f"you're paying extra for the fun. Lottery-ticket money only (${args.crazy_stake:.2f})."))
+        slips.append(("crazy", crazy, args.crazy_stake))
+    elif args.crazy_legs > 0:
+        print("\nCRAZY: not enough games with near-fair legs today (needs 6).")
 
     near, seen = [], set()
     for e in edges:
@@ -252,8 +277,11 @@ def run_sports(args: argparse.Namespace) -> int:
     print("\nSportsbook odds can move before you trade. Check the Kalshi price again first.")
     print(SPORTS_DISCLAIMER + "\n")
 
-    if slip and not args.sample and tracker.record_bold_slip(slip, args.bold_stake, ROOT / "output"):
-        print("Bold slip logged to output/bold_slips.csv (scored by --scoreboard).")
+    if not args.sample:
+        logged = [tier for tier, slip, stake in slips
+                  if tracker.record_bold_slip(slip, stake, ROOT / "output", tier=tier)]
+        if logged:
+            print(f"Logged {', '.join(t.upper() for t in logged)} to output/bold_slips.csv (scored by --scoreboard).")
     if picks and not args.sample:
         added = tracker.record_sports_picks(picks, ROOT / "output")
         print(f"Paper trading: logged {added} new picks to output/sports_trades.csv. "
