@@ -421,3 +421,21 @@ def test_choppa_posts_results_and_scoreboard(tmp_path, sample):
     board = discord.scoreboard_message(summary, [], name="Chop")
     assert board["username"] == "Chop" and board["embeds"][0]["title"] == "📊 Scoreboard"
     assert discord.scoreboard_message({}, [])["embeds"][0]["description"] == "No paper trades logged yet."
+
+
+def test_safe_picks_skip_long_shots():
+    # Boston College at +1700 / Notre Dame at -5000: proportional devig says 5.4%, Kalshi asks 3 cents.
+    game = {"home_team": "Notre Dame Fighting Irish", "away_team": "Boston College Eagles",
+            "commence_time": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
+            "bookmakers": [{"title": b, "markets": [{"key": "h2h", "outcomes": [
+                {"name": "Boston College Eagles", "price": 1700},
+                {"name": "Notre Dame Fighting Irish", "price": -5000}]}]} for b in "ABCD"]}
+    date = (datetime.now(timezone.utc) + timedelta(days=2)).astimezone(sports.EASTERN).strftime("%y%b%d").upper()
+    m = _market(f"KXNCAAFGAME-{date}BCND-BC", "Boston College at Notre Dame Winner?", "Boston College",
+                ya=0.03, yb=0.02)
+    edges = sports.find_edges([m], {"ncaaf": [game]}, [sports.LEAGUES["ncaaf"]])
+    assert edges[0].side == "YES" and edges[0].edge > 0.02 and edges[0].win_prob < 0.06
+    stats = Counter()
+    assert sports.choose_picks(edges, bankroll=1500, stats=stats) == []
+    assert any("long shot" in k for k in stats)
+    assert len(sports.choose_picks(edges, bankroll=1500, min_prob=0.01, max_prob=0.99)) == 1

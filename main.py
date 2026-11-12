@@ -82,6 +82,9 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
     s.add_argument("--odds-cache-minutes", type=float, default=10,
                    help="reuse sportsbook odds fetched within this many minutes, at no credit cost (default 10)")
+    s.add_argument("--min-prob", type=float, default=0.15,
+                   help="SAFE picks need a fair chance between this and 1 minus this (default 0.15); "
+                        "long-shot edges are usually fake")
     s.add_argument("--min-books", type=int, default=2,
                    help="sportsbooks needed to trust a fair price (default 2)")
     args = p.parse_args()
@@ -219,6 +222,7 @@ def run_sports(args: argparse.Namespace) -> int:
     picks = sports.choose_picks(
         edges, bankroll=args.bankroll, kelly_mult=args.kelly, max_pct=args.max_stake_pct / 100,
         min_pct=args.min_stake_pct / 100, min_edge=args.min_edge, max_picks=args.max_picks,
+        min_prob=args.min_prob, max_prob=1 - args.min_prob,
         top_of_book=top_of_book, stats=stats)
 
     print("\n" + "=" * 72)

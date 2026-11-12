@@ -160,6 +160,7 @@ How stakes are sized, for a $1,500 bankroll:
 - Cap at **2% ($30)** when the fair price is solid: 3 or more sportsbooks at exactly Kalshi's line, and Kalshi's order book was checked.
 - Cap at **1% ($15)** otherwise: only 2 books, or the line had to be adjusted.
 - Never more contracts than are offered at the best Kalshi price (**top of book**).
+- No long shots or heavy favorites: SAFE picks need a fair chance between 15% and 85% (`--min-prob`). Sportsbooks pad long-shot prices the most, so a 3-cent contract that looks 2 cents underpriced usually isn't.
 - At most 2% ($30) total on one game, since a team's winner and spread markets win or lose together. Only one pick per game per bet type.
 
 Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to the cent once per order. Some series use a different rate; check kalshi.com/fee-schedule.
