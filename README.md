@@ -202,6 +202,8 @@ Setup, one time (about 5 minutes):
 
    Cards marked "SAMPLE DATA" should appear in the channel within a few seconds.
 
+The bot posts as **Choppa** (set `CHOPPA_NAME=` in `.env` to rename it). Besides the picks, each post says which picks and slips Choppa paper-traded this run, lists paper trades that just settled with a ✅ or ❌ and the pretend profit or loss, and ends with a **scoreboard** card: wins, P/L and what was expected for SAFE, SAFE COMBO, BOLD and CRAZY. Results are checked on every run, so you never need the terminal for the scoreboard. `python main.py --scoreboard` still works and posts the scoreboard to Discord too.
+
 From then on, every `python main.py --sports` run, including the scheduled ones, posts to Discord. Use `--no-discord` to skip a run. Treat the webhook URL like a password: anyone who has it can post in your channel. It lives only in `.env`, which never goes to GitHub. If it leaks, delete the webhook in Discord and make a new one.
 
 ### Automatic runs (Mac)

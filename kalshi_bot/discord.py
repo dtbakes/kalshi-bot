@@ -13,7 +13,8 @@ import requests
 
 from .sports import Edge, Slip, SportsPick
 
-COLORS = {"header": 0x5865F2, "safe": 0x2ECC71, "safe combo": 0x1ABC9C, "bold": 0xE67E22,
+BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
+COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C, "bold": 0xE67E22,
           "crazy": 0x9B59B6, "none": 0x95A5A6}
 _MAX_EMBEDS = 10  # Discord's limit per message
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
@@ -76,18 +77,78 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
             "description": "\n".join(lines)[:_MAX_DESC]}
 
 
+def results_card(settled: list[dict]) -> dict | None:
+    """Choppa's paper trades that just finished: a check or a cross for each."""
+    if not settled:
+        return None
+    lines = [f"{'✅' if s['won'] else '❌'} **{s['label']}** · {s['text']} · "
+             f"{'+' if s['pnl'] >= 0 else '-'}${abs(s['pnl']):.2f}" for s in settled[:15]]
+    if len(settled) > 15:
+        lines.append(f"...and {len(settled) - 15} more")
+    net = sum(s["pnl"] for s in settled)
+    wins = sum(s["won"] for s in settled)
+    lines += ["", f"{wins} won, {len(settled) - wins} lost · net **{'+' if net >= 0 else '-'}${abs(net):.2f}** (paper money)"]
+    return {"title": "🧾 Paper trades that just settled", "color": COLORS["results"],
+            "description": "\n".join(lines)[:_MAX_DESC]}
+
+
+def _money(x: float) -> str:
+    return f"{'+' if x >= 0 else '-'}${abs(x):.2f}"
+
+
+def scoreboard_card(summary: dict) -> dict | None:
+    """Running totals for every tier, from tracker.summary()."""
+    if not summary:
+        return None
+    lines = []
+    safe = summary.get("safe")
+    if safe:
+        line = f"🟢 **SAFE** · {safe['settled']} settled, {safe['logged'] - safe['settled']} open"
+        if safe["settled"]:
+            roi = safe["pnl"] / safe["staked"] if safe["staked"] else 0
+            line += (f"\nWon {safe['wins']} (books expected {safe['expected_wins']:.1f}) · "
+                     f"P/L **{_money(safe['pnl'])}** ({roi:+.1%}) · expected {_money(safe['expected_pnl'])}")
+        lines.append(line)
+    for tier, icon in (("safe combo", "🔷"), ("bold", "🟠"), ("crazy", "🟣")):
+        t = summary.get(tier)
+        if t:
+            line = f"{icon} **{tier.upper()}** · {t['settled']} settled, {t['logged'] - t['settled']} open"
+            if t["settled"]:
+                line += f"\nHit {t['wins']} (fair odds expected {t['expected_wins']:.1f}) · P/L **{_money(t['pnl'])}**"
+            lines.append(line)
+    general = summary.get("general")
+    if general and general["settled"]:
+        lines.append(f"📰 **NEWS PICKS** (general mode) · won {general['wins']} of {general['settled']} · "
+                     f"P/L **{_money(general['pnl'])}**")
+    settled = (safe or {}).get("settled", 0)
+    note = ("Still noise: wait for about 50 settled SAFE picks." if settled < 50
+            else "Enough SAFE picks to start trusting the numbers.")
+    return {"title": "📊 Scoreboard", "color": COLORS["scoreboard"], "description": "\n\n".join(lines)[:_MAX_DESC],
+            "footer": {"text": f"{note} ({settled} so far)"}}
+
+
+def scoreboard_message(summary: dict, settled: list[dict], name: str = BOT_NAME) -> dict:
+    embeds = [c for c in (results_card(settled), scoreboard_card(summary)) if c]
+    if not embeds:
+        embeds = [{"title": "📊 Scoreboard", "color": COLORS["none"], "description": "No paper trades logged yet."}]
+    return {"username": name, "embeds": embeds}
+
+
 def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float]], bankroll: float,
-                  compared: int, min_edge: float, sample: bool = False,
-                  now: datetime | None = None) -> dict:
-    """The webhook payload: a header card, one card per SAFE pick, then the slips."""
+                  compared: int, min_edge: float, sample: bool = False, now: datetime | None = None,
+                  settled: list[dict] | None = None, summary: dict | None = None,
+                  name: str = BOT_NAME, note: str = "") -> dict:
+    """The webhook payload: a header card, one card per SAFE pick, the slips, then
+    (when given) paper trades that just settled and the scoreboard."""
     now = now or datetime.now()
     header = {
-        "title": "🏀🏈 Kalshi sports picks" + ("  (SAMPLE DATA, prices made up)" if sample else ""),
+        "title": f"🏀🏈 {name}'s picks" + ("  (SAMPLE DATA, prices made up)" if sample else ""),
         "color": COLORS["header"],
         "description": (f"{now:%a %b %d, %-I:%M %p} · bankroll ${bankroll:,.0f}\n"
                         f"Compared **{compared}** Kalshi markets with sportsbook prices.\n"
                         f"**{len(picks)}** SAFE pick{'s' if len(picks) != 1 else ''}, "
-                        f"{len(slips)} slip{'s' if len(slips) != 1 else ''}."),
+                        f"{len(slips)} slip{'s' if len(slips) != 1 else ''}."
+                        + (f"\n📝 {note}" if note else "")),
         "footer": {"text": "Research only, not financial advice. Prices move: re-check Kalshi before trading."},
     }
     embeds = [header]
@@ -97,10 +158,12 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
                                       "after fees. That's normal: Kalshi usually tracks the books closely."})
     embeds += [pick_card(i, p, bankroll) for i, p in enumerate(picks, 1)]
     embeds += [slip_card(tier, slip, stake) for tier, slip, stake in slips]
-    if len(embeds) > _MAX_EMBEDS:
-        embeds = embeds[:_MAX_EMBEDS - 1] + [{"title": "More in output/runs/latest.txt",
-                                               "color": COLORS["none"], "description": "Discord fits 10 cards per post."}]
-    return {"username": "Kalshi Picks", "embeds": embeds}
+    tail = [c for c in (results_card(settled or []), scoreboard_card(summary or {})) if c]
+    room = _MAX_EMBEDS - len(tail)
+    if len(embeds) > room:
+        embeds = embeds[:room - 1] + [{"title": "More in output/runs/latest.txt",
+                                       "color": COLORS["none"], "description": "Discord fits 10 cards per post."}]
+    return {"username": name, "embeds": embeds + tail}
 
 
 def send(webhook_url: str, message: dict, timeout: int = 15) -> None:

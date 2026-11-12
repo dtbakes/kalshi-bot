@@ -114,6 +114,10 @@ def fmt_combo(i: int, combo: Combo) -> str:
     )
 
 
+def bot_name() -> str:
+    return os.getenv("CHOPPA_NAME", "").strip() or discord.BOT_NAME
+
+
 def _et(dt) -> str:
     return dt.astimezone(sports.EASTERN).strftime("%a %b %d, %-I:%M %p ET") if dt else "time TBD"
 
@@ -280,11 +284,34 @@ def run_sports(args: argparse.Namespace) -> int:
     print("\nSportsbook odds can move before you trade. Check the Kalshi price again first.")
     print(SPORTS_DISCLAIMER + "\n")
 
+    # Paper trading first, so the Discord post can say what was logged and what settled.
+    out_dir = ROOT / "output"
+    settled_now: list[dict] = []
+    summary: dict = {}
+    paper_note = ""
+    if not args.sample:
+        logged = [tier for tier, slip, stake in slips
+                  if tracker.record_bold_slip(slip, stake, out_dir, tier=tier)]
+        added = tracker.record_sports_picks(picks, out_dir) if picks else 0
+        if added or logged:
+            parts = ([f"{added} SAFE pick{'s' if added != 1 else ''}"] if added else []) + [t.upper() for t in logged]
+            paper_note = "Paper-traded this run: " + ", ".join(parts) + "."
+            print(paper_note + " Saved in output/ and scored automatically.")
+        try:
+            tracker.settle(out_dir, newly=settled_now)
+        except Exception as e:
+            print(f"Couldn't check results on Kalshi ({e}); will try next run.")
+        for s_ in settled_now:
+            print(f"  {'WON ' if s_['won'] else 'LOST'} {s_['label']}: {s_['text']} ({s_['pnl']:+.2f})")
+        summary = tracker.summary(out_dir)
+
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
     if webhook and not args.no_discord and (args.discord or not args.sample):
         message = discord.build_message(picks=picks, slips=slips, bankroll=args.bankroll,
                                         compared=len({id(e.sm) for e in edges}),
-                                        min_edge=args.min_edge, sample=args.sample)
+                                        min_edge=args.min_edge, sample=args.sample,
+                                        settled=settled_now, summary=summary, note=paper_note,
+                                        name=bot_name())
         try:
             discord.send(webhook, message)
             print("Posted to Discord.")
@@ -292,16 +319,6 @@ def run_sports(args: argparse.Namespace) -> int:
             print(f"Couldn't post to Discord: {e}")
     elif args.discord and not webhook:
         print("DISCORD_WEBHOOK_URL isn't set in .env, so nothing was posted (see README, \"Discord alerts\").")
-
-    if not args.sample:
-        logged = [tier for tier, slip, stake in slips
-                  if tracker.record_bold_slip(slip, stake, ROOT / "output", tier=tier)]
-        if logged:
-            print(f"Logged {', '.join(t.upper() for t in logged)} to output/bold_slips.csv (scored by --scoreboard).")
-    if picks and not args.sample:
-        added = tracker.record_sports_picks(picks, ROOT / "output")
-        print(f"Paper trading: logged {added} new picks to output/sports_trades.csv. "
-              f"Run `python3 main.py --scoreboard` after the games.")
     return 0
 
 
@@ -311,9 +328,18 @@ def main() -> int:
 
     if args.scoreboard:
         print("Checking Kalshi for results...")
-        settled = tracker.settle(ROOT / "output")
+        settled_now: list[dict] = []
+        settled = tracker.settle(ROOT / "output", newly=settled_now)
         print(f"{settled} results updated.")
         print(tracker.scoreboard(ROOT / "output"))
+        webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+        if webhook and not args.no_discord:
+            try:
+                discord.send(webhook, discord.scoreboard_message(
+                    tracker.summary(ROOT / "output"), settled_now, name=bot_name()))
+                print("Posted the scoreboard to Discord.")
+            except discord.DiscordError as e:
+                print(f"Couldn't post to Discord: {e}")
         return 0
 
     if args.sports:

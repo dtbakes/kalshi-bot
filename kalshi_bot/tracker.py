@@ -128,7 +128,8 @@ def record_bold_slip(slip, stake: float, out_dir: Path, tier: str = "bold") -> b
     return True
 
 
-def _settle_slips(rows: list[dict], results: dict[str, str | None]) -> int:
+def _settle_slips(rows: list[dict], results: dict[str, str | None],
+                  newly: list[dict] | None = None) -> int:
     """A slip loses as soon as one leg loses, and wins once every leg has won."""
     settled = 0
     for r in rows:
@@ -147,6 +148,9 @@ def _settle_slips(rows: list[dict], results: dict[str, str | None]) -> int:
         else:
             continue
         settled += 1
+        if newly is not None:
+            newly.append({"label": (r.get("tier") or "bold").upper(), "text": r["bets"],
+                          "won": r["result"] == "won", "pnl": float(r["pnl"])})
     return settled
 
 
@@ -157,8 +161,10 @@ def fetch_result(ticker: str) -> str | None:
     return result if result in ("yes", "no") else None
 
 
-def settle(out_dir: Path, fetch=fetch_result) -> int:
-    """Look up results for every open row. Returns how many rows newly settled."""
+def settle(out_dir: Path, fetch=fetch_result, newly: list[dict] | None = None) -> int:
+    """Look up results for every open row. Returns how many rows newly settled.
+    Pass a list as `newly` to get each newly settled trade or slip as
+    {"label", "text", "won", "pnl"} (for posting results to Discord)."""
     est_path, trade_path = out_dir / "estimates.csv", out_dir / "paper_trades.csv"
     sports_path, bold_path = out_dir / "sports_trades.csv", out_dir / "bold_slips.csv"
     est_rows, trade_rows, sports_rows = _read(est_path), _read(trade_path), _read(sports_path)
@@ -186,6 +192,11 @@ def settle(out_dir: Path, fetch=fetch_result) -> int:
         payout = int(r["contracts"]) if won else 0
         r["pnl"] = round(payout - float(r["cost"]), 2)
         settled += 1
+        if newly is not None:
+            sports_row = "bet" in r
+            newly.append({"label": "SAFE" if sports_row else "GENERAL",
+                          "text": f"{r['bet']} ({r['game']})" if sports_row else f"{r['side']} on {r['market']}",
+                          "won": won, "pnl": r["pnl"]})
     if est_rows:
         _write(est_path, ESTIMATE_FIELDS, est_rows)
     if trade_rows:
@@ -193,9 +204,44 @@ def settle(out_dir: Path, fetch=fetch_result) -> int:
     if sports_rows:
         _write(sports_path, SPORTS_FIELDS, sports_rows)
     if bold_rows:
-        settled += _settle_slips(bold_rows, results)
+        settled += _settle_slips(bold_rows, results, newly)
         _write(bold_path, BOLD_FIELDS, bold_rows)
     return settled
+
+
+def summary(out_dir: Path) -> dict:
+    """Scoreboard numbers as data (the Discord scoreboard card is built from this).
+    Keys: "safe", "general" and one per slip tier, each with logged/settled/wins and P/L."""
+    out: dict[str, dict] = {}
+    rows = _read(out_dir / "sports_trades.csv")
+    if rows:
+        done = [r for r in rows if r["result"]]
+        out["safe"] = {
+            "logged": len(rows), "settled": len(done),
+            "wins": sum(r["result"] == "won" for r in done),
+            "pnl": sum(float(r["pnl"]) for r in done),
+            "staked": sum(float(r["cost"]) for r in done),
+            "expected_wins": sum(float(r["fair_prob"]) for r in done),
+            "expected_pnl": sum(float(r["fair_prob"]) * int(r["contracts"]) - float(r["cost"]) for r in done),
+        }
+    rows = _read(out_dir / "paper_trades.csv")
+    if rows:
+        done = [r for r in rows if r["result"]]
+        out["general"] = {"logged": len(rows), "settled": len(done),
+                          "wins": sum(r["result"] == "won" for r in done),
+                          "pnl": sum(float(r["pnl"]) for r in done),
+                          "staked": sum(float(r["cost"]) for r in done),
+                          "expected_wins": sum(float(r["bot_win_prob"]) for r in done)}
+    slips = _read(out_dir / "bold_slips.csv")
+    for tier in ("safe combo", "bold", "crazy"):
+        rows = [r for r in slips if (r.get("tier") or "bold") == tier]
+        if rows:
+            done = [r for r in rows if r["result"]]
+            out[tier] = {"logged": len(rows), "settled": len(done),
+                         "wins": sum(r["result"] == "won" for r in done),
+                         "pnl": sum(float(r["pnl"]) for r in done),
+                         "expected_wins": sum(float(r["fair_prob"]) for r in done)}
+    return out
 
 
 def _brier(rows: list[dict], key: str) -> float:
