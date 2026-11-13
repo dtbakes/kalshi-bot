@@ -13,6 +13,12 @@ on:
     - cron: "30 22 * * *"   # every day 2:30 PM Pacific, standard time (PST)
     - cron: "7 16 * * 0"    # Sundays 9:07 AM Pacific (PDT), before the 10 AM NFL kickoffs, + weekly report card
     - cron: "7 17 * * 0"    # Sundays 9:07 AM Pacific (PST)
+    # Backups, in case GitHub skips one of the runs above (its scheduler is best-effort).
+    # They do nothing if that slot's picks run already happened.
+    - cron: "40 22 * * *"   # 3:40 PM PDT
+    - cron: "40 23 * * *"   # 3:40 PM PST
+    - cron: "40 16 * * 0"   # Sundays 9:40 AM PDT
+    - cron: "40 17 * * 0"   # Sundays 9:40 AM PST
   workflow_dispatch:         # the "Run workflow" button on the Actions tab
     inputs:
       what:

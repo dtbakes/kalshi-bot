@@ -32,6 +32,7 @@ jobs:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       CHOPPA_NAME: ${{ vars.CHOPPA_NAME }}
+      CHOPPA_ARGS: ${{ vars.CHOPPA_ARGS }}  # used when a lag check does a missed picks run
       DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
       ODDS_REGIONS: ${{ vars.ODDS_REGIONS || 'us' }}
       LAG_EVERY_MINUTES: ${{ vars.LAG_EVERY_MINUTES }}

@@ -18,8 +18,8 @@ case "${1:-}" in
     # runs only during daylight time, the winter copy only during standard time.
     zone="$(TZ=America/Los_Angeles date +%Z)"
     case "$sched" in
-      "30 21 * * *"|"7 16 * * 0") want=PDT ;;
-      "30 22 * * *"|"7 17 * * 0") want=PST ;;
+      "30 21 * * *"|"7 16 * * 0"|"40 22 * * *"|"40 16 * * 0") want=PDT ;;
+      "30 22 * * *"|"7 17 * * 0"|"40 23 * * *"|"40 17 * * 0") want=PST ;;
       *) want="" ;;
     esac
     if [ -z "$want" ] || [ "$zone" = "$want" ]; then
@@ -30,34 +30,65 @@ case "${1:-}" in
     ;;
   run)
     mkdir -p output/runs
-    out="output/runs/$(date +%Y-%m-%d_%H%M).txt"
-    # Lag checks run every half hour; keep only the latest one instead of filling the folder.
-    case "${WHAT:-picks}" in lag|lag-now) out="output/runs/lag-latest.txt" ;; esac
     # CHOPPA_ARGS (a repository variable) adds options to scheduled runs, e.g. --leagues nba,nfl
     read -r -a extra <<< "${CHOPPA_ARGS:-}"
-    case "${WHAT:-picks}" in
-      picks)       cmd=(python main.py --sports "${extra[@]}") ;;
-      checkup)     cmd=(python main.py --check --discord) ;;
-      sample-test) cmd=(python main.py --sports --sample --discord) ;;
-      scoreboard)  cmd=(python main.py --scoreboard) ;;
-      report)      cmd=(python main.py --report) ;;
-      lag)         cmd=(python main.py --lag) ;;
-      lag-now)     cmd=(python main.py --lag --force-lag) ;;
-      *) echo "Unknown choice: $WHAT"; exit 2 ;;
-    esac
-    echo "Running: ${cmd[*]}"
-    "${cmd[@]}" 2>&1 | tee "$out"
-    status=${PIPESTATUS[0]}
-    if [ "${WHAT:-picks}" = "picks" ]; then
+    status=0
+
+    # A picks run: saved to output/runs/ and latest.txt. Sunday morning's also posts the
+    # weekly report card. $1 = the slot ("daily", "sunday") or "" when started by hand.
+    picks() {
+      local out="output/runs/$(date +%Y-%m-%d_%H%M).txt"
+      python scripts/cloud_slot.py mark
+      echo "Running: python main.py --sports ${extra[*]}"
+      python main.py --sports "${extra[@]}" 2>&1 | tee "$out"
+      [ "${PIPESTATUS[0]}" -ne 0 ] && status=1
       cp "$out" output/runs/latest.txt
-    fi
-    # Sunday morning's run also posts the weekly report card.
-    case "${SCHEDULE:-}" in
-      "7 16 * * 0"|"7 17 * * 0")
+      if [ "$1" = "sunday" ]; then
         echo; echo "Running: python main.py --report"
         python main.py --report 2>&1 | tee -a "$out"
         [ "${PIPESTATUS[0]}" -ne 0 ] && status=1
+      fi
+    }
+
+    case "${WHAT:-picks}" in
+      picks)
+        if [ -n "${SCHEDULE:-}" ]; then
+          # GitHub may start this late; skip it if a lag check already did this slot's run.
+          if slot="$(python scripts/cloud_slot.py due)"; then
+            picks "$slot"
+          else
+            echo "This slot's picks run already happened (GitHub started this one late). Nothing to do."
+          fi
+        else
+          picks ""
+        fi
         ;;
+      lag|lag-now)
+        # GitHub sometimes delays or drops a scheduled run. If the picks run is 20+ minutes
+        # overdue, this check does it first.
+        if slot="$(python scripts/cloud_slot.py catchup)"; then
+          echo "The $slot picks run hasn't happened yet (GitHub skipped or delayed it), so running it now."
+          picks "$slot"
+        fi
+        flag=(); [ "$WHAT" = "lag-now" ] && flag=(--force-lag)
+        echo "Running: python main.py --lag ${flag[*]}"
+        # Lag checks run every half hour; keep only the latest one instead of filling the folder.
+        python main.py --lag "${flag[@]}" 2>&1 | tee output/runs/lag-latest.txt
+        [ "${PIPESTATUS[0]}" -ne 0 ] && status=1
+        ;;
+      checkup|sample-test|scoreboard|report)
+        case "$WHAT" in
+          checkup)     cmd=(python main.py --check --discord) ;;
+          sample-test) cmd=(python main.py --sports --sample --discord) ;;
+          scoreboard)  cmd=(python main.py --scoreboard) ;;
+          report)      cmd=(python main.py --report) ;;
+        esac
+        out="output/runs/$(date +%Y-%m-%d_%H%M)-$WHAT.txt"
+        echo "Running: ${cmd[*]}"
+        "${cmd[@]}" 2>&1 | tee "$out"
+        status=${PIPESTATUS[0]}
+        ;;
+      *) echo "Unknown choice: $WHAT"; exit 2 ;;
     esac
     # Keep the 60 most recent runs.
     ls -t output/runs/2*.txt 2>/dev/null | tail -n +61 | while read -r old; do rm -f "$old"; done
