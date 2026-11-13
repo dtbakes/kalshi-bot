@@ -1,0 +1,15 @@
+Checking the setup (this spends no odds credits)...
+
+✅ Python 3.12.16
+✅ Running in the cloud: keys come from the repository's Actions secrets, not .env.
+✅ Kalshi: market data answers.
+✅ Sportsbook odds: the key works, 444 credits left this month (a full run uses up to 12, so about 37 runs).
+✅ Discord: the webhook is live (named "Bounty Hunter").
+✅ Automatic runs: in the cloud (GitHub Actions), daily 2:30 PM and Sundays 9:07 AM Pacific. If the Mac schedule is still on too, turn it off so runs don't post twice: bash scripts/uninstall_schedule.sh
+⚠️ Last scheduled run: none saved yet (output/runs/latest.txt appears after the first one).
+✅ Paper trades: 0 SAFE picks and 0 slips open, 0 settled so far.
+✅ General mode: ANTHROPIC_API_KEY isn't set (only needed for `python main.py` without --sports).
+
+Working, with the notes above.
+
+Posted the checkup to Discord.
