@@ -31,6 +31,8 @@ case "${1:-}" in
   run)
     mkdir -p output/runs
     out="output/runs/$(date +%Y-%m-%d_%H%M).txt"
+    # Lag checks run every half hour; keep only the latest one instead of filling the folder.
+    case "${WHAT:-picks}" in lag|lag-now) out="output/runs/lag-latest.txt" ;; esac
     # CHOPPA_ARGS (a repository variable) adds options to scheduled runs, e.g. --leagues nba,nfl
     read -r -a extra <<< "${CHOPPA_ARGS:-}"
     case "${WHAT:-picks}" in
@@ -38,6 +40,8 @@ case "${1:-}" in
       checkup)     cmd=(python main.py --check --discord) ;;
       sample-test) cmd=(python main.py --sports --sample --discord) ;;
       scoreboard)  cmd=(python main.py --scoreboard) ;;
+      lag)         cmd=(python main.py --lag) ;;
+      lag-now)     cmd=(python main.py --lag --force-lag) ;;
       *) echo "Unknown choice: $WHAT"; exit 2 ;;
     esac
     echo "Running: ${cmd[*]}"

@@ -24,6 +24,13 @@ import requests
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport}/odds"
 SPORTS_URL = "https://api.the-odds-api.com/v4/sports"  # list of sports; costs no credits
 CREDITS_PER_CALL = 3  # one league, three bet types (h2h, spreads, totals), one region
+ALL_MARKETS = "h2h,spreads,totals"
+
+
+def credits_for(markets: str = ALL_MARKETS, regions: str = "us") -> int:
+    """What one call costs: one credit per bet type per region."""
+    count = lambda text: len([x for x in text.split(",") if x.strip()])
+    return max(1, count(markets)) * max(1, count(regions))
 _NORMAL = NormalDist()
 
 
@@ -33,16 +40,18 @@ class OddsAPIError(RuntimeError):
 
 def fetch_odds(sport_key: str, api_key: str, *, regions: str = "us",
                cache_dir: Path | None = None, cache_minutes: float = 10,
-               timeout: int = 20) -> tuple[list[dict], str | None]:
-    """Upcoming games with moneyline, spread and total odds from each bookmaker.
+               timeout: int = 20, markets: str = ALL_MARKETS) -> tuple[list[dict], str | None]:
+    """Upcoming games with moneyline, spread and total odds from each bookmaker (or just
+    the bet types in `markets`, which costs less: see credits_for).
     Returns (games, credits_remaining). Never puts the API key in an error message."""
-    cache = cache_dir / f"{sport_key}-{regions.replace(',', '_')}.json" if cache_dir else None
+    suffix = "" if markets == ALL_MARKETS else "-" + markets.replace(",", "_")
+    cache = cache_dir / f"{sport_key}-{regions.replace(',', '_')}{suffix}.json" if cache_dir else None
     if cache and cache.exists():
         saved = json.loads(cache.read_text())
         if time.time() - saved["fetched_at"] < cache_minutes * 60:
             return saved["games"], "cached"
 
-    params = {"apiKey": api_key, "regions": regions, "markets": "h2h,spreads,totals",
+    params = {"apiKey": api_key, "regions": regions, "markets": markets,
               "oddsFormat": "american", "dateFormat": "iso"}
     try:
         resp = requests.get(ODDS_URL.format(sport=sport_key), params=params, timeout=timeout)

@@ -153,6 +153,17 @@ def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, s
     else:
         add(WARN, "Last scheduled run: none saved yet (output/runs/latest.txt appears after the first one).")
 
+    saved = state.load(out_dir)
+    if saved.get("last_lag_at"):
+        try:
+            from datetime import datetime
+
+            age = time.time() - datetime.fromisoformat(saved["last_lag_at"]).timestamp()
+            spent = saved.get("lag_spent", 0) if saved.get("lag_spent_on") == datetime.now().date().isoformat() else 0
+            add(OK, f"Lag checks: last one {_ago(age)}, {spent} odds credits spent on them today.")
+        except (TypeError, ValueError):
+            pass
+
     try:
         open_now = tracker.open_trades(out_dir)
         board = tracker.summary(out_dir)
