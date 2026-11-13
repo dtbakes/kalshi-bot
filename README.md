@@ -299,6 +299,12 @@ Settings (repository variables, Settings > Secrets and variables > Actions > Var
 
 To run one right now: Actions tab > **Choppa lag check** > **Run workflow**. On the Mac: `python main.py --lag --force-lag`. GitHub minutes: about 28 checks a day is roughly 850 of the 2,000 free minutes a month.
 
+### Weekly report card
+
+Every **Sunday morning** (with the 9 AM run, in the cloud or on the Mac) Choppa posts a report card to Discord: the week's record and paper P/L for SAFE and LAG picks, then the same split **by sport**, **by bet type** and **by tier** (slips included), an **all-time sport and bet type** table (e.g. "NBA spreads"), and a short **What it says** card. Each line shows won-lost, P/L, return, and what the sportsbooks' fair prices expected, with 🟢 when a group is ahead of that, 🔴 when behind, and ⚪ when fewer than 3 have settled. The takeaways stay careful: no best or worst is named until a sport and bet type has 20 settled picks, and under 50 settled picks in total it says not to change settings yet. It also says whether Kalshi's price tended to move our way after picks (the earliest sign an edge is real) and how much of the P/L is luck.
+
+Any time: `python main.py --report`, or Actions > Choppa > Run workflow > **report**. It uses no odds credits.
+
 ## Paper trading (do this before using real money)
 
 Every full run logs to two files in `output/`:

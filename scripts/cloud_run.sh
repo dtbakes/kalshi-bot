@@ -40,6 +40,7 @@ case "${1:-}" in
       checkup)     cmd=(python main.py --check --discord) ;;
       sample-test) cmd=(python main.py --sports --sample --discord) ;;
       scoreboard)  cmd=(python main.py --scoreboard) ;;
+      report)      cmd=(python main.py --report) ;;
       lag)         cmd=(python main.py --lag) ;;
       lag-now)     cmd=(python main.py --lag --force-lag) ;;
       *) echo "Unknown choice: $WHAT"; exit 2 ;;
@@ -50,6 +51,14 @@ case "${1:-}" in
     if [ "${WHAT:-picks}" = "picks" ]; then
       cp "$out" output/runs/latest.txt
     fi
+    # Sunday morning's run also posts the weekly report card.
+    case "${SCHEDULE:-}" in
+      "7 16 * * 0"|"7 17 * * 0")
+        echo; echo "Running: python main.py --report"
+        python main.py --report 2>&1 | tee -a "$out"
+        [ "${PIPESTATUS[0]}" -ne 0 ] && status=1
+        ;;
+    esac
     # Keep the 60 most recent runs.
     ls -t output/runs/2*.txt 2>/dev/null | tail -n +61 | while read -r old; do rm -f "$old"; done
     exit "$status"

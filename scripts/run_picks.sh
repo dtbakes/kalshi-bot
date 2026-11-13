@@ -25,6 +25,11 @@ out="output/runs/$(date +%Y-%m-%d_%H%M).txt"
 status=$?
 cp "$out" output/runs/latest.txt
 
+# Sunday morning's run also posts the weekly report card.
+if [ "$(date +%u)" = "7" ] && [ "$(date +%H)" -lt 12 ]; then
+  "$PY" main.py --report >> "$out" 2>&1
+fi
+
 # Keep the 60 most recent runs.
 ls -t output/runs/2*.txt 2>/dev/null | tail -n +61 | while read -r old; do rm -f "$old"; done
 

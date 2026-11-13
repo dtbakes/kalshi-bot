@@ -10,6 +10,7 @@ Research tool only. It never places orders.
     python main.py --sports --leagues nba,nfl --bankroll 1500
     python main.py --check          # is everything set up and working?
     python main.py --lag            # lag check: ping Discord only if Kalshi is behind the sportsbooks
+    python main.py --report         # weekly report card: which sport and bet type win on paper
 """
 
 from __future__ import annotations
@@ -69,6 +70,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--save", action="store_true", help="also write the results to output/ as JSON")
     p.add_argument("--scoreboard", action="store_true",
                    help="check results of past picks and show the paper-trading scoreboard")
+    p.add_argument("--report", action="store_true",
+                   help="weekly report card: settle results, then show (and post) which sport, bet type "
+                        "and tier are winning on paper")
     p.add_argument("--stake", type=float, default=10.0, help="pretend dollars per paper trade (default 10)")
 
     s = p.add_argument_group("sports mode (--sports)")
@@ -629,6 +633,22 @@ def run_check(args: argparse.Namespace) -> int:
     return 1 if any(status == doctor.BAD for status, _ in results) else 0
 
 
+def run_report(args: argparse.Namespace) -> int:
+    from kalshi_bot import report
+
+    print("Checking Kalshi for results...")
+    try:
+        tracker.settle(OUTPUT)
+    except Exception as e:
+        print(f"Couldn't check results on Kalshi ({discord.scrub(str(e))}); reporting what's saved.")
+    rep = report.build(OUTPUT)
+    print("\n" + report.text(rep) + "\n")
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord:
+        _post(report.message(rep, name=bot_name(), bankroll=args.bankroll), "Posted the report card to Discord.")
+    return 0
+
+
 def run_scoreboard(args: argparse.Namespace) -> int:
     print("Checking Kalshi for results...")
     settled_now: list[dict] = []
@@ -649,10 +669,12 @@ def main() -> int:
 
     if args.check:
         return run_check(args)
-    if args.scoreboard or args.sports or args.lag:
+    if args.scoreboard or args.sports or args.lag or args.report:
         try:
             if args.lag:
                 return run_lag(args)
+            if args.report:
+                return run_report(args)
             return run_scoreboard(args) if args.scoreboard else run_sports(args)
         except Exception as e:  # report it where it'll be seen, instead of dying quietly
             return report_crash(e, args)

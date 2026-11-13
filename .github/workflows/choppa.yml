@@ -11,7 +11,7 @@ on:
   schedule:
     - cron: "30 21 * * *"   # every day 2:30 PM Pacific, daylight time (PDT)
     - cron: "30 22 * * *"   # every day 2:30 PM Pacific, standard time (PST)
-    - cron: "7 16 * * 0"    # Sundays 9:07 AM Pacific (PDT), before the 10 AM NFL kickoffs
+    - cron: "7 16 * * 0"    # Sundays 9:07 AM Pacific (PDT), before the 10 AM NFL kickoffs, + weekly report card
     - cron: "7 17 * * 0"    # Sundays 9:07 AM Pacific (PST)
   workflow_dispatch:         # the "Run workflow" button on the Actions tab
     inputs:
@@ -24,6 +24,7 @@ on:
           - checkup      # check keys, Kalshi, odds credits, Discord; posts the checkup (no credits)
           - sample-test  # post the sample-data cards to Discord (no credits, no paper trades)
           - scoreboard   # settle results and post the scoreboard (no credits)
+          - report       # post the weekly report card now (no credits; also every Sunday morning)
 
 permissions:
   contents: write  # to save Choppa's files to the choppa-state branch

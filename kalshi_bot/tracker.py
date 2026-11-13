@@ -35,9 +35,9 @@ SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", 
                  # Kalshi's mid price at the most recent later run before the game.
                  "entry_mark", "last_fair", "last_mark", "last_checked",
                  # "safe" for the daily SAFE picks, "lag" for lag alerts (blank in older rows = safe).
-                 "tier"]
+                 "tier", "settled_at"]
 SPORTS_TIERS = ("safe", "lag")
-BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl"]
+BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl", "settled_at"]
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
@@ -282,6 +282,7 @@ def _settle_slips(rows: list[dict], results: dict[str, str | None],
         else:
             r["result"] = "won"
             r["pnl"] = round(float(r["stake"]) * (1 / float(r["price"]) - 1), 2)
+        r["settled_at"] = now.isoformat(timespec="seconds")
         settled += 1
         if newly is not None:
             newly.append({"label": _tier(r).upper(), "text": r["bets"], "won": r["result"] == "won",
@@ -343,6 +344,8 @@ def settle(out_dir: Path, fetch=fetch_result, newly: list[dict] | None = None,
         else:
             r["result"] = "won" if payout == 1 else "lost" if payout == 0 else "void"
             r["pnl"] = round(payout * int(r["contracts"]) - float(r["cost"]), 2)
+        if sports_row:
+            r["settled_at"] = now.isoformat(timespec="seconds")
         settled += 1
         if newly is not None:
             newly.append({"label": sports_tier(r).upper() if sports_row else "GENERAL",
