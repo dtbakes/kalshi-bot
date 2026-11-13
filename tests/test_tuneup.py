@@ -331,7 +331,7 @@ def test_setup_check_reports_each_part(tmp_path, monkeypatch):
     monkeypatch.setattr(kalshi, "_get_with_retry", lambda *a, **k: {"markets": []})
     monkeypatch.setattr(odds, "fetch_credits", lambda key: 412)
     monkeypatch.setattr(discord, "check_webhook", lambda url: "Kalshi Picks")
-    monkeypatch.setattr(doctor, "check_schedule", lambda: (doctor.OK, "Automatic runs: scheduled."))
+    monkeypatch.setattr(doctor, "check_schedule", lambda **_: (doctor.OK, "Automatic runs: scheduled."))
     env = {"ODDS_API_KEY": "KEY12345678", "DISCORD_WEBHOOK_URL": WEBHOOK}
     results = doctor.run(tmp_path, tmp_path / "output", env=env)
     text = doctor.report(results)

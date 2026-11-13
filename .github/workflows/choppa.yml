@@ -1,0 +1,81 @@
+# Choppa in the cloud: runs the sports picks on GitHub's computers on a schedule, so the
+# Mac doesn't have to be awake. Setup steps are in the README, "Automatic runs (cloud)".
+#
+# Times are Pacific. GitHub schedules in UTC and doesn't know about daylight saving, so
+# each run is listed twice (summer and winter UTC times) and scripts/cloud_run.sh lets
+# only the one matching today's Pacific clock go ahead. GitHub often starts scheduled
+# runs 5-20 minutes late; that's normal.
+name: Choppa
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # every day 2:30 PM Pacific, daylight time (PDT)
+    - cron: "30 22 * * *"   # every day 2:30 PM Pacific, standard time (PST)
+    - cron: "7 16 * * 0"    # Sundays 9:07 AM Pacific (PDT), before the 10 AM NFL kickoffs
+    - cron: "7 17 * * 0"    # Sundays 9:07 AM Pacific (PST)
+  workflow_dispatch:         # the "Run workflow" button on the Actions tab
+    inputs:
+      what:
+        description: "What should Choppa do?"
+        type: choice
+        default: picks
+        options:
+          - picks        # a normal run: picks, slips, paper trades, scoreboard (uses odds credits)
+          - checkup      # check keys, Kalshi, odds credits, Discord; posts the checkup (no credits)
+          - sample-test  # post the sample-data cards to Discord (no credits, no paper trades)
+          - scoreboard   # settle results and post the scoreboard (no credits)
+
+permissions:
+  contents: write  # to save Choppa's files to the choppa-state branch
+
+concurrency:
+  group: choppa    # one run at a time, so two runs never write the paper trades at once
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: ${{ vars.CHOPPA_TIMEZONE || 'America/Los_Angeles' }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CHOPPA_NAME: ${{ vars.CHOPPA_NAME }}
+      DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
+      ODDS_REGIONS: ${{ vars.ODDS_REGIONS || 'us' }}
+      CHOPPA_ARGS: ${{ vars.CHOPPA_ARGS }}
+      SCHEDULE: ${{ github.event.schedule }}
+      WHAT: ${{ inputs.what || 'picks' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is it time?
+        id: gate
+        run: bash scripts/cloud_run.sh gate
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: steps.gate.outputs.go == 'yes'
+        run: pip install -q -r requirements.txt
+
+      - name: Load Choppa's saved files
+        id: load
+        if: steps.gate.outputs.go == 'yes'
+        run: bash scripts/cloud_state.sh load
+
+      - name: Run Choppa
+        if: steps.gate.outputs.go == 'yes'
+        run: bash scripts/cloud_run.sh run
+
+      - name: Save Choppa's files
+        # Even after a failed run (its files are written safely), but never after a failed
+        # load: saving an empty folder would wipe the history.
+        if: always() && steps.load.outcome == 'success'
+        run: bash scripts/cloud_state.sh save

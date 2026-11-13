@@ -407,6 +407,8 @@ def run_sports(args: argparse.Namespace) -> int:
         for line in problems:
             print(f"  - {line}")
 
+    if live:
+        state.update(OUTPUT, last_run_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
     if webhook and not args.no_discord and (args.discord or live):
         _post(discord.build_message(
@@ -415,7 +417,8 @@ def run_sports(args: argparse.Namespace) -> int:
             open_trades=still_open, problems=problems, credits=credits,
             mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
     elif args.discord and not webhook:
-        print("DISCORD_WEBHOOK_URL isn't set in .env, so nothing was posted (see README, \"Discord alerts\").")
+        print("DISCORD_WEBHOOK_URL isn't set (in .env, or in the repository's Actions secrets for cloud runs), "
+              "so nothing was posted (see README, \"Discord alerts\").")
     return 0
 
 

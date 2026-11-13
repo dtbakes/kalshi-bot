@@ -254,6 +254,25 @@ It runs a test right away. Each run saves its output to `output/runs/` (the newe
 
 Every sports pick is logged to `output/sports_trades.csv` with its stake, and `python main.py --scoreboard` settles them along with the general-mode picks. Player props aren't included yet: their settlement rules and liquidity need checking first.
 
+### Automatic runs (cloud)
+
+Choppa can run on GitHub's computers instead of the Mac, so picks show up in Discord even when the laptop is closed. Same times as the Mac schedule: every day at **2:30 PM** and **Sundays at 9:07 AM** Pacific (GitHub often starts scheduled runs 5 to 20 minutes late, which is normal). It's free: this repo is private, and GitHub gives private repos 2,000 minutes of cloud runs a month; a run takes about a minute.
+
+Choppa's memory (paper trades, open trades, the scoreboard, one fun slip per day, odds credits) is kept on a branch of this repo called **choppa-state**, which only holds the `output/` folder. Each run loads it first and saves it after, and every save is a commit, so you can see the history of every run on GitHub. Your keys never go there.
+
+Setup, one time (about 10 minutes, all in the browser):
+
+1. **Add your keys as secrets.** On github.com, open this repo, click **Settings** (top right of the repo, the gear), then in the left menu **Secrets and variables > Actions**. On the **Secrets** tab click **New repository secret**:
+   - Name `ODDS_API_KEY`. For the value, open `.env` in VS Code and copy everything after `ODDS_API_KEY=` (no spaces). Click **Add secret**.
+   - Again: name `DISCORD_WEBHOOK_URL`, value everything after `DISCORD_WEBHOOK_URL=` in `.env`.
+   - GitHub hides secrets once saved; nobody, including Claude, can read them back. Never paste them in a chat.
+2. **Optional settings** go on the **Variables** tab of the same page (**New repository variable**): `DISCORD_MENTION` (e.g. `@everyone`), `CHOPPA_NAME`, `CHOPPA_ARGS` (extra options for scheduled runs, e.g. `--leagues nba,nfl`), `CHOPPA_TIMEZONE` (default `America/Los_Angeles`).
+3. **Test it.** Click the **Actions** tab, then **Choppa** on the left, then **Run workflow** (right side), choose **checkup**, and click the green **Run workflow**. In about a minute a "checkup" card appears in Discord. A red ❌ in the card says what to fix. To also test the pick cards without using odds credits, run it again with **sample-test**.
+4. **Bring your paper trades over from the Mac** (so the scoreboard keeps its history). Do this right after the checkup, before the first real cloud run. On the repo's main page, click the branch menu (it says **main**) and pick **choppa-state**. Click **Add file > Upload files**. In Finder, open the `kalshi-bot/output` folder and drag in `sports_trades.csv`, `bold_slips.csv`, `state.json`, and `estimates.csv` / `paper_trades.csv` if you have them. Click **Commit changes**.
+5. **Turn the Mac schedule off**, so runs don't post twice. In the VS Code terminal, from the `kalshi-bot` folder: `bash scripts/uninstall_schedule.sh`. (You can turn it back on any time with `bash scripts/install_schedule.sh`.)
+
+After that, the Actions tab lists every run with a ✅ or ❌; click one and then **run** to see the same output you'd see in the terminal. **Run workflow** works from the GitHub phone app too: **picks** does a normal run now, **scoreboard** posts the scoreboard. If a run fails, Choppa posts the error to Discord, and GitHub emails you. To pause the cloud runs, click **Choppa** on the Actions tab, then **...** (top right) > **Disable workflow**.
+
 ## Paper trading (do this before using real money)
 
 Every full run logs to two files in `output/`:
@@ -293,7 +312,6 @@ Then create an empty repo on github.com (no README), and run the two `git remote
 ## Ideas for v2
 
 - Let Claude search the web itself (Claude's web search tool) instead of relying on RSS headlines.
-- Run it in the cloud (e.g. GitHub Actions) so the Mac doesn't have to be awake.
 - Sports: player props, once their settlement rules and liquidity are checked.
 - Once paper trading shows an edge (much later, carefully): order placement via Kalshi's authenticated API.
 

@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import discord, kalshi, odds, tracker
+from . import discord, kalshi, odds, state, tracker
 
 OK, WARN, BAD = "ok", "warn", "bad"
 ICONS = {OK: "✅", WARN: "⚠️", BAD: "❌"}
@@ -48,7 +48,16 @@ def _schedule_times(plist: Path) -> str:
     return ", ".join(out)
 
 
-def check_schedule(home: Path | None = None) -> tuple[str, str]:
+def in_cloud(env=None) -> bool:
+    """True when running on GitHub's computers (.github/workflows/choppa.yml)."""
+    return ((os.environ if env is None else env).get("GITHUB_ACTIONS") or "").lower() == "true"
+
+
+def check_schedule(home: Path | None = None, env=None) -> tuple[str, str]:
+    if in_cloud(env):
+        return OK, ("Automatic runs: in the cloud (GitHub Actions), daily 2:30 PM and Sundays 9:07 AM "
+                    "Pacific. If the Mac schedule is still on too, turn it off so runs don't post twice: "
+                    "bash scripts/uninstall_schedule.sh")
     if platform.system() != "Darwin":
         return WARN, "Automatic runs: only set up for Mac (scripts/install_schedule.sh)."
     plist = (home or Path.home()) / "Library" / "LaunchAgents" / f"{SCHEDULE_LABEL}.plist"
@@ -66,6 +75,16 @@ def check_schedule(home: Path | None = None) -> tuple[str, str]:
     return OK, "Automatic runs: scheduled" + (f" ({times})." if times else ".")
 
 
+def _last_run(out_dir: Path) -> float | None:
+    """When the last sports run finished (saved in output/state.json), as a Unix time."""
+    from datetime import datetime
+
+    try:
+        return datetime.fromisoformat(state.load(out_dir)["last_run_at"]).timestamp()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, str]]:
     """Every check as (status, sentence). `env` defaults to the real environment."""
     env = os.environ if env is None else env
@@ -77,9 +96,12 @@ def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, s
     version = ".".join(map(str, sys.version_info[:3]))
     add(OK if sys.version_info >= (3, 10) else BAD,
         f"Python {version}" + ("" if sys.version_info >= (3, 10) else " is too old; the bot needs 3.10 or newer."))
-    add(OK if (root / ".env").exists() else BAD,
-        ".env file found." if (root / ".env").exists() else
-        "No .env file. Copy .env.example to .env and put your keys in it.")
+    if in_cloud(env):
+        add(OK, "Running in the cloud: keys come from the repository's Actions secrets, not .env.")
+    else:
+        add(OK if (root / ".env").exists() else BAD,
+            ".env file found." if (root / ".env").exists() else
+            "No .env file. Copy .env.example to .env and put your keys in it.")
 
     try:
         kalshi._get_with_retry(f"{kalshi.BASE_URL}/markets", {"limit": 1, "status": "open"}, timeout=15, attempts=1)
@@ -89,7 +111,9 @@ def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, s
 
     key = (env.get("ODDS_API_KEY") or "").strip()
     if not key:
-        add(BAD, "Sportsbook odds: ODDS_API_KEY isn't in .env (README, \"Sports mode setup\").")
+        add(BAD, "Sportsbook odds: ODDS_API_KEY isn't set " + (
+            "(add it under Settings > Secrets and variables > Actions; README, \"Automatic runs (cloud)\")."
+            if in_cloud(env) else "in .env (README, \"Sports mode setup\")."))
     else:
         try:
             left = odds.fetch_credits(key)
@@ -114,14 +138,17 @@ def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, s
         except discord.DiscordError as e:
             add(BAD, f"Discord: {e}")
 
-    results.append(check_schedule())
+    results.append(check_schedule(env=env))
     latest = out_dir / "runs" / "latest.txt"
-    if latest.exists():
-        age = time.time() - latest.stat().st_mtime
+    last_run = _last_run(out_dir)
+    if last_run is not None or latest.exists():
+        # The saved time survives the cloud copying files around; the file's date doesn't.
+        age = time.time() - (last_run if last_run is not None else latest.stat().st_mtime)
         scheduled = results[-1][0] == OK
         add(WARN if scheduled and age > 26 * 3600 else OK,
             f"Last scheduled run: {_ago(age)}." + (
-                " Nothing in over a day: was the Mac off or asleep at run time?"
+                (" Nothing in over a day: check the Actions tab on GitHub for a failed run." if in_cloud(env)
+                 else " Nothing in over a day: was the Mac off or asleep at run time?")
                 if scheduled and age > 26 * 3600 else ""))
     else:
         add(WARN, "Last scheduled run: none saved yet (output/runs/latest.txt appears after the first one).")
