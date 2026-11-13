@@ -271,6 +271,8 @@ Setup, one time (about 10 minutes, all in the browser):
 4. **Bring your paper trades over from the Mac** (so the scoreboard keeps its history). Do this right after the checkup, before the first real cloud run. On the repo's main page, click the branch menu (it says **main**) and pick **choppa-state**. Click **Add file > Upload files**. In Finder, open the `kalshi-bot/output` folder and drag in `sports_trades.csv`, `bold_slips.csv`, `state.json`, and `estimates.csv` / `paper_trades.csv` if you have them. Click **Commit changes**.
 5. **Turn the Mac schedule off**, so runs don't post twice. In the VS Code terminal, from the `kalshi-bot` folder: `bash scripts/uninstall_schedule.sh`. (You can turn it back on any time with `bash scripts/install_schedule.sh`.)
 
+GitHub's scheduler is best-effort: scheduled runs often start 5 to 20 minutes late, and now and then one is skipped (especially in the first day after a schedule is added). Choppa covers for that: there's a backup run at 3:40 PM (9:40 AM Sundays), and a lag check that sees the picks run is 20+ minutes overdue does it first. Each picks time runs once, whichever gets there first.
+
 After that, the Actions tab lists every run with a ✅ or ❌; click one and then **run** to see the same output you'd see in the terminal. **Run workflow** works from the GitHub phone app too: **picks** does a normal run now, **scoreboard** posts the scoreboard. If a run fails, Choppa posts the error to Discord, and GitHub emails you. To pause the cloud runs, click **Choppa** on the Actions tab, then **...** (top right) > **Disable workflow**.
 
 ### Lag alerts
