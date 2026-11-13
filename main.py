@@ -9,6 +9,8 @@ Research tool only. It never places orders.
     python main.py --sports         # NBA, NFL, college: Kalshi vs sportsbook odds, Kelly-sized stakes
     python main.py --sports --leagues nba,nfl --bankroll 1500
     python main.py --check          # is everything set up and working?
+    python main.py --lag            # lag check: ping Discord only if Kalshi is behind the sportsbooks
+    python main.py --report         # weekly report card: which sport and bet type win on paper
 """
 
 from __future__ import annotations
@@ -25,7 +27,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from kalshi_bot import discord, kalshi, news, odds, sports, state, tracker
+from kalshi_bot import discord, kalshi, lag, news, odds, sports, state, tracker
 from kalshi_bot.picks import Combo, Pick, build_combos, rank_singles
 from kalshi_bot.sizing import size_bet
 
@@ -41,6 +43,13 @@ SPORTS_DISCLAIMER = (
     "Research only, not financial advice. Fair prices come from sportsbook consensus, which is "
     "sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose."
 )
+
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.getenv(name, "").strip() or default)
+    except ValueError:
+        return default
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,6 +70,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--save", action="store_true", help="also write the results to output/ as JSON")
     p.add_argument("--scoreboard", action="store_true",
                    help="check results of past picks and show the paper-trading scoreboard")
+    p.add_argument("--report", action="store_true",
+                   help="weekly report card: settle results, then show (and post) which sport, bet type "
+                        "and tier are winning on paper")
     p.add_argument("--stake", type=float, default=10.0, help="pretend dollars per paper trade (default 10)")
 
     s = p.add_argument_group("sports mode (--sports)")
@@ -95,12 +107,31 @@ def parse_args() -> argparse.Namespace:
                    help="sportsbooks needed to trust a fair price (default 2)")
     s.add_argument("--max-open-pct", type=float, default=20.0,
                    help="most of the bankroll at risk across all open SAFE paper trades, %% (default 20)")
+    g = p.add_argument_group("lag alerts (--lag)")
+    g.add_argument("--lag", action="store_true",
+                   help="lag check: look for sportsbook lines that moved while Kalshi's price didn't, "
+                        "and post to Discord only when one turns up")
+    g.add_argument("--lag-every", type=float, default=_env_float("LAG_EVERY_MINUTES", 30),
+                   help="skip a lag check if the last one was less than this many minutes ago "
+                        "(default 30, or LAG_EVERY_MINUTES)")
+    g.add_argument("--lag-hours", type=float, default=_env_float("LAG_HOURS", 3),
+                   help="only games starting within this many hours; late injury news lands in the last "
+                        "two or three (default 3, or LAG_HOURS)")
+    g.add_argument("--lag-markets", default=os.getenv("LAG_MARKETS", "h2h").strip() or "h2h",
+                   help="bet types to check, from h2h,spreads,totals; each costs 1 credit per league "
+                        "(default h2h = game winners, or LAG_MARKETS)")
+    g.add_argument("--lag-move", type=float, default=_env_float("LAG_MOVE", 0.03),
+                   help="how far the books' fair chance must move, 0.03 = 3 points (default, or LAG_MOVE)")
+    g.add_argument("--lag-reserve", type=float, default=_env_float("LAG_RESERVE_PER_DAY", 14),
+                   help="odds credits a day kept for the daily runs until the monthly reset; "
+                        "0 turns the budget guard off (default 14, or LAG_RESERVE_PER_DAY)")
+    g.add_argument("--force-lag", action="store_true", help="run the lag check even if one ran recently")
     p.add_argument("--check", action="store_true",
                    help="check the setup: keys, Kalshi, odds credits, Discord, the schedule (posts nothing "
                         "unless you add --discord)")
     args = p.parse_args()
     if args.min_edge is None:
-        args.min_edge = 0.02 if args.sports else 0.05
+        args.min_edge = 0.02 if (args.sports or args.lag) else 0.05
     if args.max_picks is None:
         args.max_picks = 5 if args.sports else 3
     return args
@@ -380,6 +411,7 @@ def run_sports(args: argparse.Namespace) -> int:
     paper_note = ""
     if live:
         tracker.record_marks(edges, OUTPUT)  # the line check on picks from earlier runs
+        lag.save_snapshots(OUTPUT, edges)  # what the next lag check compares against
         logged = [tier for tier, slip, stake in slips
                   if tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier)]
         added = tracker.record_sports_picks(picks, OUTPUT) if picks else 0
@@ -407,6 +439,8 @@ def run_sports(args: argparse.Namespace) -> int:
         for line in problems:
             print(f"  - {line}")
 
+    if live:
+        state.update(OUTPUT, last_run_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
     if webhook and not args.no_discord and (args.discord or live):
         _post(discord.build_message(
@@ -415,7 +449,148 @@ def run_sports(args: argparse.Namespace) -> int:
             open_trades=still_open, problems=problems, credits=credits,
             mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
     elif args.discord and not webhook:
-        print("DISCORD_WEBHOOK_URL isn't set in .env, so nothing was posted (see README, \"Discord alerts\").")
+        print("DISCORD_WEBHOOK_URL isn't set (in .env, or in the repository's Actions secrets for cloud runs), "
+              "so nothing was posted (see README, \"Discord alerts\").")
+    return 0
+
+
+def _game_soon(sm: sports.SportsMarket, now: datetime, horizon: datetime) -> bool:
+    """Could this Kalshi market's game start between now and `horizon`? Free to check, so a
+    lag check spends odds credits only on leagues with a game coming up. Kalshi's expected
+    end time (about 3 hours after the start) narrows it when it's there and sensible;
+    otherwise the date in the ticker decides."""
+    end = sm.market.resolves_at
+    if end and abs((end.astimezone(sports.EASTERN).date() - sm.game_date).days) <= 1:
+        start = end - timedelta(hours=3)
+        return now - timedelta(hours=1) < start <= horizon
+    return now.astimezone(sports.EASTERN).date() <= sm.game_date <= horizon.astimezone(sports.EASTERN).date()
+
+
+def fmt_lag(i: int, g: lag.Lag, pick: sports.SportsPick, bankroll: float, kelly: float) -> str:
+    return (f"LAG  ·  the books moved {g.book_move * 100:+.1f} points since {_local(g.since)}, "
+            f"Kalshi only {g.kalshi_move * 100:+.1f}¢\n" + fmt_sports_pick(i, pick, bankroll, kelly))
+
+
+def run_lag(args: argparse.Namespace) -> int:
+    """One lag check. Quiet (nothing posted) unless a lag turns up."""
+    now = datetime.now(timezone.utc)
+    saved = state.load(OUTPUT)
+    try:
+        last = datetime.fromisoformat(saved["last_lag_at"])
+    except (KeyError, TypeError, ValueError):
+        last = None
+    if last and not args.force_lag and now - last < timedelta(minutes=max(args.lag_every - 2, 0)):
+        print(f"Lag check skipped: the last one was {(now - last).seconds // 60} minutes ago "
+              f"(checks at most every {args.lag_every:g} minutes; LAG_EVERY_MINUTES).")
+        return 0
+
+    try:
+        leagues = [sports.LEAGUES[k.strip().lower()] for k in args.leagues.split(",") if k.strip()]
+    except KeyError as e:
+        print(f"Unknown league {e}. Choose from: {', '.join(sports.LEAGUES)}")
+        return 1
+    bet_types = [m.strip() for m in args.lag_markets.split(",") if m.strip()]
+    if not bet_types or any(m not in lag.KINDS for m in bet_types):
+        print(f"--lag-markets takes {', '.join(lag.KINDS)} (comma-separated), not {args.lag_markets!r}.")
+        return 1
+    kinds = {lag.KINDS[m] for m in bet_types}
+    api_key = os.getenv("ODDS_API_KEY")
+    if not api_key:
+        print("ODDS_API_KEY isn't set, so there's nothing to compare. See README, \"Sports mode setup\".")
+        return 1
+    regions = os.getenv("ODDS_REGIONS", "us")
+    cost = odds.credits_for(",".join(bet_types), regions)
+    horizon = now + timedelta(hours=args.lag_hours)
+    try:
+        reset_day = int(os.getenv("ODDS_RESET_DAY", "1") or 1)
+    except ValueError:
+        reset_day = 1
+
+    print(f"Lag check {datetime.now():%Y-%m-%d %H:%M}: games starting in the next {args.lag_hours:g} hours, "
+          f"{', '.join(bet_types)} ({cost} credit{'s' if cost != 1 else ''} per league).")
+    credits = _remember_credits(None)
+    today = datetime.now().date()
+    spent_before = int(saved.get("lag_spent", 0)) if saved.get("lag_spent_on") == today.isoformat() else 0
+    raw_markets, games_by_league = [], {}
+    spent = 0
+    for league in leagues:
+        found = []
+        for series, kind in league.series.items():
+            if kind not in kinds:
+                continue
+            try:
+                found += kalshi.fetch_series_markets(series)
+            except Exception as e:
+                print(f"  Kalshi {series}: couldn't fetch ({discord.scrub(str(e))})")
+        soon = {sm.game_id for m in kalshi.parse_markets(found)
+                for sm in [sports.parse_sports_market(m, league)] if sm and _game_soon(sm, now, horizon)}
+        if not soon:
+            print(f"  {league.name}: no games starting soon on Kalshi (no credits used)")
+            continue
+        if args.lag_reserve > 0:
+            ok, why = lag.budget_ok(credits, cost, today=today, reserve_per_day=args.lag_reserve,
+                                    reset_day=reset_day, spent_today=spent_before + spent)
+            if not ok:
+                print(f"  {league.name}: skipped. {why}. (LAG_RESERVE_PER_DAY; README, \"Lag alerts\")")
+                state.update(OUTPUT, lag_budget_skip_at=now.isoformat(timespec="seconds"))
+                continue
+        try:
+            games, remaining = odds.fetch_odds(league.odds_sport, api_key, regions=regions,
+                                               cache_dir=OUTPUT / "odds_cache", cache_minutes=1,
+                                               markets=",".join(bet_types))
+        except odds.OddsAPIError as e:
+            print(f"  {league.name}: {e}")
+            continue
+        if remaining != "cached":
+            spent += cost
+            left = odds.credits_left(remaining)
+            credits = left if left is not None else (credits - cost if credits is not None else None)
+        games_by_league[league.key] = games
+        raw_markets.extend(found)
+        print(f"  {league.name}: {len(soon)} games soon, odds fetched"
+              + (f" ({credits} credits left)" if credits is not None else ""))
+    if spent:
+        state.update(OUTPUT, lag_spent=spent_before + spent, lag_spent_on=today.isoformat())
+    if credits is not None and spent:
+        state.update(OUTPUT, odds_credits=credits, odds_credits_at=now.isoformat(timespec="seconds"))
+    state.update(OUTPUT, last_lag_at=now.isoformat(timespec="seconds"))
+    if not games_by_league:
+        print("Nothing to compare this time.")
+        return 0
+
+    markets = kalshi.parse_markets(raw_markets)
+    edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books,
+                              max_days=args.lag_hours / 24)
+    snapshots = lag.load_snapshots(OUTPUT)
+    lags = lag.find_lags(edges, snapshots, min_move=args.lag_move, min_edge=args.min_edge)
+    lag.save_snapshots(OUTPUT, edges)
+    tracker.record_marks(edges, OUTPUT)
+    by_side = {(g.edge.sm.market.ticker, g.edge.side): g for g in lags}
+    stats: Counter = Counter()
+    picks = sports.choose_picks(
+        [g.edge for g in lags], bankroll=args.bankroll, kelly_mult=args.kelly,
+        max_pct=args.max_stake_pct / 100, min_pct=args.min_stake_pct / 100, min_edge=args.min_edge,
+        max_picks=3, min_prob=args.min_prob, max_prob=1 - args.min_prob,
+        top_of_book=kalshi.fetch_top_of_book, held=tracker.open_trades(OUTPUT)["safe"],
+        max_open_pct=args.max_open_pct / 100, stats=stats)
+    found_lags = [(p, by_side[(p.edge.sm.market.ticker, p.edge.side)]) for p in picks]
+    compared = len({e.sm.market.ticker for e in edges})
+    with_snap = sum(e.sm.market.ticker in snapshots for e in edges if e.side == "YES")
+    print(f"Compared {compared} Kalshi markets; {with_snap} had an earlier snapshot to compare with. "
+          f"{len(lags)} possible lag(s), {len(found_lags)} after the usual checks.")
+    for reason, count in stats.most_common():
+        print(f"  skipped {count}: {reason}")
+    if not found_lags:
+        print("No lags right now. Nothing posted.")
+        return 0
+    for i, (pick, g) in enumerate(found_lags, 1):
+        print("\n" + fmt_lag(i, g, pick, args.bankroll, args.kelly))
+    added = tracker.record_sports_picks(picks, OUTPUT, tier="lag")
+    print(f"\nPaper-traded {added} LAG pick(s); they're scored on the scoreboard as LAG.")
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord:
+        _post(discord.lag_message(found_lags, bankroll=args.bankroll, name=bot_name(),
+                                  mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted the lag alert to Discord.")
     return 0
 
 
@@ -428,6 +603,16 @@ def report_crash(error: Exception, args: argparse.Namespace) -> int:
     print("\nThe run stopped on an error:\n" + text + "\n")
     print(discord.scrub("".join(traceback.format_exception(type(error), error, error.__traceback__))))
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if args.lag:
+        # Lag checks run every half hour: one error card every 6 hours is plenty.
+        last = state.load(OUTPUT).get("lag_crash_at")
+        try:
+            recent = datetime.now(timezone.utc) - datetime.fromisoformat(last) < timedelta(hours=6)
+        except (TypeError, ValueError):
+            recent = False
+        if recent:
+            return 1
+        state.update(OUTPUT, lag_crash_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if webhook and not args.no_discord and (args.discord or not args.sample):
         _post(discord.crash_message(text, name=bot_name()), "Reported the error to Discord.")
     return 1
@@ -446,6 +631,22 @@ def run_check(args: argparse.Namespace) -> int:
                "embeds": [{"title": f"🩺 {bot_name()}'s checkup", "color": discord.COLORS["header"],
                            "description": text[:4000]}]}, "Posted the checkup to Discord.")
     return 1 if any(status == doctor.BAD for status, _ in results) else 0
+
+
+def run_report(args: argparse.Namespace) -> int:
+    from kalshi_bot import report
+
+    print("Checking Kalshi for results...")
+    try:
+        tracker.settle(OUTPUT)
+    except Exception as e:
+        print(f"Couldn't check results on Kalshi ({discord.scrub(str(e))}); reporting what's saved.")
+    rep = report.build(OUTPUT)
+    print("\n" + report.text(rep) + "\n")
+    webhook = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    if webhook and not args.no_discord:
+        _post(report.message(rep, name=bot_name(), bankroll=args.bankroll), "Posted the report card to Discord.")
+    return 0
 
 
 def run_scoreboard(args: argparse.Namespace) -> int:
@@ -468,8 +669,12 @@ def main() -> int:
 
     if args.check:
         return run_check(args)
-    if args.scoreboard or args.sports:
+    if args.scoreboard or args.sports or args.lag or args.report:
         try:
+            if args.lag:
+                return run_lag(args)
+            if args.report:
+                return run_report(args)
             return run_scoreboard(args) if args.scoreboard else run_sports(args)
         except Exception as e:  # report it where it'll be seen, instead of dying quietly
             return report_crash(e, args)

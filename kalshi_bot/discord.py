@@ -19,7 +19,7 @@ from .sports import Edge, Slip, SportsPick
 BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
 COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C,
           "bold": 0xE67E22, "crazy": 0x9B59B6, "sharp": 0x3498DB, "none": 0x95A5A6, "open": 0x607D8B,
-          "problem": 0xE74C3C}
+          "problem": 0xE74C3C, "lag": 0xF1C40F}
 SLIP_ICONS = {"safe combo": "🔷", "sharp": "🔵", "bold": "🟠", "crazy": "🟣"}
 _MAX_EMBEDS = 10  # Discord's limit per post
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
@@ -132,6 +132,32 @@ def pick_card(i: int, pick: SportsPick, bankroll: float) -> dict:
             "description": "\n".join(lines)[:_MAX_DESC]}
 
 
+def lag_card(i: int, pick: SportsPick, lag, bankroll: float) -> dict:
+    """A lag alert (kalshi_bot.lag.Lag): the SAFE-style card plus what moved and when."""
+    card = pick_card(i, pick, bankroll)
+    since = int(lag.since.timestamp())
+    moved = [
+        f"⚡ Sportsbooks moved **{lag.fair_then:.0%} → {pick.edge.win_prob:.0%}** since <t:{since}:t> "
+        f"(<t:{since}:R>); Kalshi only **{lag.mark_then * 100:.0f}¢ → {lag.mark_now * 100:.0f}¢**.",
+        "Usually news (an injury, a lineup change). These windows close fast: check the price on Kalshi now.",
+        "",
+    ]
+    card["title"] = f"⚡ LAG {i} · {pick.edge.bet}"[:256]
+    card["color"] = COLORS["lag"]
+    card["description"] = ("\n".join(moved) + card["description"])[:_MAX_DESC]
+    return card
+
+
+def lag_message(found: list, bankroll: float, name: str = BOT_NAME, mention: str = "") -> dict:
+    """The post for a lag check that found something: `found` is [(SportsPick, Lag)]."""
+    text = f"⚡ {_plural(len(found), 'lag alert')}: Kalshi hasn't caught up with the sportsbooks"
+    return {"username": name, "content": f"{mention} {text}" if mention else text,
+            "embeds": [lag_card(i, p, g, bankroll) for i, (p, g) in enumerate(found, 1)]
+            + [{"color": COLORS["none"], "description": (
+                "Paper-traded as LAG and scored on the scoreboard. "
+                "Research only, not financial advice. Prices move: re-check Kalshi before trading.")}]}
+
+
 def _leg(e: Edge) -> str:
     return (f"• **{e.bet}**\n  {e.sm.league.name} · {e.matchup}\n"
             f"  Kalshi {e.side} ${e.price:.2f} · fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
@@ -191,7 +217,8 @@ def open_card(open_trades: dict | None, bankroll: float = 0, now: datetime | Non
     lines = []
     for r in safe[:8]:
         price, cost = _num(r.get("price")) or 0, _num(r.get("cost")) or 0
-        line = f"• **{r.get('bet', r.get('ticker', '?'))}** · {r.get('side', '')} @ ${price:.2f} · ${cost:.2f} at risk"
+        tag = "⚡ " if r.get("tier") == "lag" else ""
+        line = f"• {tag}**{r.get('bet', r.get('ticker', '?'))}** · {r.get('side', '')} @ ${price:.2f} · ${cost:.2f} at risk"
         starts = _time(r.get("starts"))
         detail = []
         if starts and starts > now:
@@ -205,10 +232,13 @@ def open_card(open_trades: dict | None, bankroll: float = 0, now: datetime | Non
             detail.append("in play or waiting on the result")
         lines.append(line + ("\n  " + " · ".join(detail) if detail else ""))
     if len(safe) > 8:
-        lines.append(f"...and {len(safe) - 8} more SAFE picks")
+        lines.append(f"...and {len(safe) - 8} more picks")
     total = []
-    if safe:
-        total.append(_plural(len(safe), "SAFE pick"))
+    lags = sum(r.get("tier") == "lag" for r in safe)
+    if len(safe) - lags:
+        total.append(_plural(len(safe) - lags, "SAFE pick"))
+    if lags:
+        total.append(_plural(lags, "LAG pick"))
     if slips:
         total.append("slips: " + ", ".join(f"{tier.upper()} {n}" for tier, n in slips.items()))
     at_risk = (open_trades or {}).get("at_risk") or 0
@@ -261,6 +291,17 @@ def scoreboard_card(summary: dict, bankroll: float = 0) -> dict | None:
                 line += (f"\nKalshi's price moved our way on {check['moved_our_way']} of {check['marked']} "
                          f"(average {_cents(check['avg_move'])})")
             lines.append(line)
+    lag = summary.get("lag")
+    if lag:
+        line = f"⚡ **LAG** · {_counts(lag)}"
+        if lag["settled"]:
+            line += (f"\nWon {lag['wins']} (books expected {lag['expected_wins']:.1f}) · "
+                     f"P/L **{_money(lag['pnl'])}** · expected {_money(lag['expected_pnl'])}")
+        check = lag.get("line_check")
+        if check and check.get("marked"):
+            line += (f"\nKalshi caught up (moved our way) on {check['moved_our_way']} of {check['marked']}, "
+                     f"average {_cents(check['avg_move'])}")
+        lines.append(line)
     for tier, icon in SLIP_ICONS.items():
         t = summary.get(tier)
         if t:

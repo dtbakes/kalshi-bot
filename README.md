@@ -254,6 +254,57 @@ It runs a test right away. Each run saves its output to `output/runs/` (the newe
 
 Every sports pick is logged to `output/sports_trades.csv` with its stake, and `python main.py --scoreboard` settles them along with the general-mode picks. Player props aren't included yet: their settlement rules and liquidity need checking first.
 
+### Automatic runs (cloud)
+
+Choppa can run on GitHub's computers instead of the Mac, so picks show up in Discord even when the laptop is closed. Same times as the Mac schedule: every day at **2:30 PM** and **Sundays at 9:07 AM** Pacific (GitHub often starts scheduled runs 5 to 20 minutes late, which is normal). It's free: this repo is private, and GitHub gives private repos 2,000 minutes of cloud runs a month; a run takes about a minute.
+
+Choppa's memory (paper trades, open trades, the scoreboard, one fun slip per day, odds credits) is kept on a branch of this repo called **choppa-state**, which only holds the `output/` folder. Each run loads it first and saves it after, and every save is a commit, so you can see the history of every run on GitHub. Your keys never go there.
+
+Setup, one time (about 10 minutes, all in the browser):
+
+1. **Add your keys as secrets.** On github.com, open this repo, click **Settings** (top right of the repo, the gear), then in the left menu **Secrets and variables > Actions**. On the **Secrets** tab click **New repository secret**:
+   - Name `ODDS_API_KEY`. For the value, open `.env` in VS Code and copy everything after `ODDS_API_KEY=` (no spaces). Click **Add secret**.
+   - Again: name `DISCORD_WEBHOOK_URL`, value everything after `DISCORD_WEBHOOK_URL=` in `.env`.
+   - GitHub hides secrets once saved; nobody, including Claude, can read them back. Never paste them in a chat.
+2. **Optional settings** go on the **Variables** tab of the same page (**New repository variable**): `DISCORD_MENTION` (e.g. `@everyone`), `CHOPPA_NAME`, `CHOPPA_ARGS` (extra options for scheduled runs, e.g. `--leagues nba,nfl`), `CHOPPA_TIMEZONE` (default `America/Los_Angeles`).
+3. **Test it.** Click the **Actions** tab, then **Choppa** on the left, then **Run workflow** (right side), choose **checkup**, and click the green **Run workflow**. In about a minute a "checkup" card appears in Discord. A red ❌ in the card says what to fix. To also test the pick cards without using odds credits, run it again with **sample-test**.
+4. **Bring your paper trades over from the Mac** (so the scoreboard keeps its history). Do this right after the checkup, before the first real cloud run. On the repo's main page, click the branch menu (it says **main**) and pick **choppa-state**. Click **Add file > Upload files**. In Finder, open the `kalshi-bot/output` folder and drag in `sports_trades.csv`, `bold_slips.csv`, `state.json`, and `estimates.csv` / `paper_trades.csv` if you have them. Click **Commit changes**.
+5. **Turn the Mac schedule off**, so runs don't post twice. In the VS Code terminal, from the `kalshi-bot` folder: `bash scripts/uninstall_schedule.sh`. (You can turn it back on any time with `bash scripts/install_schedule.sh`.)
+
+After that, the Actions tab lists every run with a ✅ or ❌; click one and then **run** to see the same output you'd see in the terminal. **Run workflow** works from the GitHub phone app too: **picks** does a normal run now, **scoreboard** posts the scoreboard. If a run fails, Choppa posts the error to Discord, and GitHub emails you. To pause the cloud runs, click **Choppa** on the Actions tab, then **...** (top right) > **Disable workflow**.
+
+### Lag alerts
+
+Once a day, Kalshi has usually caught up with the sportsbooks, so the daily run finds small edges or none. The real openings come in the minutes after news (a star ruled out an hour before tip-off): the sportsbooks move their line right away, and Kalshi, where the price is set by people trading, can sit at the old price for a while. A **lag check** looks for exactly that, and Choppa posts to Discord **only when it finds one** (a yellow ⚡ LAG card), so quiet checks don't spam the channel.
+
+How it decides: every run saves what the books and Kalshi said about each market. A lag check compares with the last one, and it's a lag when the books' fair chance for one side went up by at least 3 points (`LAG_MOVE`), Kalshi's price moved less than half as much, and buying now still beats the books' fair price by the usual 2¢ after Kalshi's fee. It then goes through the same checks and sizing as a SAFE pick (live order book, quarter Kelly, 1-2% caps, nothing already held, the 20% open-risk cap). Lag picks are paper-traded as their own tier, **LAG**, on the scoreboard, so you can see whether they work before trusting them.
+
+In the cloud it's on by default: GitHub runs a check every half hour from about 7 AM to 8 PM Pacific (the "Choppa lag check" workflow). A check spends odds credits only when a game on Kalshi starts in the next 3 hours (`LAG_HOURS`), and asks only for game winners (`LAG_MARKETS=h2h`), which costs 1 credit per league.
+
+**What the free tier allows.** The free odds plan has 500 credits a month and the daily runs use about 400 of them when all four leagues are in season. A budget guard keeps about 14 credits a day for the daily runs until the monthly reset (`LAG_RESERVE_PER_DAY`) and spreads what's left evenly over the month, so lag checks never starve the daily picks. That leaves about 3 credits a day: **roughly 1 to 3 lag checks a day**, on game winners only. Enough to see whether lag picks show up at all, not enough to catch most of them.
+
+**What the ~$30 a month plan buys** (about 20,000 credits; check the-odds-api.com for current plans): every half-hour check on every game day, and room to add spreads and totals (`LAG_MARKETS=h2h,spreads,totals`, 3 credits per league per check), which still uses well under half the credits. Nothing else changes: upgrade the plan on the-odds-api.com and the same key gets the new credits. A good time to decide is once the LAG line on the scoreboard has a few settled picks.
+
+Settings (repository variables, Settings > Secrets and variables > Actions > Variables; all optional):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LAG_ALERTS` | on | `off` stops lag checks (or disable the "Choppa lag check" workflow on the Actions tab) |
+| `LAG_EVERY_MINUTES` | 30 | at most one check this often |
+| `LAG_HOURS` | 3 | only games starting within this many hours |
+| `LAG_MARKETS` | h2h | bet types to check: any of `h2h,spreads,totals` (1 credit each per league) |
+| `LAG_MOVE` | 0.03 | how far the books must move (0.03 = 3 points) |
+| `LAG_RESERVE_PER_DAY` | 14 | credits a day kept for the daily runs; 0 turns the guard off |
+| `ODDS_RESET_DAY` | 1 | day of the month your odds credits reset |
+
+To run one right now: Actions tab > **Choppa lag check** > **Run workflow**. On the Mac: `python main.py --lag --force-lag`. GitHub minutes: about 28 checks a day is roughly 850 of the 2,000 free minutes a month.
+
+### Weekly report card
+
+Every **Sunday morning** (with the 9 AM run, in the cloud or on the Mac) Choppa posts a report card to Discord: the week's record and paper P/L for SAFE and LAG picks, then the same split **by sport**, **by bet type** and **by tier** (slips included), an **all-time sport and bet type** table (e.g. "NBA spreads"), and a short **What it says** card. Each line shows won-lost, P/L, return, and what the sportsbooks' fair prices expected, with 🟢 when a group is ahead of that, 🔴 when behind, and ⚪ when fewer than 3 have settled. The takeaways stay careful: no best or worst is named until a sport and bet type has 20 settled picks, and under 50 settled picks in total it says not to change settings yet. It also says whether Kalshi's price tended to move our way after picks (the earliest sign an edge is real) and how much of the P/L is luck.
+
+Any time: `python main.py --report`, or Actions > Choppa > Run workflow > **report**. It uses no odds credits.
+
 ## Paper trading (do this before using real money)
 
 Every full run logs to two files in `output/`:
@@ -293,7 +344,6 @@ Then create an empty repo on github.com (no README), and run the two `git remote
 ## Ideas for v2
 
 - Let Claude search the web itself (Claude's web search tool) instead of relying on RSS headlines.
-- Run it in the cloud (e.g. GitHub Actions) so the Mac doesn't have to be awake.
 - Sports: player props, once their settlement rules and liquidity are checked.
 - Once paper trading shows an edge (much later, carefully): order placement via Kalshi's authenticated API.
 

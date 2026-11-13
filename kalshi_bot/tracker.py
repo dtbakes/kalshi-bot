@@ -33,8 +33,11 @@ SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", 
                  "limited_by", "result", "pnl",
                  # Line check: Kalshi's mid price when logged, then the books' fair chance and
                  # Kalshi's mid price at the most recent later run before the game.
-                 "entry_mark", "last_fair", "last_mark", "last_checked"]
-BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl"]
+                 "entry_mark", "last_fair", "last_mark", "last_checked",
+                 # "safe" for the daily SAFE picks, "lag" for lag alerts (blank in older rows = safe).
+                 "tier", "settled_at"]
+SPORTS_TIERS = ("safe", "lag")
+BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl", "settled_at"]
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
@@ -86,6 +89,11 @@ def _tier(row: dict) -> str:
     return row.get("tier") or "bold"
 
 
+def sports_tier(row: dict) -> str:
+    """"safe" or "lag" for a sports_trades.csv row."""
+    return row.get("tier") or "safe"
+
+
 def record_run(markets: list[Market], estimates: dict[str, MarketEstimate], picks: list[Pick],
                out_dir: Path, stake: float = 10.0) -> int:
     """Append this run's estimates and picks. A market that's already logged and still
@@ -128,8 +136,9 @@ def record_run(markets: list[Market], estimates: dict[str, MarketEstimate], pick
     return added
 
 
-def record_sports_picks(picks, out_dir: Path) -> int:
+def record_sports_picks(picks, out_dir: Path, tier: str = "safe") -> int:
     """Append sports-mode picks (kalshi_bot.sports.SportsPick) with their Kelly-sized stakes.
+    `tier` is "safe" (the regular runs) or "lag" (lag alerts), scored separately.
     A ticker that's already logged and unsettled isn't logged again. Returns how many were added."""
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path = out_dir / "sports_trades.csv"
@@ -147,7 +156,7 @@ def record_sports_picks(picks, out_dir: Path) -> int:
             "contracts": s.contracts, "fee": s.fee, "cost": s.cost,
             "fair_prob": round(e.win_prob, 4), "edge": round(e.edge, 4), "books": e.fair.books,
             "line_shift": e.fair.max_shift, "limited_by": s.limited_by, "result": "", "pnl": "",
-            "entry_mark": "" if e.mark is None else round(e.mark, 4),
+            "entry_mark": "" if e.mark is None else round(e.mark, 4), "tier": tier,
         })
         added += 1
     _write(path, SPORTS_FIELDS, rows)
@@ -273,6 +282,7 @@ def _settle_slips(rows: list[dict], results: dict[str, str | None],
         else:
             r["result"] = "won"
             r["pnl"] = round(float(r["stake"]) * (1 / float(r["price"]) - 1), 2)
+        r["settled_at"] = now.isoformat(timespec="seconds")
         settled += 1
         if newly is not None:
             newly.append({"label": _tier(r).upper(), "text": r["bets"], "won": r["result"] == "won",
@@ -334,9 +344,11 @@ def settle(out_dir: Path, fetch=fetch_result, newly: list[dict] | None = None,
         else:
             r["result"] = "won" if payout == 1 else "lost" if payout == 0 else "void"
             r["pnl"] = round(payout * int(r["contracts"]) - float(r["cost"]), 2)
+        if sports_row:
+            r["settled_at"] = now.isoformat(timespec="seconds")
         settled += 1
         if newly is not None:
-            newly.append({"label": "SAFE" if sports_row else "GENERAL",
+            newly.append({"label": sports_tier(r).upper() if sports_row else "GENERAL",
                           "text": f"{r['bet']} ({r['game']})" if sports_row else f"{r['side']} on {r['market']}",
                           "won": r["result"] == "won", "void": r["result"] == "void", "pnl": r["pnl"]})
     if est_rows:
@@ -397,11 +409,14 @@ def summary(out_dir: Path) -> dict:
     and P/L, and "overall" (sports P/L and dollars at risk across SAFE picks and slips)."""
     out: dict[str, dict] = {}
     total_pnl = at_risk = 0.0
-    rows = _read(out_dir / "sports_trades.csv")
-    if rows:
+    all_sports = _read(out_dir / "sports_trades.csv")
+    for sport_tier in SPORTS_TIERS:
+        rows = [r for r in all_sports if sports_tier(r) == sport_tier]
+        if not rows:
+            continue
         done = _scored(rows)
         closed = [r for r in rows if r["result"]]
-        out["safe"] = {
+        out[sport_tier] = {
             "logged": len(rows), "settled": len(done), "void": len(closed) - len(done),
             "open": len(rows) - len(closed),
             "wins": sum(r["result"] == "won" for r in done),
@@ -413,8 +428,8 @@ def summary(out_dir: Path) -> dict:
         }
         check = _line_check(rows)
         if check:
-            out["safe"]["line_check"] = check
-        total_pnl += out["safe"]["pnl"]
+            out[sport_tier]["line_check"] = check
+        total_pnl += out[sport_tier]["pnl"]
         at_risk += sum(_num(r.get("cost"), 0.0) for r in rows if not r["result"])
     rows = _read(out_dir / "paper_trades.csv")
     if rows:
@@ -437,7 +452,7 @@ def summary(out_dir: Path) -> dict:
                          "expected_wins": sum(float(r["fair_prob"]) for r in done)}
             total_pnl += out[tier]["pnl"]
             at_risk += sum(_num(r.get("stake"), 0.0) for r in rows if not r["result"])
-    if "safe" in out or any(t in out for t in SLIP_TIERS):
+    if any(t in out for t in (*SPORTS_TIERS, *SLIP_TIERS)):
         out["overall"] = {"pnl": round(total_pnl, 2), "at_risk": round(at_risk, 2)}
     return out
 
@@ -471,7 +486,7 @@ def scoreboard(out_dir: Path) -> str:
             f"Fake profit/loss: ${pnl:+.2f} on ${staked:.2f} staked ({pnl / staked:+.1%})",
         ]
 
-    sports_rows = _read(out_dir / "sports_trades.csv")
+    sports_rows = [r for r in _read(out_dir / "sports_trades.csv") if sports_tier(r) == "safe"]
     safe = totals.get("safe")
     if safe:
         sdone = _scored(sports_rows)
@@ -493,6 +508,14 @@ def scoreboard(out_dir: Path) -> str:
             if check["marked"]:
                 lines.append(f"  Kalshi's price moved our way on {check['moved_our_way']} of {check['marked']} "
                              f"(average {check['avg_move'] * 100:+.1f}c per contract).")
+
+    lag = totals.get("lag")
+    if lag:
+        lines += ["", f"LAG alerts: {lag['logged']} logged, {lag['settled']} settled"
+                      + (f", {lag['void']} void" if lag["void"] else "")]
+        if lag["settled"]:
+            lines.append(f"  Won {lag['wins']} of {lag['settled']}; sportsbooks expected {lag['expected_wins']:.1f}. "
+                         f"Fake P/L ${lag['pnl']:+.2f}; expected ${lag['expected_pnl']:+.2f}")
 
     for tier in SLIP_TIERS:
         t = totals.get(tier)

@@ -1,0 +1,62 @@
+# Choppa's lag checks: every half hour through the day, look for sportsbook lines that
+# moved (injury news and the like) while Kalshi's price didn't, and post to Discord only
+# when one turns up. README, "Lag alerts". On by default; to turn it off, add a repository
+# variable LAG_ALERTS = off (Settings > Secrets and variables > Actions > Variables), or
+# click "Choppa lag check" on the Actions tab, then "..." > Disable workflow.
+#
+# Each check costs odds credits only when a game starts in the next few hours, and on the
+# free tier a budget guard keeps enough credits for the daily runs (LAG_RESERVE_PER_DAY).
+name: Choppa lag check
+
+on:
+  schedule:
+    # :15 and :45 past each hour, 14:00-03:59 UTC (about 7 AM to 8 PM Pacific). Off the
+    # daily run's :30 so the two don't queue behind each other.
+    - cron: "15,45 14-23,0-3 * * *"
+  workflow_dispatch:   # "Run workflow" = a lag check right now, even if one just ran
+
+permissions:
+  contents: write  # to save Choppa's files to the choppa-state branch
+
+concurrency:
+  group: choppa    # shared with the daily runs: one run at a time
+  cancel-in-progress: false
+
+jobs:
+  lag:
+    if: vars.LAG_ALERTS != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: ${{ vars.CHOPPA_TIMEZONE || 'America/Los_Angeles' }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      CHOPPA_NAME: ${{ vars.CHOPPA_NAME }}
+      DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
+      ODDS_REGIONS: ${{ vars.ODDS_REGIONS || 'us' }}
+      LAG_EVERY_MINUTES: ${{ vars.LAG_EVERY_MINUTES }}
+      LAG_MARKETS: ${{ vars.LAG_MARKETS }}
+      LAG_HOURS: ${{ vars.LAG_HOURS }}
+      LAG_MOVE: ${{ vars.LAG_MOVE }}
+      LAG_RESERVE_PER_DAY: ${{ vars.LAG_RESERVE_PER_DAY }}
+      ODDS_RESET_DAY: ${{ vars.ODDS_RESET_DAY }}
+      WHAT: ${{ github.event_name == 'workflow_dispatch' && 'lag-now' || 'lag' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -q -r requirements.txt
+      - name: Load Choppa's saved files
+        id: load
+        run: bash scripts/cloud_state.sh load
+      - name: Lag check
+        run: bash scripts/cloud_run.sh run
+      - name: Save Choppa's files
+        if: always() && steps.load.outcome == 'success'
+        env:
+          SAVE_MESSAGE: Choppa lag check
+        run: bash scripts/cloud_state.sh save
