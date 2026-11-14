@@ -14,6 +14,13 @@ on:
     # daily run's :30 so the two don't queue behind each other.
     - cron: "15,45 14-23,0-3 * * *"
   workflow_dispatch:   # "Run workflow" = a lag check right now, even if one just ran
+    inputs:
+      timer:
+        # GitHub's own scheduler above is often hours late and drops checks, so an outside
+        # timer (README, "Lag alerts") starts them on time with timer = true.
+        description: "Started by the outside timer (a regular check: skipped if one just ran). Leave off when clicking by hand."
+        type: boolean
+        default: false
 
 permissions:
   contents: write  # to save Choppa's files to the choppa-state branch
@@ -41,7 +48,7 @@ jobs:
       LAG_MOVE: ${{ vars.LAG_MOVE }}
       LAG_RESERVE_PER_DAY: ${{ vars.LAG_RESERVE_PER_DAY }}
       ODDS_RESET_DAY: ${{ vars.ODDS_RESET_DAY }}
-      WHAT: ${{ github.event_name == 'workflow_dispatch' && 'lag-now' || 'lag' }}
+      WHAT: ${{ github.event_name == 'workflow_dispatch' && !inputs.timer && 'lag-now' || 'lag' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
