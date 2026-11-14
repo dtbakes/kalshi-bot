@@ -1,5 +1,7 @@
 # Kalshi Picks Bot
 
+# I wanted to design a trading agent that does research on sports markets (as the priority), and other markets on Kalshi. From there, the agent will send "Picks", through discord for a user to look at and get an idea on where they possible want to place their money in. I've decided to build this project using Claude's codebase to improve my workflow. This started as simply a fun project I wanted to build and a portfolio piece, I'm not getting my hopes up with the possible return of money from using this agents recommended picks (as no one should get their hopes up with anything similar to this), but I'll be building and refining this project on my free time in the future. 
+
 A Python command-line tool with two modes:
 
 - **Sports mode** (`--sports`, the main one): compares Kalshi's NBA, NFL and college basketball/football game markets (winners, spreads, totals) with sportsbook odds, flags Kalshi prices that are cheaper than the sportsbooks' fair price after Kalshi's fee, and sizes each bet with fractional Kelly.
