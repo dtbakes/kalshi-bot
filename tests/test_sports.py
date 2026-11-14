@@ -474,3 +474,17 @@ def test_sharp_slip_uses_exact_line_legs_only(sample):
     assert "line nudged 1 pt" in discord.slip_card("bold", bold, 5)["description"]
     card = discord.slip_card("sharp", sharp, 5)
     assert card["title"].startswith("🔵 SHARP") and "nudged" not in card["description"].split("\n", 2)[2]
+
+
+def test_slip_legs_floor_drops_weak_and_negative_legs(sample):
+    markets, games, _ = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    loose = sports.slip_legs(edges, limit=4)
+    tight = sports.slip_legs(edges, limit=4, min_edge=sports.SLIP_MIN_EDGE)
+    assert len(loose) == 3 and min(e.edge for e in loose) < 0  # the old rule let a negative leg in
+    assert len(tight) == 2 and all(e.score >= 0.01 for e in tight)
+    assert len({e.sm.game_id for e in tight}) == 2
+    # A nudged line is judged on its marked-down score, so it needs more than a raw 1 cent.
+    nudged = next(e for e in tight if e.fair.max_shift)
+    assert nudged.edge - sports.NUDGE_PENALTY * nudged.fair.max_shift >= 0.01
+    assert sports.slip_legs(edges, limit=4, min_edge=nudged.edge) != tight

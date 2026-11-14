@@ -169,8 +169,8 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
         "safe combo": "SAFE picks stacked. Only take it if Kalshi's combo pays at least the fair payout.",
         "sharp": ("Like BOLD, but only legs where the sportsbooks' line is exactly Kalshi's line. "
                   "No line nudging, so these fair prices are the most reliable."),
-        "bold": "Just for fun, a long shot. Every leg is priced close to fair.",
-        "crazy": "Every leg near fair, but it almost never hits. Lottery-ticket money.",
+        "bold": "Just for fun, a long shot. Every leg beats the sportsbooks' fair price.",
+        "crazy": "Every leg beats fair, but it almost never hits. Lottery-ticket money.",
     }[tier]
     first = slip.first_start
     lines = [blurb, ""] + [_leg(e) for e in slip.legs] + [
@@ -181,6 +181,25 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
     ] + ([f"First game starts <t:{int(first.timestamp())}:R>"] if first else [])
     return {"title": f"{SLIP_ICONS[tier]} {tier.upper()} · {len(slip.legs)} legs", "color": COLORS[tier],
             "description": "\n".join(lines)[:_MAX_DESC]}
+
+
+def skipped_card(skipped: list[tuple[str, list[Edge], int]], slip_min_edge: float) -> dict | None:
+    """Slips that sat out this run because too few legs beat fair by enough, with the
+    legs that did qualify, so a quiet day still shows what was close."""
+    if not skipped:
+        return None
+    lines = [f"Every slip leg has to beat the sportsbooks' fair price by {_cents(slip_min_edge)} or more "
+             "after fees (nudged lines need more). Not enough did, so these sat out instead of being "
+             "filled with coin flips.", ""]
+    for tier, legs, need in skipped:
+        lines.append(f"{SLIP_ICONS[tier]} **{tier.upper()}** · found {len(legs)} of {need} legs")
+    best: dict[str, Edge] = {}
+    for _, legs, _ in skipped:
+        for e in legs:
+            best.setdefault(e.sm.market.ticker, e)
+    if best:
+        lines += ["", "Legs that did qualify:"] + [_leg(e) for e in list(best.values())[:6]]
+    return {"title": "⏸️ Slips sitting out", "color": COLORS["none"], "description": "\n".join(lines)[:_MAX_DESC]}
 
 
 def results_card(settled: list[dict]) -> dict | None:
@@ -369,7 +388,8 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
                   settled: list[dict] | None = None, summary: dict | None = None,
                   name: str = BOT_NAME, note: str = "", open_trades: dict | None = None,
                   problems: list[str] | None = None, credits: int | None = None,
-                  mention: str = "") -> dict:
+                  mention: str = "", skipped: list | None = None,
+                  slip_min_edge: float = 0.01) -> dict:
     """The webhook payload: a headline, a header card, any problems, one card per new SAFE
     pick, the slips, then (when given) open paper trades, trades that just settled and the
     scoreboard. It can hold more than one post's worth; `send` splits it up."""
@@ -402,6 +422,7 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
             embeds.append({"title": "No SAFE picks right now", "color": COLORS["none"], "description": why})
     embeds += [pick_card(i, p, bankroll) for i, p in enumerate(picks, 1)]
     embeds += [slip_card(tier, slip, stake) for tier, slip, stake in slips]
+    embeds += [c for c in (skipped_card(skipped or [], slip_min_edge),) if c]
     embeds += [c for c in (open_card(open_trades, bankroll), results_card(settled),
                            scoreboard_card(summary or {}, 0 if sample else bankroll)) if c]
     return {"username": name, "content": _headline(picks, slips, settled, problems, sample, mention),

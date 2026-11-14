@@ -530,19 +530,19 @@ class Slip:
 BoldSlip = Slip  # older name
 
 
-def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02,
-                    min_prob: float = 0.30, max_prob: float = 0.80,
-                    min_legs: int | None = None, exact_only: bool = False) -> Slip | None:
-    """Best edge from each game, up to `legs` games. Legs must be close to or better than
-    fair after Kalshi's fee (`min_edge`, judged on `Edge.score` so nudged lines need a bit
-    more), and not huge underdogs or near-locks (`min_prob`..`max_prob`), so every leg has
-    a reason behind it. None if fewer than `min_legs` games qualify
-    (default: 3, or `legs` if smaller). Used for BOLD (4 legs), CRAZY (6 to 8) and, with
-    `exact_only`, SHARP: legs whose fair price needed no line adjustment at all."""
+SLIP_MIN_EDGE = 0.01  # SHARP/BOLD/CRAZY legs must beat fair by this much (after fee and nudge penalty)
+
+
+def slip_legs(edges: list[Edge], *, limit: int, min_edge: float = -0.02,
+              min_prob: float = 0.30, max_prob: float = 0.80, exact_only: bool = False) -> list[Edge]:
+    """The legs a fun slip may use: the best side from each game, up to `limit` games.
+    Each must clear `min_edge` (judged on `Edge.score`, so a nudged line needs more), sit
+    between `min_prob` and `max_prob`, not be flagged suspect and, with `exact_only`, need
+    no line adjustment at all."""
     chosen: list[Edge] = []
     games: set[tuple] = set()
     for e in edges:  # already sorted best first
-        if len(chosen) >= legs:
+        if len(chosen) >= limit:
             break
         if e.score < min_edge:
             break
@@ -554,6 +554,19 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
             continue  # SHARP: only legs where the sportsbooks' line is exactly Kalshi's line
         chosen.append(e)
         games.add(e.sm.game_id)
+    return chosen
+
+
+def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02,
+                    min_prob: float = 0.30, max_prob: float = 0.80,
+                    min_legs: int | None = None, exact_only: bool = False) -> Slip | None:
+    """Best edge from each game, up to `legs` games (see `slip_legs`). None if fewer than
+    `min_legs` games qualify (default: 3, or `legs` if smaller). Used for BOLD (4 legs),
+    CRAZY (6 to 8) and, with `exact_only`, SHARP. The run itself passes
+    `min_edge=SLIP_MIN_EDGE` and the full leg count, so a slip is skipped rather than
+    padded with legs that are only "close to fair"."""
+    chosen = slip_legs(edges, limit=legs, min_edge=min_edge, min_prob=min_prob,
+                       max_prob=max_prob, exact_only=exact_only)
     need = min_legs if min_legs is not None else min(legs, 3)
     return Slip(chosen) if len(chosen) >= need else None
 

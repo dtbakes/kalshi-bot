@@ -95,6 +95,9 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--crazy-legs", type=int, default=7,
                    help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
     s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
+    s.add_argument("--slip-min-edge", type=float, default=sports.SLIP_MIN_EDGE,
+                   help="every SHARP/BOLD/CRAZY leg must beat fair by this much after fees, in dollars; nudged lines "
+                        "need 1.5 cents more per point (default 0.01 = 1 cent). A slip without enough legs sits out")
     s.add_argument("--discord", action="store_true",
                    help="post to Discord even with --sample (normal runs post whenever DISCORD_WEBHOOK_URL is set)")
     s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
@@ -352,32 +355,39 @@ def run_sports(args: argparse.Namespace) -> int:
                                    f"the edge is gone; skip it. Stake ${sizing.cost:.2f} ({args.kelly:g}x Kelly, "
                                    f"capped at {args.min_stake_pct:g}%)."))
             slips.append(("safe combo", combo, sizing.cost))
-    sharp = (sports.build_bold_slip(edges, legs=args.sharp_legs, exact_only=True)
-             if args.sharp_legs > 0 else None)
-    same_as_bold = False
-    if sharp and args.bold_legs > 0:
-        would_be_bold = sports.build_bold_slip(edges, legs=args.bold_legs)
-        same_as_bold = bool(would_be_bold) and (
-            [e.sm.market.ticker for e in would_be_bold.legs] == [e.sm.market.ticker for e in sharp.legs])
-    if same_as_bold:
+    # SHARP, BOLD and CRAZY: every leg must beat fair by --slip-min-edge (1 cent), and a slip
+    # that can't fill its legs sits out instead of being padded with coin flips.
+    skipped: list[tuple[str, list, int]] = []
+
+    def fun_slip(tier: str, legs: int, need: int, exact_only: bool = False) -> sports.Slip | None:
+        if legs <= 0:
+            return None
+        chosen = sports.slip_legs(edges, limit=legs, min_edge=args.slip_min_edge, exact_only=exact_only)
+        if len(chosen) >= need:
+            return sports.Slip(chosen)
+        skipped.append((tier, chosen, need))
+        return None
+
+    bold = fun_slip("bold", args.bold_legs, args.bold_legs)
+    sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
+    crazy = fun_slip("crazy", args.crazy_legs, min(6, args.crazy_legs))
+    if sharp and bold and [e.sm.market.ticker for e in bold.legs] == [e.sm.market.ticker for e in sharp.legs]:
         print("\nSHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).")
     elif sharp:
         print("\n" + fmt_slip("SHARP  ·  exact-line legs only, no line nudging", sharp, args.bold_stake,
                                f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
         slips.append(("sharp", sharp, args.bold_stake))
-    bold = sports.build_bold_slip(edges, legs=args.bold_legs) if args.bold_legs > 0 else None
     if bold:
         print("\n" + fmt_slip("BOLD  ·  just for fun, a long shot", bold, args.bold_stake,
                                f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
         slips.append(("bold", bold, args.bold_stake))
-    crazy = (sports.build_bold_slip(edges, legs=args.crazy_legs, min_legs=min(6, args.crazy_legs))
-             if args.crazy_legs > 0 else None)
     if crazy:
-        print("\n" + fmt_slip("CRAZY  ·  every leg near fair, but it almost never hits", crazy, args.crazy_stake,
+        print("\n" + fmt_slip("CRAZY  ·  every leg beats fair, but it almost never hits", crazy, args.crazy_stake,
                                f"you're paying extra for the fun. Lottery-ticket money only (${args.crazy_stake:.2f})."))
         slips.append(("crazy", crazy, args.crazy_stake))
-    elif args.crazy_legs > 0:
-        print("\nCRAZY: not enough games with near-fair legs today (needs 6).")
+    for tier, chosen, need in (skipped if compared else []):
+        print(f"\n{tier.upper()}: sitting out. Needs {need} legs that beat fair by "
+              f"{args.slip_min_edge * 100:.1f} cents or more; found {len(chosen)}.")
 
     near, seen = [], set()
     for e in edges:
@@ -445,6 +455,7 @@ def run_sports(args: argparse.Namespace) -> int:
     if webhook and not args.no_discord and (args.discord or live):
         _post(discord.build_message(
             picks=picks, slips=slips, bankroll=args.bankroll, compared=compared, min_edge=args.min_edge,
+            skipped=skipped if compared else [], slip_min_edge=args.slip_min_edge,
             sample=args.sample, settled=settled_now, summary=summary, note=paper_note, name=bot_name(),
             open_trades=still_open, problems=problems, credits=credits,
             mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
