@@ -301,6 +301,18 @@ Settings (repository variables, Settings > Secrets and variables > Actions > Var
 | `LAG_RESERVE_PER_DAY` | 14 | credits a day kept for the daily runs; 0 turns the guard off |
 | `ODDS_RESET_DAY` | 1 | day of the month your odds credits reset |
 
+**Running the checks on time.** GitHub's own scheduler has been starting this repo's checks hours late and skipping most of them, so a free outside timer (cron-job.org) starts them instead:
+
+1. On github.com: your picture (top right) > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**. Name it `choppa-timer`, pick the longest expiration, **Only select repositories** > `kalshi-bot`, then **Repository permissions** > **Actions** > **Read and write**. Generate it and copy the token (it starts with `github_pat_`). Treat it like a password: paste it only into cron-job.org.
+2. On cron-job.org: make a free account, then **Create cronjob**.
+   - Title: `Choppa lag check`
+   - URL: `https://api.github.com/repos/dtbakes/kalshi-bot/actions/workflows/choppa-lag.yml/dispatches`
+   - Schedule: **Custom**, time zone `America/Los_Angeles`, every day, hours 7 through 19, minutes 15 and 45.
+   - **Advanced** tab: request method **POST**; headers `Authorization` = `Bearer ` followed by your token, `Accept` = `application/vnd.github+json`, `Content-Type` = `application/json`; request body `{"ref":"main","inputs":{"timer":"true"}}`
+3. Click **Test run**. A status of **204** means GitHub started the check; it shows up on the Actions tab within a few seconds.
+
+GitHub's own schedule stays on as a backup: a check that starts within half an hour of the last one does nothing. A lag check also does the picks run if that is 20+ minutes overdue, so this timer backs up the 2:30 PM picks too. When the token expires, the test run shows 401: make a new token and paste it into the header.
+
 To run one right now: Actions tab > **Choppa lag check** > **Run workflow**. On the Mac: `python main.py --lag --force-lag`. GitHub minutes: about 28 checks a day is roughly 850 of the 2,000 free minutes a month.
 
 ### Weekly report card
