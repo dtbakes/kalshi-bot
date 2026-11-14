@@ -273,6 +273,8 @@ Setup, one time (about 10 minutes, all in the browser):
 
 GitHub's scheduler is best-effort: scheduled runs often start 5 to 20 minutes late, and now and then one is skipped (especially in the first day after a schedule is added). Choppa covers for that: there's a backup run at 3:40 PM (9:40 AM Sundays), and a lag check that sees the picks run is 20+ minutes overdue does it first. Each picks time runs once, whichever gets there first.
 
+In practice GitHub's scheduler ran this repo's jobs 3 to 4 hours late and dropped most of the half-hourly lag checks. So the picks run is started on time from outside GitHub: anything that can press the **Run workflow** button with **scheduled-picks** chosen (a Claude scheduled task, or a free timer service such as cron-job.org calling GitHub's `workflow_dispatch` API with a token). `scheduled-picks` is the regular 2:30 PM / Sunday 9:07 AM run (Sunday morning's includes the report card); it may start up to 10 minutes early, and it does nothing if that time's run already happened, so GitHub's own late copies stay as a harmless backup.
+
 After that, the Actions tab lists every run with a ✅ or ❌; click one and then **run** to see the same output you'd see in the terminal. **Run workflow** works from the GitHub phone app too: **picks** does a normal run now, **scoreboard** posts the scoreboard. If a run fails, Choppa posts the error to Discord, and GitHub emails you. To pause the cloud runs, click **Choppa** on the Actions tab, then **...** (top right) > **Disable workflow**.
 
 ### Lag alerts
