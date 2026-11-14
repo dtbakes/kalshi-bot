@@ -1,0 +1,88 @@
+  NBA: 374 open Kalshi markets, 27 games in the next 3 days
+  NBA: 5 games with sportsbook odds (409 credits left this month)
+  NFL: 674 open Kalshi markets, 13 games in the next 3 days
+  NFL: 13 games with sportsbook odds (406 credits left this month)
+  NCAA basketball: 2026 open Kalshi markets, 159 games in the next 3 days
+  NCAA basketball: 64 games with sportsbook odds (403 credits left this month)
+  NCAA football: 3275 open Kalshi markets, 66 games in the next 3 days
+  NCAA football: 23 games with sportsbook odds (400 credits left this month)
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-11-14 14:36  ·  bankroll $1,500
+========================================================================
+Compared 459 Kalshi markets with sportsbook prices.
+
+SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
+That's normal: Kalshi's sports prices usually track the books closely.
+
+SHARP  ·  exact-line legs only, no line nudging  ·  4 legs from different games
+   - NCAA basketball Baylor Bears at Texas Longhorns: Texas Longhorns to win (NO on Baylor Bears)  (Kalshi NO $0.65, fair 67%, edge +0.007)
+   - NCAA basketball UAB Blazers at Jacksonville St Gamecocks: Over 147.5 total points  (Kalshi YES $0.48, fair 50%, edge +0.003)
+   - NCAA football Ole Miss Rebels at Oklahoma Sooners: Ole Miss Rebels +2.5 (Oklahoma Sooners doesn't win by more than 2.5)  (Kalshi NO $0.47, fair 49%, edge +0.001)
+   - NCAA basketball Boise State Broncos at Nebraska Cornhuskers: Nebraska Cornhuskers to win (NO on Boise State Broncos)  (Kalshi NO $0.75, fair 76%, edge -0.001)
+   First game starts Sat Nov 14, 4:00 PM PST.
+   Hits 12.5% of the time (about 1 in 8). Fair payout: 8.0x, so $5.00 should pay about $39.89.
+   Legs multiplied at Kalshi prices: $0.110 per $1 (pays 9.1x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 8.0x,
+   you're paying extra for the fun. Fun money only ($5.00).
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games
+   - NCAA basketball Howard Bison at Davidson Wildcats: Howard Bison +9.5 (Davidson Wildcats doesn't win by more than 9.5)  (Kalshi NO $0.42, fair 47%, edge +0.031, line nudged 1 pt)
+   - NCAA basketball Niagara Purple Eagles at Iowa State Cyclones: Iowa State Cyclones -38.5 (must win by more than 38.5)  (Kalshi YES $0.48, fair 52%, edge +0.021, line nudged 0.5 pt)
+   - NCAA basketball Baylor Bears at Texas Longhorns: Texas Longhorns to win (NO on Baylor Bears)  (Kalshi NO $0.65, fair 67%, edge +0.007)
+   - NCAA basketball UAB Blazers at Jacksonville St Gamecocks: Over 147.5 total points  (Kalshi YES $0.48, fair 50%, edge +0.003)
+   First game starts Sat Nov 14, 4:00 PM PST.
+   Hits 8.2% of the time (about 1 in 12). Fair payout: 12.2x, so $5.00 should pay about $61.23.
+   Legs multiplied at Kalshi prices: $0.063 per $1 (pays 15.9x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 12.2x,
+   you're paying extra for the fun. Fun money only ($5.00).
+
+CRAZY  ·  every leg near fair, but it almost never hits  ·  7 legs from different games
+   - NCAA basketball Howard Bison at Davidson Wildcats: Howard Bison +9.5 (Davidson Wildcats doesn't win by more than 9.5)  (Kalshi NO $0.42, fair 47%, edge +0.031, line nudged 1 pt)
+   - NCAA basketball Niagara Purple Eagles at Iowa State Cyclones: Iowa State Cyclones -38.5 (must win by more than 38.5)  (Kalshi YES $0.48, fair 52%, edge +0.021, line nudged 0.5 pt)
+   - NCAA basketball Baylor Bears at Texas Longhorns: Texas Longhorns to win (NO on Baylor Bears)  (Kalshi NO $0.65, fair 67%, edge +0.007)
+   - NCAA basketball UAB Blazers at Jacksonville St Gamecocks: Over 147.5 total points  (Kalshi YES $0.48, fair 50%, edge +0.003)
+   - NCAA football Ole Miss Rebels at Oklahoma Sooners: Ole Miss Rebels +2.5 (Oklahoma Sooners doesn't win by more than 2.5)  (Kalshi NO $0.47, fair 49%, edge +0.001)
+   - NCAA basketball Boise State Broncos at Nebraska Cornhuskers: Nebraska Cornhuskers to win (NO on Boise State Broncos)  (Kalshi NO $0.75, fair 76%, edge -0.001)
+   - NCAA football Florida Gators at Kentucky Wildcats: Florida Gators to win  (Kalshi YES $0.41, fair 42%, edge -0.002)
+   First game starts Sat Nov 14, 3:15 PM PST.
+   Hits 1.3% of the time (about 1 in 77). Fair payout: 77.4x, so $2.00 should pay about $154.73.
+   Legs multiplied at Kalshi prices: $0.009 per $1 (pays 110.0x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 77.4x,
+   you're paying extra for the fun. Lottery-ticket money only ($2.00).
+
+Closest calls (not recommended):
+  +0.031  NCAA basketball Howard Bison at Davidson Wildcats: Howard Bison +9.5 (Davidson Wildcats doesn't win by more than 9.5), Kalshi NO $0.42 vs fair 46.8% (line nudged 1 pt, so it needs more)
+  +0.021  NCAA basketball Niagara Purple Eagles at Iowa State Cyclones: Iowa State Cyclones -38.5 (must win by more than 38.5), Kalshi YES $0.48 vs fair 51.8% (line nudged 0.5 pt, so it needs more)
+  +0.010  NCAA basketball Idaho State Bengals at Seattle Redhawks: Idaho State Bengals to win, Kalshi YES $0.06 vs fair 7.4%
+  +0.007  NCAA basketball Baylor Bears at Texas Longhorns: Texas Longhorns to win (NO on Baylor Bears), Kalshi NO $0.65 vs fair 67.3%
+  +0.003  NCAA basketball UAB Blazers at Jacksonville St Gamecocks: Over 147.5 total points, Kalshi YES $0.48 vs fair 50.0%
+
+Skipped:
+   2757  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1196  game already started
+   1193  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    694  game more than 3 days out (--days)
+     50  game starts in under 5 minutes
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Nov 17: Portland wins  [KXNBAGAME-26NOV17PORMIN]
+  NBA Nov 17: Toronto wins  [KXNBAGAME-26NOV17NYKTOR]
+  NBA Nov 17: Utah wins  [KXNBAGAME-26NOV17UTALAC]
+  NBA Nov 17: Los Angeles L wins  [KXNBAGAME-26NOV17CHALAL]
+  NBA Nov 17: San Antonio wins  [KXNBAGAME-26NOV17DETSAS]
+  NBA Nov 16: Miami wins  [KXNBAGAME-26NOV16HOUMIA]
+  NBA Nov 16: Philadelphia wins  [KXNBAGAME-26NOV16PHIBKN]
+  NBA Nov 16: Phoenix wins  [KXNBAGAME-26NOV16PHXDEN]
+  ...and 132 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Paper-traded this run: SHARP, BOLD, CRAZY. Saved in output/ and scored automatically.
+  LOST BOLD: Over 147.5 total points + West Virginia Mountaineers -3.5 (must win by more than 3.5) + Over 62.5 total points + Syracuse Orange -3.5 (must win by more than 3.5) (-5.00)
+  LOST BOLD: West Virginia Mountaineers -3.5 (must win by more than 3.5) + Over 62.5 total points + Syracuse Orange -3.5 (must win by more than 3.5) + UNLV Rebels +13.5 (New Mexico Lobos doesn't win by more than 13.5) (-5.00)
+
+OPEN PAPER TRADES  ·  $37.43 at risk, slips included
+  Boston College Eagles to win  (Boston College Eagles at Notre Dame Fighting Irish)  YES @ $0.03, $8.43 at risk  |  Kalshi now $0.03, books' fair 3%
+Posted to Discord.
