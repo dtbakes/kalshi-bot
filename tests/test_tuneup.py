@@ -416,6 +416,8 @@ def _titles(posts):
 
 def test_scheduled_style_runs_end_to_end(live, tmp_path, capsys, monkeypatch):
     main, posts, results, raw = live
+    # The sample slate is small, so let BOLD run on 3 near-fair legs as it did before the leg floor.
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--slip-min-edge", "-0.02"])
 
     assert main.main() == 0
     assert posts[0]["content"] == "🟢 2 new SAFE picks · 2 slips" and posts[0]["username"] == "Choppa"
@@ -442,9 +444,9 @@ def test_scheduled_style_runs_end_to_end(live, tmp_path, capsys, monkeypatch):
     posts.clear()
     assert main.main() == 0
     assert posts[0]["content"] == "No new SAFE picks · 4 results in"  # 2 picks and 2 slips
-    assert _titles(posts) == ["🏀🏈 Choppa's picks", "No SAFE picks right now",
+    assert _titles(posts) == ["🏀🏈 Choppa's picks", "No SAFE picks right now", "⏸️ Slips sitting out",
                               "🧾 Paper trades that just settled", "📊 Scoreboard"]
-    settled = posts[0]["embeds"][2]["description"]
+    settled = posts[0]["embeds"][3]["description"]
     assert "✅ **SAFE** · Denver Nuggets to win" in settled and "❌ **SAFE** · Under 221.5" in settled
     assert "1 won, 3 lost" in settled
     board = tracker.summary(tmp_path)
@@ -485,3 +487,17 @@ def test_odds_feed_trouble_shows_up_in_the_post(live, monkeypatch):
     assert _titles(posts) == ["🏀🏈 Choppa's picks", "⚠️ Heads up"]
     assert "NBA: The Odds API says you're out of credits" in posts[0]["embeds"][1]["description"]
     assert "heads-up" in posts[0]["content"]
+
+
+def test_default_run_skips_slips_without_enough_good_legs(live, capsys):
+    """With the 1 cent leg floor the small sample slate can't fill a 4-leg slip: BOLD, SHARP
+    and CRAZY sit out, say so in Discord, and nothing weak is paper-traded."""
+    main, posts, results, raw = live
+    assert main.main() == 0
+    assert posts[0]["content"] == "🟢 2 new SAFE picks · 1 slip"  # the SAFE COMBO only
+    card = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")
+    text = card["description"]
+    assert "+1.0¢" in text and "**BOLD** · found 2 of 4 legs" in text and "**CRAZY** · found 2 of 6 legs" in text
+    assert "Legs that did qualify:" in text and "Kansas City Chiefs" not in text  # the -1.2¢ leg is out
+    assert "Paper-traded this run: 2 SAFE picks, SAFE COMBO." in posts[0]["embeds"][0]["description"]
+    assert "BOLD: sitting out. Needs 4 legs" in capsys.readouterr().out
