@@ -21,6 +21,7 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 OUT = Path(__file__).resolve().parent.parent / "output"
 DAILY = time(14, 30)
 SUNDAY = time(9, 7)
+EARLY = timedelta(minutes=10)  # an outside timer may start the run a few minutes before the slot
 GRACE = timedelta(minutes=20)  # give the regular scheduled run this long before a lag check steps in
 GIVE_UP = timedelta(hours=6)  # later than this, the picks would be stale; wait for the next slot
 
@@ -52,14 +53,14 @@ def last_attempt(state: dict) -> datetime | None:
 
 def due(now: datetime, state: dict, *, catchup: bool = False) -> str | None:
     """The latest slot today that has started and hasn't been attempted since, else None."""
-    started = [(name, at) for name, at in slots(now.astimezone(PACIFIC).date()) if at <= now]
+    started = [(name, at) for name, at in slots(now.astimezone(PACIFIC).date()) if at - EARLY <= now]
     if not started:
         return None
     name, at = started[-1]
     if catchup and not at + GRACE <= now <= at + GIVE_UP:
         return None
     last = last_attempt(state)
-    return name if last is None or last < at else None
+    return name if last is None or last < at - EARLY else None
 
 
 def main(argv: list[str]) -> int:

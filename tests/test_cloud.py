@@ -120,6 +120,12 @@ def test_picks_slot_runs_once_even_when_github_is_late_or_skips():
     assert slot.due(fri(21, 0), ran(fri(10, 0)), catchup=True) is None
     # A run that crashed before finishing still counts as tried, so it isn't retried every half hour.
     assert slot.due(fri(15, 30), {"picks_attempt_at": fri(14, 50).isoformat()}, catchup=True) is None
+    # The outside timer may start the run a few minutes early; it still counts as the 2:30 run,
+    # so GitHub's own copy arriving hours later does nothing.
+    assert slot.due(fri(14, 10), ran(fri(10, 0))) is None
+    assert slot.due(fri(14, 24), ran(fri(10, 0))) == "daily"
+    assert slot.due(fri(18, 31), {"picks_attempt_at": fri(14, 24).isoformat()}) is None
+    assert slot.due(fri(14, 55), {"picks_attempt_at": fri(14, 24).isoformat()}, catchup=True) is None
     # Sunday has two slots; the morning one also gets the report card.
     assert slot.due(sun(9, 10), ran(fri(14, 50))) == "sunday"
     assert slot.due(sun(14, 35), ran(sun(9, 12))) == "daily"
@@ -144,6 +150,8 @@ def test_scheduled_picks_skip_when_the_slot_already_ran(tmp_path):
     env = {"SCHEDULE": "30 22 * * *", "WHAT": "picks"}
     late = _bash("cloud_run.sh", "run", cwd=work, env=env)
     assert late.returncode == 0 and "already happened" in late.stdout and "MAIN" not in late.stdout
+    timer = _bash("cloud_run.sh", "run", cwd=work, env={"SCHEDULE": "", "WHAT": "scheduled-picks"})
+    assert "already happened" in timer.stdout and "MAIN" not in timer.stdout  # the outside timer, second
     by_hand = _bash("cloud_run.sh", "run", cwd=work, env={"SCHEDULE": "", "WHAT": "picks"})
     assert "MAIN --sports" in by_hand.stdout  # the Run workflow button always runs
     lag = _bash("cloud_run.sh", "run", cwd=work, env={"SCHEDULE": "", "WHAT": "lag"})

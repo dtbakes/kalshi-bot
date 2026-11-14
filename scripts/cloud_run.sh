@@ -51,13 +51,15 @@ case "${1:-}" in
     }
 
     case "${WHAT:-picks}" in
-      picks)
-        if [ -n "${SCHEDULE:-}" ]; then
-          # GitHub may start this late; skip it if a lag check already did this slot's run.
+      picks|scheduled-picks)
+        # scheduled-picks = the regular run, started on time by an outside timer instead of
+        # GitHub's own (often hours-late) scheduler. It counts as the slot's run.
+        if [ -n "${SCHEDULE:-}" ] || [ "$WHAT" = "scheduled-picks" ]; then
+          # GitHub may start this late; skip it if this slot's run already happened.
           if slot="$(python scripts/cloud_slot.py due)"; then
             picks "$slot"
           else
-            echo "This slot's picks run already happened (GitHub started this one late). Nothing to do."
+            echo "This slot's picks run already happened (or no picks time is near). Nothing to do."
           fi
         else
           picks ""

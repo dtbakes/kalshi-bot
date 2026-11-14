@@ -3,8 +3,11 @@
 #
 # Times are Pacific. GitHub schedules in UTC and doesn't know about daylight saving, so
 # each run is listed twice (summer and winter UTC times) and scripts/cloud_run.sh lets
-# only the one matching today's Pacific clock go ahead. GitHub often starts scheduled
-# runs 5-20 minutes late; that's normal.
+# only the one matching today's Pacific clock go ahead.
+#
+# GitHub's own scheduler turned out to be hours late for this repository (and it drops
+# runs), so an outside timer starts the picks run on time with "scheduled-picks" below.
+# The schedule here stays as the backup: whichever arrives second does nothing.
 name: Choppa
 
 on:
@@ -27,6 +30,7 @@ on:
         default: picks
         options:
           - picks        # a normal run: picks, slips, paper trades, scoreboard (uses odds credits)
+          - scheduled-picks  # the 2:30 PM / Sunday 9:07 AM run, started on time by an outside timer; does nothing if that run already happened
           - checkup      # check keys, Kalshi, odds credits, Discord; posts the checkup (no credits)
           - sample-test  # post the sample-data cards to Discord (no credits, no paper trades)
           - scoreboard   # settle results and post the scoreboard (no credits)
