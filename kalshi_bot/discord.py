@@ -115,7 +115,7 @@ def pick_card(i: int, pick: SportsPick, bankroll: float) -> dict:
         f"**{e.matchup}** · {e.sm.league.name}",
         _when(e.starts),
         "",
-        f"Buy **{e.side} @ ${e.price:.2f}** on Kalshi",
+        f"On Kalshi: buy **{e.kalshi_order}** @ **${e.price:.2f}**",
         f"{limit}; above that the edge is too thin",
         f"Fair chance **{e.win_prob:.1%}** ({fair})",
         f"Edge **{_cents(e.edge)}** per contract after fees",
@@ -160,7 +160,8 @@ def lag_message(found: list, bankroll: float, name: str = BOT_NAME, mention: str
 
 def _leg(e: Edge, filler: bool = False, weak: bool = False) -> str:
     return (f"• **{e.bet}**" + (" · 🔻 weak" if weak else " · ⚪ filler" if filler else "") + f"\n  {e.sm.league.name} · {e.matchup}\n"
-            f"  Kalshi {e.side} ${e.price:.2f} · fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
+            f"  On Kalshi: buy **{e.kalshi_order}** @ ${e.price:.2f}\n"
+            f"  fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
             + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""))
 
 

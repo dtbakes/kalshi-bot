@@ -502,3 +502,22 @@ def test_fill_slip_needs_real_legs_and_marks_filler(sample):
     best = sports.build_best2(edges)
     assert best and [e.sm.market.ticker for e in best.legs] == [e.sm.market.ticker for e in real]
     assert sports.build_best2(edges, min_edge=0.03) is None  # only one leg that strong
+
+
+def test_legs_name_the_kalshi_market_and_which_side_to_buy(sample):
+    """Kalshi only lists "Over X" and "Team wins by over X", so an Under or an underdog bet
+    is a NO on a market whose name says the opposite. Cards spell that out."""
+    from kalshi_bot import discord
+    markets, games, _ = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    under = next(e for e in edges if e.bet == "Under 221.5 total points")
+    assert under.side == "NO" and under.kalshi_order == 'NO on "Over 221.5 points scored"'
+    leg = discord._leg(under)
+    assert "**Under 221.5 total points**" in leg and 'On Kalshi: buy **NO on "Over 221.5 points scored"** @ $' in leg
+    winner = next(e for e in edges if e.bet == "Denver Nuggets to win")
+    assert winner.kalshi_order == 'YES on "Denver"'
+    dog = next(e for e in edges if e.sm.kind == "spread" and e.side == "NO")
+    assert dog.bet.startswith("Oklahoma City Thunder +3.5") and dog.kalshi_order == 'NO on "Denver wins by over 3.5 Points"'
+    # No name from Kalshi: build the same wording from the line.
+    under.sm.market.title = ""
+    assert under.kalshi_order == 'NO on "Over 221.5 points scored"'

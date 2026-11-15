@@ -203,7 +203,7 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
     return "\n".join([
         f"{i}. {e.sm.league.name}  ·  {e.matchup}  ·  {_local(e.starts)}",
         f"   BET:    {e.bet}",
-        f"   Kalshi: BUY {e.side} @ ${e.price:.2f}  ({book}; {limit})",
+        f"   Kalshi: BUY {e.kalshi_order} @ ${e.price:.2f}  ({book}; {limit})",
         f"   Fair:   {e.win_prob:.1%} ({fair_src})",
         f"   Edge:   ${e.edge:+.3f} per contract after Kalshi's fee{warning}",
         f"   Stake:  {s.contracts} contracts = ${s.contracts * s.price:.2f} + ${s.fee:.2f} fee = ${s.cost:.2f} "
@@ -224,7 +224,8 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
         filler = (", FILLER" if e.sm.market.ticker in slip.filler
                   else ", WEAK (worse than fair)" if e.sm.market.ticker in slip.weak else "")
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
-                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged}{filler})")
+                     f"(Kalshi: {e.kalshi_order} @ ${e.price:.2f}, fair {e.win_prob:.0%}, "
+                     f"edge {e.edge:+.3f}{nudged}{filler})")
     if slip.first_start:
         lines.append(f"   First game starts {_local(slip.first_start)}.")
     lines += [
@@ -454,7 +455,7 @@ def run_sports(args: argparse.Namespace) -> int:
         for e in near:
             nudged = f" (line nudged {e.fair.max_shift:g} pt, so it needs more)" if e.fair.max_shift else ""
             print(f"  {e.edge:+.3f}  {e.sm.league.name} {e.matchup}: {e.bet}, "
-                  f"Kalshi {e.side} ${e.price:.2f} vs fair {e.win_prob:.1%}{nudged}")
+                  f"Kalshi {e.kalshi_order} @ ${e.price:.2f} vs fair {e.win_prob:.1%}{nudged}")
     if stats:
         print("\nSkipped:")
         for reason, count in stats.most_common():

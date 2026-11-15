@@ -252,6 +252,25 @@ class Edge:
             return f"{other} +{line:g} ({self.team} doesn't win by more than {line:g})"
         return f"Over {line:g} total points" if self.side == "YES" else f"Under {line:g} total points"
 
+    @property
+    def kalshi_market(self) -> str:
+        """The market as the Kalshi app names it, e.g. "Over 38.5 points scored" or "Denver".
+        Kalshi only lists one direction (always Over, always "wins by over"), so the bet
+        above can be the opposite of this name: that's what buying NO is for."""
+        title = (self.sm.market.title or "").strip().rstrip("?")
+        if title:
+            return title
+        if self.sm.kind == "winner":
+            return self.team or ""
+        if self.sm.kind == "spread":
+            return f"{self.team} wins by over {self.sm.line:g} points"
+        return f"Over {self.sm.line:g} points scored"
+
+    @property
+    def kalshi_order(self) -> str:
+        """How to place it in the Kalshi app: which button, on which market."""
+        return f'{self.side} on "{self.kalshi_market}"'
+
 
 def find_edges(markets: list[Market], games_by_league: dict[str, list[dict]],
                leagues: list[League], *, min_books: int = 2, max_days: float | None = None,
