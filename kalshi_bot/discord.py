@@ -109,7 +109,7 @@ def _time(value) -> datetime | None:
 
 def pick_card(i: int, pick: SportsPick, bankroll: float) -> dict:
     e, s = pick.edge, pick.sizing
-    fair = f"{e.fair.books} books" + ("" if e.fair.max_shift == 0 else f", line moved {e.fair.max_shift:g} pt")
+    fair = e.fair.source + ("" if e.fair.max_shift == 0 else f", line moved {e.fair.max_shift:g} pt")
     limit = (f"Still a pick up to **${pick.max_price:.2f}**" if pick.max_price > e.price + 0.001
              else "Only at this price or lower")
     lines = [
@@ -124,6 +124,12 @@ def pick_card(i: int, pick: SportsPick, bankroll: float) -> dict:
         f"Stake **{s.contracts} contracts = ${s.cost:.2f}** ({s.cost / bankroll:.1%} of bankroll)",
         f"Win **+${s.profit_if_win:.2f}** · Lose **-${s.cost:.2f}** · Expected **+${s.expected_profit:.2f}**",
     ]
+    if e.injury:
+        lines += ["", e.injury]
+        if e.injury_risk:
+            where = "in this game" if e.sm.kind == "total" else "on your side"
+            lines.append(f"⚠️ _Injury news {where}. The books may already have it priced in, "
+                         "but check who's playing before you buy. Stake kept at the 1% cap._")
     if e.suspect:
         lines.append("⚠️ _Unusually big edge. Check the teams, the line and the start time on Kalshi "
                      "before trusting it; stake kept small._")
@@ -163,7 +169,9 @@ def _leg(e: Edge, filler: bool = False, weak: bool = False) -> str:
     return (f"• **{e.bet}**" + (" · 🔻 weak" if weak else " · ⚪ filler" if filler else "") + f"\n  {e.sm.league.name} · {e.matchup}\n"
             f"  On Kalshi: buy **{e.kalshi_order}** @ ${e.price:.2f}\n"
             f"  fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
-            + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""))
+            + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else "")
+            + (f" · {' + '.join(e.fair.sharp)}-weighted" if e.fair.sharp else "")
+            + "".join(f"\n  {line}" for line in e.injury.splitlines()))
 
 
 def slip_card(tier: str, slip: Slip, stake: float) -> dict:

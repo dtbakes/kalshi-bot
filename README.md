@@ -125,8 +125,10 @@ COMBOS
 ## Sports mode
 
 ```
-The Odds API ──► NBA/NFL/college games with moneyline, spread and total odds from ~8 US sportsbooks
-                     │  remove each book's vig, take the median across books = fair price
+The Odds API ──► NBA/NFL/college games with moneyline, spread and total odds from 10 books
+                     │  (Pinnacle + 3 other sharp books + 6 big US apps)
+                     │  remove each book's vig; sharp books set 3/4 of the fair price
+ESPN ──────────► injury reports (free), shown as labels on picks and slip legs
 Kalshi API ────► open markets in KXNBAGAME / KXNBASPREAD / KXNBATOTAL (and the NFL ones)
                      │  match each market to its game, adjust the book line by up to 1-2 points
                      │  if Kalshi's line is different (e.g. Kalshi 8.5, books 7.5)
@@ -175,7 +177,7 @@ How stakes are sized, for a $1,500 bankroll:
 
 - Start from **quarter Kelly**: a quarter of the bankroll share the Kelly formula says to bet given the fair chance and the Kalshi price plus fee.
 - Cap at **2% ($30)** when the fair price is solid: 3 or more sportsbooks at exactly Kalshi's line, and Kalshi's order book was checked.
-- Cap at **1% ($15)** otherwise: only 2 books, or the line had to be adjusted.
+- Cap at **1% ($15)** otherwise: only 2 books, the line had to be adjusted, or there's injury news on the team the bet needs.
 - Never more contracts than are offered at the best Kalshi price (**top of book**).
 - No long shots or heavy favorites: SAFE picks need a fair chance between 15% and 85% (`--min-prob`). Sportsbooks pad long-shot prices the most, so a 3-cent contract that looks 2 cents underpriced usually isn't.
 - At most 2% ($30) total on one game, since a team's winner and spread markets win or lose together. Only one pick per game per bet type.
@@ -184,12 +186,16 @@ How stakes are sized, for a $1,500 bankroll:
 How the fair price is kept honest:
 
 - **Vig removal**: each book's margin comes off both sides equally (for two outcomes this is Shin's method). Scaling both sides instead overstates underdogs, which is how a 3-cent long shot once looked like a SAFE pick.
+- **Sharp books count most**: Pinnacle, BetOnline, LowVig and BetAnySports (and Circa or Bookmaker, if you add them) take bets from professionals, so their prices predict results better than the big US apps. When any of them prices a bet, they set **75%** of the fair price (Pinnacle counts 3 times as much as the others) and the median of the other books sets the rest. When none does, it's the plain median of every book, as before. Each pick says which it was ("Pinnacle-weighted, 6 books" or "median of 4 books, no sharp book").
+- **Which books**: by default Choppa asks for exactly 10 books (`ODDS_BOOKMAKERS` in `.env` or the repository variables). The Odds API charges a list of up to 10 books the same as one region, so this costs the same 3 credits per league as before, and it's how Pinnacle (listed under Europe) comes in for free. Set `ODDS_BOOKMAKERS=off` to go back to `ODDS_REGIONS`. Pinnacle's odds on the free plan come from its public website and can be a few minutes behind.
 - **Exact lines first**: when 3 or more books post Kalshi's exact line, books at other lines are ignored.
 - **Nudged lines need more edge**: 1.5 cents more per point the line was moved.
 - **Football key numbers**: a spread is never moved onto or across 3 or 7 (or 0). A book line of exactly -3 refunds bets on a 3-point win, so it says little about Kalshi's "wins by over 3.5".
 - **Too good to be true**: an edge of 8 cents or more is flagged "check by hand", kept at the 1% cap, and never used in a slip. On game markets that size is usually a data problem.
 - Books that disagree with each other by more than 4 points also keep a pick at the 1% cap, and games starting within 5 minutes are skipped.
 - Each pick says how high the Kalshi price can go before it stops being a pick ("still a pick up to $0.54").
+
+**Injury labels** (free, from ESPN's public injury reports, no Odds API credits): every SAFE pick and slip leg lists players on either team who are questionable, doubtful, day-to-day or a game-time decision, and anyone ruled out or suspended in the last 3 days (🆕 means the last 24 hours). Long-term injuries and injured reserve are left off, since every price already has them. Football quarterbacks are marked 🔑. "Your side" is the team the bet needs; "Opponent" is the other one; a total lists both. With injury news on your side the card says to check who's playing first, and the stake stays at the 1% cap. Nothing is hidden because of an injury. ESPN's report doesn't say who's a star, so for basketball read the names yourself. If ESPN doesn't answer for the NBA or NFL, the Discord heads-up card says the picks have no injury labels that run. College reports are patchy. `--no-injuries` skips the check.
 
 Kalshi's taker fee is 7% × contracts × price × (1 − price), rounded up to the cent once per order. Some series use a different rate; check kalshi.com/fee-schedule.
 

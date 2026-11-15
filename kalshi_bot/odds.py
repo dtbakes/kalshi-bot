@@ -11,6 +11,7 @@ are cached for a few minutes so re-running doesn't spend credits.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import statistics
 import time
@@ -27,10 +28,33 @@ CREDITS_PER_CALL = 3  # one league, three bet types (h2h, spreads, totals), one 
 ALL_MARKETS = "h2h,spreads,totals"
 
 
-def credits_for(markets: str = ALL_MARKETS, regions: str = "us") -> int:
-    """What one call costs: one credit per bet type per region."""
-    count = lambda text: len([x for x in text.split(",") if x.strip()])
-    return max(1, count(markets)) * max(1, count(regions))
+# The books asked for by default. The Odds API charges a list of up to 10 books the same as
+# one region, so this costs exactly what `regions=us` did, but it adds Pinnacle (the
+# sharpest book, listed under Europe) and drops the paid-plan-only books (Caesars,
+# Fanatics) that the free tier never returned anyway. Set ODDS_BOOKMAKERS to change it,
+# or to "off" to go back to ODDS_REGIONS.
+DEFAULT_BOOKMAKERS = ("pinnacle,betonlineag,lowvig,betanysports,"
+                      "draftkings,fanduel,betmgm,betrivers,bovada,espnbet")
+
+
+def _count(text: str | None) -> int:
+    return len([x for x in (text or "").split(",") if x.strip()])
+
+
+def credits_for(markets: str = ALL_MARKETS, regions: str = "us", bookmakers: str | None = None) -> int:
+    """What one call costs: one credit per bet type per region, where every 10 books in a
+    `bookmakers` list count as one region."""
+    places = -(-_count(bookmakers) // 10) if _count(bookmakers) else _count(regions)
+    return max(1, _count(markets)) * max(1, places)
+
+
+def bookmakers_setting(value: str | None) -> str | None:
+    """ODDS_BOOKMAKERS as given: unset or blank means the default list, "off" means
+    use ODDS_REGIONS instead (None)."""
+    value = (value or "").strip()
+    if value.lower() in ("off", "none", "regions"):
+        return None
+    return ",".join(x.strip() for x in (value or DEFAULT_BOOKMAKERS).split(",") if x.strip())
 _NORMAL = NormalDist()
 
 
@@ -40,19 +64,26 @@ class OddsAPIError(RuntimeError):
 
 def fetch_odds(sport_key: str, api_key: str, *, regions: str = "us",
                cache_dir: Path | None = None, cache_minutes: float = 10,
-               timeout: int = 20, markets: str = ALL_MARKETS) -> tuple[list[dict], str | None]:
+               timeout: int = 20, markets: str = ALL_MARKETS,
+               bookmakers: str | None = None) -> tuple[list[dict], str | None]:
     """Upcoming games with moneyline, spread and total odds from each bookmaker (or just
-    the bet types in `markets`, which costs less: see credits_for).
+    the bet types in `markets`, which costs less: see credits_for). With `bookmakers`
+    (a comma-separated list of book keys), those books are asked for instead of `regions`.
     Returns (games, credits_remaining). Never puts the API key in an error message."""
     suffix = "" if markets == ALL_MARKETS else "-" + markets.replace(",", "_")
-    cache = cache_dir / f"{sport_key}-{regions.replace(',', '_')}{suffix}.json" if cache_dir else None
+    where = ("books" + hashlib.sha1(bookmakers.encode()).hexdigest()[:8] if bookmakers
+             else regions.replace(",", "_"))
+    cache = cache_dir / f"{sport_key}-{where}{suffix}.json" if cache_dir else None
     if cache and cache.exists():
         saved = json.loads(cache.read_text())
         if time.time() - saved["fetched_at"] < cache_minutes * 60:
             return saved["games"], "cached"
 
-    params = {"apiKey": api_key, "regions": regions, "markets": markets,
-              "oddsFormat": "american", "dateFormat": "iso"}
+    params = {"apiKey": api_key, "markets": markets, "oddsFormat": "american", "dateFormat": "iso"}
+    if bookmakers:
+        params["bookmakers"] = bookmakers
+    else:
+        params["regions"] = regions
     try:
         resp = requests.get(ODDS_URL.format(sport=sport_key), params=params, timeout=timeout)
     except requests.RequestException as e:
@@ -131,6 +162,34 @@ def shift_line(prob_over: float, book_line: float, target_line: float, sd: float
 
 EXACT_BOOKS = 3  # with this many books at Kalshi's exact line, ignore the books that need nudging
 
+# Sharp books: they take big bets from professionals and move their lines fast, so their
+# prices predict results better than the big US apps, which shade lines toward what the
+# public likes to bet. Weights inside the sharp group: Pinnacle is the benchmark.
+SHARP_BOOKS = {"pinnacle": 3.0, "circasports": 2.0, "betonlineag": 1.0, "lowvig": 1.0,
+               "betanysports": 1.0, "bookmaker": 1.0}
+SHARP_SHARE = 0.75  # when a sharp book prices the bet, it sets this share of the fair price
+
+
+def is_sharp(book_key: str | None) -> bool:
+    return (book_key or "").lower() in SHARP_BOOKS
+
+
+def blend(probs: dict[str, tuple[str | None, float]]) -> tuple[float, list[str]]:
+    """The fair probability from each book's own fair probability, given as
+    {book name: (book key, probability)}. With no sharp book: the median, as before.
+    With sharp books: SHARP_SHARE from their weighted average (Pinnacle counts 3x), the
+    rest from the median of the other books (or all of it, if only sharp books priced it).
+    Returns (probability, names of the sharp books used)."""
+    sharp = {name: (SHARP_BOOKS[key.lower()], p) for name, (key, p) in probs.items() if is_sharp(key)}
+    rest = [p for name, (_, p) in probs.items() if name not in sharp]
+    if not sharp:
+        return statistics.median(rest), []
+    weight = sum(w for w, _ in sharp.values())
+    sharp_prob = sum(w * p for w, p in sharp.values()) / weight
+    if not rest:
+        return sharp_prob, sorted(sharp)
+    return SHARP_SHARE * sharp_prob + (1 - SHARP_SHARE) * statistics.median(rest), sorted(sharp)
+
 
 @dataclass
 class FairValue:
@@ -139,6 +198,15 @@ class FairValue:
     max_shift: float = 0.0  # biggest line adjustment used, in points (0 = exact line)
     by_book: dict[str, float] = field(default_factory=dict)
     book_lines: list[float] = field(default_factory=list)  # the books' own lines (spread/total)
+    sharp: list[str] = field(default_factory=list)  # sharp books that weighed in (see `blend`)
+    median: float | None = None  # the plain median across every book, for comparison
+
+    @property
+    def source(self) -> str:
+        """Where the fair price came from, in a few words, e.g. "Pinnacle-weighted, 6 books"."""
+        if self.sharp:
+            return f"{' + '.join(self.sharp)}-weighted, {self.books} books"
+        return f"median of {self.books} books, no sharp book"
 
     @property
     def book_range(self) -> float:
@@ -209,9 +277,10 @@ def book_probability(book: dict, kind: str, *, team: str | None, line: float | N
 def fair_value(game: dict, kind: str, *, team: str | None = None, line: float | None = None,
                sd: float = 13.0, max_shift: float = 1.5, min_books: int = 2,
                key_numbers: tuple[int, ...] = ()) -> FairValue | None:
-    """Median fair probability across bookmakers. None if fewer than `min_books` offer it
-    (at or near the Kalshi line). When at least EXACT_BOOKS books post Kalshi's exact line,
-    only those are used: a real quote at the line beats one moved there with a formula."""
+    """Fair probability across bookmakers, leaning on the sharp ones (see `blend`). None if
+    fewer than `min_books` offer it (at or near the Kalshi line). When at least EXACT_BOOKS
+    books post Kalshi's exact line, only those are used: a real quote at the line beats one
+    moved there with a formula."""
     exact: dict[str, tuple] = {}
     nudged: dict[str, tuple] = {}
     for book in game.get("bookmakers", []):
@@ -219,14 +288,15 @@ def fair_value(game: dict, kind: str, *, team: str | None = None, line: float | 
                                   key_numbers=key_numbers)
         if result:
             name = book.get("title") or book.get("key", "?")
-            (exact if result[1] == 0 else nudged)[name] = result
+            (exact if result[1] == 0 else nudged)[name] = (*result, book.get("key"))
     used = exact if len(exact) >= max(min_books, EXACT_BOOKS) else {**exact, **nudged}
     if len(used) < min_books:
         return None
     by_book = {name: r[0] for name, r in used.items()}
     lines = sorted({r[2] for r in used.values() if r[2] is not None})
-    return FairValue(statistics.median(by_book.values()), len(by_book),
-                     max(r[1] for r in used.values()), by_book, lines)
+    prob, sharp = blend({name: (r[3], r[0]) for name, r in used.items()})
+    return FairValue(prob, len(by_book), max(r[1] for r in used.values()), by_book, lines,
+                     sharp, statistics.median(by_book.values()))
 
 
 def commence_time(game: dict) -> datetime | None:

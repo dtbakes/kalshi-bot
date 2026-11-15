@@ -42,6 +42,7 @@ jobs:
       CHOPPA_ARGS: ${{ vars.CHOPPA_ARGS }}  # used when a lag check does a missed picks run
       DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
       ODDS_REGIONS: ${{ vars.ODDS_REGIONS || 'us' }}
+      ODDS_BOOKMAKERS: ${{ vars.ODDS_BOOKMAKERS }}
       LAG_EVERY_MINUTES: ${{ vars.LAG_EVERY_MINUTES }}
       LAG_MARKETS: ${{ vars.LAG_MARKETS }}
       LAG_HOURS: ${{ vars.LAG_HOURS }}

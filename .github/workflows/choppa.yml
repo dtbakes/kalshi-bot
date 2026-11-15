@@ -55,6 +55,7 @@ jobs:
       CHOPPA_NAME: ${{ vars.CHOPPA_NAME }}
       DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
       ODDS_REGIONS: ${{ vars.ODDS_REGIONS || 'us' }}
+      ODDS_BOOKMAKERS: ${{ vars.ODDS_BOOKMAKERS }}
       CHOPPA_ARGS: ${{ vars.CHOPPA_ARGS }}
       SCHEDULE: ${{ github.event.schedule }}
       WHAT: ${{ inputs.what || 'picks' }}

@@ -1,5 +1,5 @@
 {
- "_note": "Made-up prices for testing --sports --sample. Times are relative to now.",
+ "_note": "Made-up prices for testing --sports --sample. Times are relative to now. Injuries are made up too (names are placeholders).",
  "games": {
   "nba": [
    {
@@ -157,8 +157,8 @@
       ]
      },
      {
-      "key": "caesars",
-      "title": "Caesars",
+      "key": "pinnacle",
+      "title": "Pinnacle",
       "markets": [
        {
         "key": "h2h",
@@ -649,5 +649,54 @@
    "volume_24h_fp": "5000.00",
    "open_interest_fp": "20000.00"
   }
- ]
+ ],
+ "injuries": {
+  "nba": {
+   "injuries": [
+    {
+     "displayName": "Denver Nuggets",
+     "injuries": [
+      {
+       "status": "Questionable",
+       "date": "2099-01-01T00:00Z",
+       "athlete": {
+        "displayName": "Sample Guard",
+        "position": {
+         "abbreviation": "PG"
+        }
+       },
+       "details": {
+        "type": "Ankle"
+       }
+      },
+      {
+       "status": "Out",
+       "date": "2020-01-01T00:00Z",
+       "athlete": {
+        "displayName": "Long Term Forward",
+        "position": {
+         "abbreviation": "F"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "displayName": "Boston Celtics",
+     "injuries": [
+      {
+       "status": "Day-To-Day",
+       "date": "2099-01-01T00:00Z",
+       "athlete": {
+        "displayName": "Sample Wing",
+        "position": {
+         "abbreviation": "SF"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
 }
