@@ -20,7 +20,8 @@ BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
 COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C,
           "best 2": 0x16A085, "bold": 0xE67E22, "crazy": 0x9B59B6, "ludicrous": 0xE91E63, "sharp": 0x3498DB, "none": 0x95A5A6, "open": 0x607D8B,
           "problem": 0xE74C3C, "lag": 0xF1C40F}
-SLIP_ICONS = {"safe combo": "🔷", "best 2": "✌️", "sharp": "🔵", "bold": "🟠", "crazy": "🟣", "ludicrous": "🚀"}
+SLIP_ICONS = {"safe combo": "🔷", "best 2": "✌️", "sharp": "🔵", "bold": "🟠", "crazy": "🟣", "ludicrous": "🚀",
+              "below the bar": "⚠️"}  # the pooled scoreboard line for slips posted with a warning
 _MAX_EMBEDS = 10  # Discord's limit per post
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
 _MAX_TOTAL = 5500  # ...and 6000 characters of card text per post; leave some headroom
@@ -185,7 +186,7 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
                  "crazy": "It almost never hits. Lottery-ticket money.",
                  "ludicrous": "Ten legs, because why not. It basically never hits. Pocket change only."}.get(tier, blurb)
         blurb = (f"⚠️ **Below the bar today:** {', '.join(why)}. Choppa wouldn't take this one. It's shown "
-                 f"for fun only and isn't paper-traded.\n{blurb}")
+                 f"for fun only and scored on its own scoreboard line, apart from the main record.\n{blurb}")
     elif slip.filler:
         blurb += (f"\n**{slip.real_legs} of {len(slip.legs)} legs have a real edge.** The ⚪ filler legs are "
                   "priced at about fair: they complete the slip but add no edge.")
@@ -350,6 +351,8 @@ def scoreboard_card(summary: dict, bankroll: float = 0) -> dict | None:
         t = summary.get(tier)
         if t:
             line = f"{icon} **{tier.upper()}** · {_counts(t)}"
+            if tier == "below the bar":
+                line += "\nSlips posted with a warning. Tracked for curiosity, not counted in the overall P/L."
             if t["settled"]:
                 line += f"\nHit {t['wins']} (fair odds expected {t['expected_wins']:.1f}) · P/L **{_money(t['pnl'])}**"
             lines.append(line)

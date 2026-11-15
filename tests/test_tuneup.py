@@ -532,19 +532,28 @@ def test_filler_tops_up_a_slip_and_best2_posts_alone(live, monkeypatch):
     assert "🟠 BOLD · 3 legs" not in _titles(posts) and "⏸️ Slips sitting out" in _titles(posts)
 
 
-def test_slip_below_the_bar_is_shown_with_a_warning_and_not_logged(live, capsys, monkeypatch):
+def test_slip_below_the_bar_is_shown_with_a_warning_and_tracked_apart(live, capsys, monkeypatch):
     """A 3-leg BOLD on the sample slate has 2 real legs and one priced worse than fair. It
-    used to sit out; now it posts with a warning and weak-leg tag, and isn't paper-traded."""
+    used to sit out; now it posts with a warning and weak-leg tag, and is scored on its own line."""
     main, posts, results, raw = live
     monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3"])
     assert main.main() == 0
     card = next(e for p in posts for e in p["embeds"] if e["title"] == "🟠 BOLD · 3 legs · ⚠️ below the bar")
     text = card["description"]
     assert text.startswith("⚠️ **Below the bar today:** only 2 of 3 legs have a real edge, 1 🔻 weak leg priced worse than fair.")
-    assert "isn't paper-traded" in text and "**Kansas City Chiefs to win** · 🔻 weak" in text
+    assert "scored on its own scoreboard line" in text and "**Kansas City Chiefs to win** · 🔻 weak" in text
     assert "No leg is priced worse than fair" not in text
-    assert "BOLD" not in posts[0]["embeds"][0]["description"]  # header: not paper-traded
-    assert all(r["tier"] != "bold" for r in _rows(main.OUTPUT / "bold_slips.csv"))
+    header = posts[0]["embeds"][0]["description"]
+    assert "Paper-traded this run: 2 SAFE picks, SAFE COMBO. Tracked apart as below the bar: BOLD." in header
+    bold_rows = [r for r in _rows(main.OUTPUT / "bold_slips.csv") if r["tier"] == "bold"]
+    assert len(bold_rows) == 1 and bold_rows[0]["warned"] == "1"
+    board = next(e for p in posts for e in p["embeds"] if e["title"] == "📊 Scoreboard")["description"]
+    assert "⚠️ **BELOW THE BAR**" in board and "not counted in the overall P/L" in board
+    assert "🟠 **BOLD**" not in board  # it doesn't count toward BOLD's own record
+    opened = tracker.open_trades(main.OUTPUT)
+    safe_cost = sum(float(r["cost"]) for r in opened["safe"])
+    combo_stake = sum(float(r["stake"]) for r in _rows(main.OUTPUT / "bold_slips.csv") if not r["warned"])
+    assert opened["slips"]["below the bar"] == 1 and opened["at_risk"] == round(safe_cost + combo_stake, 2)
     out = capsys.readouterr().out
     assert "BELOW THE BAR (2 real, 0 filler, 1 weak)" in out and "WEAK (worse than fair)" in out
 
@@ -556,6 +565,24 @@ def test_slip_below_the_bar_is_shown_with_a_warning_and_not_logged(live, capsys,
     assert not any(t.startswith("🟠 BOLD") for t in titles) and "⏸️ Slips sitting out" in titles
     sitting = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")["description"]
     assert "+0.5¢" in sitting and "**BOLD** · 2 real legs, needs 3 legs in all" in sitting
+
+    # Every game finishes with our side losing: the warned BOLD shows up in the results with
+    # its ⚠️, and its $5 loss stays out of the overall P/L.
+    for m in raw:
+        results[m["ticker"]] = "no"
+    for row in _rows(main.OUTPUT / "sports_trades.csv"):
+        results[row["ticker"]] = "yes" if row["side"] == "NO" else "no"
+    raw[:] = []
+    posts.clear()
+    assert main.main() == 0
+    settled = next(e for p in posts for e in p["embeds"] if e["title"] == "🧾 Paper trades that just settled")
+    assert "**BOLD ⚠️**" in settled["description"]
+    summary = tracker.summary(main.OUTPUT)
+    assert summary["below the bar"]["settled"] == 1 and summary["below the bar"]["pnl"] == -5.0
+    counted = [t for t in summary if t not in ("overall", "below the bar")]
+    assert "best 2" in counted  # logged on the second run, when there was no SAFE COMBO
+    others = sum(summary[t]["pnl"] for t in counted)
+    assert summary["overall"]["pnl"] == round(others, 2)
 
 
 def test_ludicrous_slip_and_shared_leg_note(live, capsys, monkeypatch):
@@ -571,7 +598,7 @@ def test_ludicrous_slip_and_shared_leg_note(live, capsys, monkeypatch):
     header = posts[0]["embeds"][0]["description"]
     # SAFE COMBO, BOLD, CRAZY and LUDICROUS all lean on the same two real legs.
     assert "🔗 **Denver Nuggets to win** is in 4 of the 4 slips. If it misses, they all miss" in header
-    assert header.count("🔗") == 2 and "LUDICROUS" not in header.split("🔗")[0]  # warned slips aren't paper-traded
+    assert header.count("🔗") == 2 and "Tracked apart as below the bar: BOLD, CRAZY, LUDICROUS." in header
     assert "Same leg in 4 of 4 slips" in capsys.readouterr().out
 
     # By default it needs 8 games, so on the 3-game sample slate it sits out.

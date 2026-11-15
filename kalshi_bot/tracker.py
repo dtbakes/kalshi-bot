@@ -37,11 +37,13 @@ SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", 
                  # "safe" for the daily SAFE picks, "lag" for lag alerts (blank in older rows = safe).
                  "tier", "settled_at"]
 SPORTS_TIERS = ("safe", "lag")
-BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl", "settled_at"]
+BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl", "settled_at",
+               "warned"]  # "1" for a slip posted below the bar: scored on its own line, not with its tier
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
-SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous")
+WARNED_TIER = "below the bar"  # every slip posted with a warning, pooled, kept out of the main record
+SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous", WARNED_TIER)
 DAILY_TIERS = ("best 2", "sharp", "bold", "crazy", "ludicrous")  # fun slips: one of each per day is plenty
 STALE_AFTER = timedelta(days=10)  # no result this long after the game: treat it as void
 LATER_LOOK = timedelta(minutes=30)  # a re-check sooner than this says nothing about line movement
@@ -85,8 +87,14 @@ def _scored(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["result"] in ("won", "lost")]
 
 
-def _tier(row: dict) -> str:
+def _raw_tier(row: dict) -> str:
     return row.get("tier") or "bold"
+
+
+def _tier(row: dict) -> str:
+    """The scoreboard line a slip counts toward: its own tier, or the pooled below-the-bar
+    line when it was posted with a warning."""
+    return WARNED_TIER if row.get("warned") else _raw_tier(row)
 
 
 def sports_tier(row: dict) -> str:
@@ -196,33 +204,37 @@ def open_trades(out_dir: Path) -> dict:
     for r in _read(out_dir / "bold_slips.csv"):
         if not r["result"]:
             slips[_tier(r)] = slips.get(_tier(r), 0) + 1
-            at_risk += _num(r.get("stake"), 0.0)
+            if not r.get("warned"):  # warned slips are tracked for curiosity, not counted as money at risk
+                at_risk += _num(r.get("stake"), 0.0)
     return {"safe": safe, "slips": slips, "at_risk": round(at_risk, 2)}
 
 
 def record_bold_slip(slip, stake: float, out_dir: Path, tier: str = "bold",
-                     now: datetime | None = None) -> bool:
+                     now: datetime | None = None, warned: bool = False) -> bool:
     """Log a slip (kalshi_bot.sports.Slip). `tier` is one of SLIP_TIERS. Not logged when the
     same legs are already open in that tier, or (SHARP, BOLD, CRAZY) when one of that tier
     was already logged today: the legs shuffle a little from run to run, and several near-identical
     slips a day would be one bet counted over and over on the scoreboard.
-    Legs are stored as TICKER:SIDE;TICKER:SIDE. P/L assumes the legs-multiplied price."""
+    Legs are stored as TICKER:SIDE;TICKER:SIDE. P/L assumes the legs-multiplied price.
+    `warned` marks a slip posted below the bar: it keeps its tier name but is scored on the
+    pooled WARNED_TIER line and left out of the overall P/L and money at risk."""
     now = now or datetime.now(timezone.utc)
     path = out_dir / "bold_slips.csv"
     rows = _read(path)
     legs = ";".join(f"{e.sm.market.ticker}:{e.side}" for e in slip.legs)
-    if any(r["legs"] == legs and _tier(r) == tier and not r["result"] for r in rows):
+    if any(r["legs"] == legs and _raw_tier(r) == tier and not r["result"] for r in rows):
         return False
     if tier in DAILY_TIERS:
         today = now.astimezone().date()
         for r in rows:
             logged = _when(r.get("logged_at"))
-            if _tier(r) == tier and logged and logged.astimezone().date() == today:
+            if _raw_tier(r) == tier and logged and logged.astimezone().date() == today:
                 return False
     rows.append({
         "logged_at": now.isoformat(timespec="seconds"), "tier": tier, "legs": legs,
         "bets": " + ".join(e.bet for e in slip.legs), "fair_prob": round(slip.win_prob, 4),
         "price": round(slip.price, 4), "stake": stake, "result": "", "pnl": "",
+        "warned": "1" if warned else "",
     })
     _write(path, BOLD_FIELDS, rows)
     return True
@@ -285,7 +297,8 @@ def _settle_slips(rows: list[dict], results: dict[str, str | None],
         r["settled_at"] = now.isoformat(timespec="seconds")
         settled += 1
         if newly is not None:
-            newly.append({"label": _tier(r).upper(), "text": r["bets"], "won": r["result"] == "won",
+            label = _raw_tier(r).upper() + (" ⚠️" if r.get("warned") else "")
+            newly.append({"label": label, "text": r["bets"], "won": r["result"] == "won",
                           "void": r["result"] == "void", "pnl": float(r["pnl"])})
     return settled
 
@@ -450,8 +463,9 @@ def summary(out_dir: Path) -> dict:
                          "wins": sum(r["result"] == "won" for r in done),
                          "pnl": sum(float(r["pnl"]) for r in closed),
                          "expected_wins": sum(float(r["fair_prob"]) for r in done)}
-            total_pnl += out[tier]["pnl"]
-            at_risk += sum(_num(r.get("stake"), 0.0) for r in rows if not r["result"])
+            if tier != WARNED_TIER:  # kept apart: it doesn't move the overall record
+                total_pnl += out[tier]["pnl"]
+                at_risk += sum(_num(r.get("stake"), 0.0) for r in rows if not r["result"])
     if any(t in out for t in (*SPORTS_TIERS, *SLIP_TIERS)):
         out["overall"] = {"pnl": round(total_pnl, 2), "at_risk": round(at_risk, 2)}
     return out
@@ -521,7 +535,8 @@ def scoreboard(out_dir: Path) -> str:
         t = totals.get(tier)
         if not t:
             continue
-        lines += ["", f"{tier.upper()} slips: {t['logged']} logged, {t['settled']} settled"
+        apart = " (warned slips, not in the overall P/L)" if tier == WARNED_TIER else ""
+        lines += ["", f"{tier.upper()} slips{apart}: {t['logged']} logged, {t['settled']} settled"
                       + (f", {t['void']} void" if t["void"] else "")]
         if t["settled"]:
             lines.append(f"  Hit {t['wins']} of {t['settled']}; fair odds expected {t['expected_wins']:.1f} hits. "
