@@ -497,6 +497,11 @@ class Slip:
     slips use the best-value side from each game, priced at or near the sportsbooks' fair
     price; stacking legs multiplies the risk, so those are long shots, not edge bets."""
     legs: list[Edge]
+    filler: frozenset = frozenset()  # tickers of legs that only fill the slip (see `fill_slip`)
+
+    @property
+    def real_legs(self) -> int:
+        return sum(e.sm.market.ticker not in self.filler for e in self.legs)
 
     @property
     def win_prob(self) -> float:
@@ -530,7 +535,9 @@ class Slip:
 BoldSlip = Slip  # older name
 
 
-SLIP_MIN_EDGE = 0.01  # SHARP/BOLD/CRAZY legs must beat fair by this much (after fee and nudge penalty)
+SLIP_MIN_EDGE = 0.005  # a "real" slip leg beats fair by this much (after fee and nudge penalty)
+SLIP_FILLER_EDGE = 0.0  # a filler leg is at least fair: it tops a fun slip up, and is never negative
+SLIP_MIN_REAL = 2  # a fun slip needs this many real legs before filler may complete it
 
 
 def slip_legs(edges: list[Edge], *, limit: int, min_edge: float = -0.02,
@@ -569,6 +576,29 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
                        max_prob=max_prob, exact_only=exact_only)
     need = min_legs if min_legs is not None else min(legs, 3)
     return Slip(chosen) if len(chosen) >= need else None
+
+
+def fill_slip(edges: list[Edge], *, legs: int, need: int | None = None,
+              min_edge: float = SLIP_MIN_EDGE, filler_edge: float = SLIP_FILLER_EDGE,
+              min_real: int = SLIP_MIN_REAL, exact_only: bool = False) -> tuple[Slip | None, list[Edge]]:
+    """A SHARP, BOLD or CRAZY slip: real legs first (score >= `min_edge`), topped up to
+    `legs` with filler legs (score >= `filler_edge`, so at least fair) and marked as such.
+    Needs `need` legs in all (default: `legs`) and `min_real` real ones. Returns
+    (slip or None, the real legs found), so a slip that sits out can say what it had."""
+    floor = min(min_edge, filler_edge)
+    chosen = slip_legs(edges, limit=legs, min_edge=floor, exact_only=exact_only)  # best first
+    real = [e for e in chosen if e.score >= min_edge]
+    need = legs if need is None else need
+    if len(chosen) < need or len(real) < min(min_real, need):
+        return None, real
+    return Slip(chosen, frozenset(e.sm.market.ticker for e in chosen if e.score < min_edge)), real
+
+
+def build_best2(edges: list[Edge], *, min_edge: float = SLIP_MIN_EDGE) -> Slip | None:
+    """BEST 2: the two strongest real legs from different games, whenever there are two.
+    Small enough to post on days the bigger slips can't fill up without filler."""
+    chosen = slip_legs(edges, limit=2, min_edge=min_edge)
+    return Slip(chosen) if len(chosen) == 2 else None
 
 
 def build_safe_combo(picks: list[SportsPick], *, max_legs: int = 3) -> Slip | None:

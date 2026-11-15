@@ -96,8 +96,17 @@ def parse_args() -> argparse.Namespace:
                    help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
     s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
     s.add_argument("--slip-min-edge", type=float, default=sports.SLIP_MIN_EDGE,
-                   help="every SHARP/BOLD/CRAZY leg must beat fair by this much after fees, in dollars; nudged lines "
-                        "need 1.5 cents more per point (default 0.01 = 1 cent). A slip without enough legs sits out")
+                   help="a real slip leg beats fair by this much after fees, in dollars; nudged lines need "
+                        "1.5 cents more per point (default 0.005 = half a cent)")
+    s.add_argument("--slip-filler-edge", type=float, default=sports.SLIP_FILLER_EDGE,
+                   help="filler legs that top up SHARP/BOLD/CRAZY must be at least this good (default 0 = at "
+                        "least fair, never negative)")
+    s.add_argument("--no-filler", action="store_true",
+                   help="no filler legs: SHARP/BOLD/CRAZY sit out unless every leg is a real one")
+    s.add_argument("--slip-min-real", type=int, default=sports.SLIP_MIN_REAL,
+                   help="real legs a SHARP/BOLD/CRAZY slip needs before filler may complete it (default 2)")
+    s.add_argument("--best2-stake", type=float, default=5.0,
+                   help="fun-money dollars for the BEST 2 mini slip; 0 to hide it (default 5)")
     s.add_argument("--discord", action="store_true",
                    help="post to Discord even with --sample (normal runs post whenever DISCORD_WEBHOOK_URL is set)")
     s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
@@ -201,8 +210,9 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
     lines = [f"{title}  ·  {len(slip.legs)} legs from different games"]
     for e in slip.legs:
         nudged = f", line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""
+        filler = ", FILLER" if e.sm.market.ticker in slip.filler else ""
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
-                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged})")
+                     f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged}{filler})")
     if slip.first_start:
         lines.append(f"   First game starts {_local(slip.first_start)}.")
     lines += [
@@ -355,18 +365,27 @@ def run_sports(args: argparse.Namespace) -> int:
                                    f"the edge is gone; skip it. Stake ${sizing.cost:.2f} ({args.kelly:g}x Kelly, "
                                    f"capped at {args.min_stake_pct:g}%)."))
             slips.append(("safe combo", combo, sizing.cost))
-    # SHARP, BOLD and CRAZY: every leg must beat fair by --slip-min-edge (1 cent), and a slip
-    # that can't fill its legs sits out instead of being padded with coin flips.
+    # SHARP, BOLD and CRAZY: real legs beat fair by --slip-min-edge; filler legs (at least
+    # fair, tagged) may top a slip up once it has --slip-min-real real ones. Otherwise it sits out.
+    filler_edge = args.slip_min_edge if args.no_filler else args.slip_filler_edge
+    best2 = sports.build_best2(edges, min_edge=args.slip_min_edge) if args.best2_stake > 0 else None
+    if best2 and combo and ({e.sm.market.ticker for e in best2.legs} == {e.sm.market.ticker for e in combo.legs}):
+        best2 = None  # the SAFE COMBO already is these two legs
+    if best2:
+        print("\n" + fmt_slip("BEST 2  ·  the two strongest legs today", best2, args.best2_stake,
+                               f"the small edge is gone. Fun money only (${args.best2_stake:.2f})."))
+        slips.append(("best 2", best2, args.best2_stake))
     skipped: list[tuple[str, list, int]] = []
 
     def fun_slip(tier: str, legs: int, need: int, exact_only: bool = False) -> sports.Slip | None:
         if legs <= 0:
             return None
-        chosen = sports.slip_legs(edges, limit=legs, min_edge=args.slip_min_edge, exact_only=exact_only)
-        if len(chosen) >= need:
-            return sports.Slip(chosen)
-        skipped.append((tier, chosen, need))
-        return None
+        slip, real = sports.fill_slip(edges, legs=legs, need=need, min_edge=args.slip_min_edge,
+                                      filler_edge=filler_edge, min_real=args.slip_min_real,
+                                      exact_only=exact_only)
+        if not slip:
+            skipped.append((tier, real, need))
+        return slip
 
     bold = fun_slip("bold", args.bold_legs, args.bold_legs)
     sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
@@ -386,8 +405,9 @@ def run_sports(args: argparse.Namespace) -> int:
                                f"you're paying extra for the fun. Lottery-ticket money only (${args.crazy_stake:.2f})."))
         slips.append(("crazy", crazy, args.crazy_stake))
     for tier, chosen, need in (skipped if compared else []):
-        print(f"\n{tier.upper()}: sitting out. Needs {need} legs that beat fair by "
-              f"{args.slip_min_edge * 100:.1f} cents or more; found {len(chosen)}.")
+        print(f"\n{tier.upper()}: sitting out. Needs {need} legs at fair or better, at least "
+              f"{min(args.slip_min_real, need)} of them beating fair by {args.slip_min_edge * 100:.1f} cents; "
+              f"found {len(chosen)} that beat it.")
 
     near, seen = [], set()
     for e in edges:
@@ -456,6 +476,7 @@ def run_sports(args: argparse.Namespace) -> int:
         _post(discord.build_message(
             picks=picks, slips=slips, bankroll=args.bankroll, compared=compared, min_edge=args.min_edge,
             skipped=skipped if compared else [], slip_min_edge=args.slip_min_edge,
+            slip_min_real=args.slip_min_real,
             sample=args.sample, settled=settled_now, summary=summary, note=paper_note, name=bot_name(),
             open_trades=still_open, problems=problems, credits=credits,
             mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
