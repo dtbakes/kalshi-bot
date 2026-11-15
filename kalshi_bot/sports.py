@@ -195,6 +195,8 @@ class Edge:
     side: str  # YES or NO
     price: float
     win_prob: float
+    injury: str = ""  # injury label from ESPN's report (see kalshi_bot.injuries), "" if none
+    injury_risk: bool = False  # that label touches the team this bet needs
 
     @property
     def edge(self) -> float:
@@ -374,7 +376,8 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
 
     Stake caps: `max_pct` of bankroll (2% = $30 on $1,500) when the fair price is solid
     (3+ sportsbooks at Kalshi's exact line that agree with each other, the order book was
-    checked, and the edge isn't suspiciously large). Otherwise `min_pct` (1% = $15). The
+    checked, the edge isn't suspiciously large, and there's no injury news on the team the
+    bet needs). Otherwise `min_pct` (1% = $15). The
     total on any one game is capped at `game_cap_pct` (default: the same as max_pct), since
     a team's winner and spread markets move together.
     Sides with a fair chance outside `min_prob`..`max_prob` are skipped: the fair price is
@@ -444,7 +447,7 @@ def choose_picks(edges: list[Edge], *, bankroll: float, kelly_mult: float = 0.25
                     stats["edge disappeared at the live order-book price"] += 1
                     continue
         solid = (e.fair.books >= 3 and e.fair.max_shift == 0 and available is not None
-                 and e.fair.book_range <= BOOKS_AGREE and not e.suspect)
+                 and e.fair.book_range <= BOOKS_AGREE and not e.suspect and not e.injury_risk)
         cap = bankroll * (max_pct if solid else min_pct)
         sizing = size_bet(e.win_prob, e.price, bankroll=bankroll, kelly_mult=kelly_mult,
                           max_stake=cap, available=available, game_room=room, open_room=open_room)

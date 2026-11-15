@@ -27,7 +27,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from kalshi_bot import discord, kalshi, lag, news, odds, sports, state, tracker
+from kalshi_bot import discord, injuries, kalshi, lag, news, odds, sports, state, tracker
 from kalshi_bot.picks import Combo, Pick, build_combos, rank_singles
 from kalshi_bot.sizing import size_bet
 
@@ -119,6 +119,8 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--discord", action="store_true",
                    help="post to Discord even with --sample (normal runs post whenever DISCORD_WEBHOOK_URL is set)")
     s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
+    s.add_argument("--no-injuries", action="store_true",
+                   help="skip the ESPN injury check (it's free; this only saves a few seconds)")
     s.add_argument("--odds-cache-minutes", type=float, default=10,
                    help="reuse sportsbook odds fetched within this many minutes, at no credit cost (default 10)")
     s.add_argument("--min-prob", type=float, default=0.15,
@@ -192,7 +194,7 @@ def _local(dt) -> str:
 def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: float) -> str:
     e, s = pick.edge, pick.sizing
     m = e.sm.market
-    fair_src = f"median of {e.fair.books} sportsbooks, " + (
+    fair_src = f"{e.fair.source}, " + (
         "exact line" if e.fair.max_shift == 0 else
         f"books have {e.book_lines}, moved up to {e.fair.max_shift:g} pt to Kalshi's line")
     book = "order book checked" if pick.liquidity_known else "order book not checked; confirm the price"
@@ -206,6 +208,7 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
         f"   Kalshi: BUY {e.kalshi_order} @ ${e.price:.2f}  ({book}; {limit})",
         f"   Fair:   {e.win_prob:.1%} ({fair_src})",
         f"   Edge:   ${e.edge:+.3f} per contract after Kalshi's fee{warning}",
+        *[f"   Injury: {line.removeprefix('🩹 ')}" for line in e.injury.splitlines()],
         f"   Stake:  {s.contracts} contracts = ${s.contracts * s.price:.2f} + ${s.fee:.2f} fee = ${s.cost:.2f} "
         f"({s.cost / bankroll:.1%} of bankroll; set by {s.limited_by}, cap ${pick.max_stake:.0f})",
         f"   Payoff: win +${s.profit_if_win:.2f}  |  lose -${s.cost:.2f}  |  "
@@ -226,6 +229,7 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
                      f"(Kalshi: {e.kalshi_order} @ ${e.price:.2f}, fair {e.win_prob:.0%}, "
                      f"edge {e.edge:+.3f}{nudged}{filler})")
+        lines += [f"       {line}" for line in e.injury.splitlines()]
     if slip.first_start:
         lines.append(f"   First game starts {_local(slip.first_start)}.")
     lines += [
@@ -236,6 +240,33 @@ def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
         f"   {note}",
     ]
     return "\n".join(lines)
+
+
+def check_injuries(edges: list, leagues: list, *, sample: bool = False,
+                   problems: list[str] | None = None) -> None:
+    """Label edges with ESPN injury news (kalshi_bot.injuries). Free: no Odds API credits.
+    If ESPN can't be reached for the NBA or NFL, say so in `problems` so the Discord post
+    doesn't look like nobody is hurt. College reports are patchy, so a miss there is quiet."""
+    wanted = {e.sm.league.key for e in edges}
+    reports: dict = {}
+    if sample:
+        data = json.loads((ROOT / "sample_data" / "sports.json").read_text()).get("injuries", {})
+        reports = {k: injuries.parse(v, k) for k, v in data.items() if k in wanted}
+    else:
+        for league in leagues:
+            if league.key not in wanted:
+                continue
+            try:
+                reports[league.key] = injuries.fetch(league.key, cache_dir=OUTPUT / "injury_cache")
+            except injuries.InjuryError as e:
+                print(f"  {league.name} injury report: {e}")
+                if league.key in ("nba", "nfl") and problems is not None:
+                    problems.append(f"The {league.name} injury report didn't load ({e}), so picks "
+                                    f"have no injury labels this run. Check injuries yourself.")
+    labeled = injuries.annotate(edges, reports)
+    if reports:
+        print(f"  Injury check: {', '.join(sorted(k.upper() for k in reports))} reports read, "
+              f"{labeled} Kalshi sides have injury news.")
 
 
 def _remember_credits(seen: int | None) -> int | None:
@@ -285,6 +316,7 @@ def run_sports(args: argparse.Namespace) -> int:
                   "Or try: python main.py --sports --sample")
             return 1
         regions = os.getenv("ODDS_REGIONS", "us")
+        bookmakers = odds.bookmakers_setting(os.getenv("ODDS_BOOKMAKERS"))
         raw_markets, games_by_league = [], {}
         seen_credits = None
         for league in leagues:
@@ -305,7 +337,7 @@ def run_sports(args: argparse.Namespace) -> int:
                 continue
             try:
                 games, remaining = odds.fetch_odds(league.odds_sport, api_key, regions=regions,
-                                                   cache_dir=OUTPUT / "odds_cache",
+                                                   bookmakers=bookmakers, cache_dir=OUTPUT / "odds_cache",
                                                    cache_minutes=args.odds_cache_minutes)
             except odds.OddsAPIError as e:
                 print(f"  {league.name}: {e}")
@@ -346,6 +378,8 @@ def run_sports(args: argparse.Namespace) -> int:
     edges = sports.find_edges(markets, games_by_league, leagues, min_books=args.min_books,
                               max_days=args.days, stats=stats, unmatched=unmatched)
     compared = len({id(e.sm) for e in edges})
+    if edges and not args.no_injuries:
+        check_injuries(edges, leagues, sample=args.sample, problems=problems)
     picks = sports.choose_picks(
         edges, bankroll=args.bankroll, kelly_mult=args.kelly, max_pct=args.max_stake_pct / 100,
         min_pct=args.min_stake_pct / 100, min_edge=args.min_edge, max_picks=args.max_picks,
@@ -572,7 +606,8 @@ def run_lag(args: argparse.Namespace) -> int:
         print("ODDS_API_KEY isn't set, so there's nothing to compare. See README, \"Sports mode setup\".")
         return 1
     regions = os.getenv("ODDS_REGIONS", "us")
-    cost = odds.credits_for(",".join(bet_types), regions)
+    bookmakers = odds.bookmakers_setting(os.getenv("ODDS_BOOKMAKERS"))
+    cost = odds.credits_for(",".join(bet_types), regions, bookmakers)
     horizon = now + timedelta(hours=args.lag_hours)
     try:
         reset_day = int(os.getenv("ODDS_RESET_DAY", "1") or 1)
@@ -609,6 +644,7 @@ def run_lag(args: argparse.Namespace) -> int:
                 continue
         try:
             games, remaining = odds.fetch_odds(league.odds_sport, api_key, regions=regions,
+                                               bookmakers=bookmakers,
                                                cache_dir=OUTPUT / "odds_cache", cache_minutes=1,
                                                markets=",".join(bet_types))
         except odds.OddsAPIError as e:
@@ -639,6 +675,8 @@ def run_lag(args: argparse.Namespace) -> int:
     lag.save_snapshots(OUTPUT, edges)
     tracker.record_marks(edges, OUTPUT)
     by_side = {(g.edge.sm.market.ticker, g.edge.side): g for g in lags}
+    if lags and not getattr(args, "no_injuries", False):
+        check_injuries([g.edge for g in lags], leagues)
     stats: Counter = Counter()
     picks = sports.choose_picks(
         [g.edge for g in lags], bankroll=args.bankroll, kelly_mult=args.kelly,

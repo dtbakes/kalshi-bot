@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import discord, kalshi, odds, state, tracker
+from . import discord, injuries, kalshi, odds, state, tracker
 
 OK, WARN, BAD = "ok", "warn", "bad"
 ICONS = {OK: "✅", WARN: "⚠️", BAD: "❌"}
@@ -126,6 +126,12 @@ def run(root: Path, out_dir: Path, env: dict | None = None) -> list[tuple[str, s
                 add(WARN if left < RUN_COST * 5 else OK,
                     f"Sportsbook odds: the key works, {left} credits left this month "
                     f"(a full run uses up to {RUN_COST}, so about {left // RUN_COST} runs).")
+
+    try:
+        report = injuries.fetch("nba", timeout=15)
+        add(OK, f"Injury check (ESPN, free): answers, {len(report)} NBA teams have someone listed.")
+    except injuries.InjuryError as e:
+        add(WARN, f"Injury check (ESPN, free): {e}. Picks will say so and carry no injury labels.")
 
     webhook = (env.get("DISCORD_WEBHOOK_URL") or "").strip()
     if not webhook:
