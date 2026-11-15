@@ -16,7 +16,7 @@ logged_at,ticker,market,category,resolves_at,market_prob_yes,bot_prob_yes,confid
 2026-11-12T04:47:26+00:00,KXWTAMATCH-26NOV12KOSGAU-GAU,Kostyuk vs Gauff: Coco Gauff,Sports,2026-11-12T23:00:00+00:00,0.725,0.72,medium,yes
 2026-11-12T04:47:26+00:00,KXATPMATCH-26NOV12TIRSHE-TIR,Tirante vs Shevchenko: Thiago Agustin Tirante,Sports,2026-11-12T17:00:00+00:00,0.465,0.46,low,yes
 2026-11-12T04:47:26+00:00,KXWTAMATCH-26NOV12PEGNOS-NOS,Pegula vs Noskova: Linda Noskova,Sports,2026-11-13T00:10:00+00:00,0.535,0.52,low,no
-2026-11-12T04:47:26+00:00,KXLPGATOUR-THEADBGAP26-NELKOR,The ANNIKA driven by Gainbridge at Pelican Winner: Nelly Korda,Sports,2026-11-15T00:00:00+00:00,0.145,0.15,low,
+2026-11-12T04:47:26+00:00,KXLPGATOUR-THEADBGAP26-NELKOR,The ANNIKA driven by Gainbridge at Pelican Winner: Nelly Korda,Sports,2026-11-15T00:00:00+00:00,0.145,0.15,low,no
 2026-11-12T04:47:26+00:00,KXBOXING-26NOV12BUTLERBAZINY-BAZINY,Steven Butler vs Erik Bazinyan: Erik Bazinyan,Sports,2026-11-13T05:20:00+00:00,0.455,0.46,low,yes
 2026-11-12T04:47:26+00:00,KXITFWMATCH-26NOV12LOBKON-KON,Lobo Assumpcao Euzebio vs Konishi Camargo Silva: Julia Konishi Camargo Silva,Sports,2026-11-12T20:00:00+00:00,0.75,0.74,low,yes
 2026-11-12T04:47:26+00:00,KXBOXING-26NOV14MOLLOYSUPPAN-MOLLOY,Kieran Molloy vs Steve Suppan: Kieran Molloy,Sports,2026-11-14T23:00:00+00:00,0.835,0.84,low,yes
