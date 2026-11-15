@@ -417,7 +417,8 @@ def _titles(posts):
 def test_scheduled_style_runs_end_to_end(live, tmp_path, capsys, monkeypatch):
     main, posts, results, raw = live
     # The sample slate is small, so let BOLD run on 3 near-fair legs as it did before the leg floor.
-    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--slip-min-edge", "-0.02"])
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--slip-min-edge", "-0.02",
+                                      "--best2-stake", "0"])
 
     assert main.main() == 0
     assert posts[0]["content"] == "🟢 2 new SAFE picks · 2 slips" and posts[0]["username"] == "Choppa"
@@ -490,14 +491,42 @@ def test_odds_feed_trouble_shows_up_in_the_post(live, monkeypatch):
 
 
 def test_default_run_skips_slips_without_enough_good_legs(live, capsys):
-    """With the 1 cent leg floor the small sample slate can't fill a 4-leg slip: BOLD, SHARP
-    and CRAZY sit out, say so in Discord, and nothing weak is paper-traded."""
+    """The small sample slate has 2 real legs and nothing else at fair or better, so BOLD,
+    SHARP and CRAZY can't fill up: they sit out, say so in Discord, and aren't paper-traded."""
     main, posts, results, raw = live
     assert main.main() == 0
-    assert posts[0]["content"] == "🟢 2 new SAFE picks · 1 slip"  # the SAFE COMBO only
+    assert posts[0]["content"] == "🟢 2 new SAFE picks · 1 slip"  # the SAFE COMBO; BEST 2 would repeat it
     card = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")
     text = card["description"]
-    assert "+1.0¢" in text and "**BOLD** · found 2 of 4 legs" in text and "**CRAZY** · found 2 of 6 legs" in text
-    assert "Legs that did qualify:" in text and "Kansas City Chiefs" not in text  # the -1.2¢ leg is out
+    assert "+0.5¢" in text and "**BOLD** · 2 real legs, needs 4 legs in all" in text
+    assert "**SHARP** · 1 real leg, needs 4" in text and "**CRAZY** · 2 real legs, needs 6" in text
+    assert "Real legs found:" in text and "Kansas City Chiefs" not in text  # the -1.2¢ leg is out
     assert "Paper-traded this run: 2 SAFE picks, SAFE COMBO." in posts[0]["embeds"][0]["description"]
     assert "BOLD: sitting out. Needs 4 legs" in capsys.readouterr().out
+
+
+def test_filler_tops_up_a_slip_and_best2_posts_alone(live, monkeypatch):
+    """With filler allowed down to -2 cents, 3-leg BOLD fills with one tagged filler leg.
+    On the second run the SAFE picks are already held, so there's no SAFE COMBO and the
+    BEST 2 mini slip shows up with the same two real legs."""
+    main, posts, results, raw = live
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--slip-filler-edge", "-0.02"])
+    assert main.main() == 0
+    bold = next(e for p in posts for e in p["embeds"] if e["title"] == "🟠 BOLD · 3 legs")["description"]
+    assert "**2 of 3 legs have a real edge.**" in bold
+    assert bold.count("⚪ filler\n") == 1 and "**Kansas City Chiefs to win** · ⚪ filler" in bold
+    assert "✌️ BEST 2 · 2 legs" not in _titles(posts)
+
+    posts.clear()
+    assert main.main() == 0
+    assert "✌️ BEST 2 · 2 legs" in _titles(posts)
+    best = next(e for p in posts for e in p["embeds"] if e["title"] == "✌️ BEST 2 · 2 legs")["description"]
+    assert "filler" not in best and "Denver Nuggets to win" in best and "Under 221.5" in best
+    assert "BEST 2" in posts[0]["embeds"][0]["description"]  # paper-traded
+
+    # --no-filler: BOLD sits out again.
+    posts.clear()
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--slip-filler-edge", "-0.02",
+                                      "--no-filler"])
+    assert main.main() == 0
+    assert "🟠 BOLD · 3 legs" not in _titles(posts) and "⏸️ Slips sitting out" in _titles(posts)

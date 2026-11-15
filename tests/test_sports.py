@@ -488,3 +488,17 @@ def test_slip_legs_floor_drops_weak_and_negative_legs(sample):
     nudged = next(e for e in tight if e.fair.max_shift)
     assert nudged.edge - sports.NUDGE_PENALTY * nudged.fair.max_shift >= 0.01
     assert sports.slip_legs(edges, limit=4, min_edge=nudged.edge) != tight
+
+
+def test_fill_slip_needs_real_legs_and_marks_filler(sample):
+    markets, games, _ = sample
+    edges = sports.find_edges(markets, games, [NBA, NFL])
+    slip, real = sports.fill_slip(edges, legs=3)  # default filler floor is 0: the -1.2 cent leg can't fill
+    assert slip is None and len(real) == 2
+    slip, real = sports.fill_slip(edges, legs=3, filler_edge=-0.02)
+    assert slip and len(slip.legs) == 3 and slip.real_legs == 2 and len(slip.filler) == 1
+    assert [e.sm.market.ticker in slip.filler for e in slip.legs] == [False, False, True]  # real legs first
+    assert sports.fill_slip(edges, legs=3, filler_edge=-0.02, min_real=3)[0] is None
+    best = sports.build_best2(edges)
+    assert best and [e.sm.market.ticker for e in best.legs] == [e.sm.market.ticker for e in real]
+    assert sports.build_best2(edges, min_edge=0.03) is None  # only one leg that strong
