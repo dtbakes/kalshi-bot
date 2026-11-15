@@ -1,6 +1,1 @@
-Lag check 2026-11-14 18:44: games starting in the next 3 hours, h2h (1 credit per league).
-  NBA: no games starting soon on Kalshi (no credits used)
-  NFL: no games starting soon on Kalshi (no credits used)
-  NCAA basketball: skipped. today's share of the spare credits (about 7) is used up; lag checks resume tomorrow. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
-  NCAA football: skipped. today's share of the spare credits (about 7) is used up; lag checks resume tomorrow. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
-Nothing to compare this time.
+Lag check skipped: the last one was 1 minutes ago (checks at most every 30 minutes; LAG_EVERY_MINUTES).
