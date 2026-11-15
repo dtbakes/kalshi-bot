@@ -556,3 +556,28 @@ def test_slip_below_the_bar_is_shown_with_a_warning_and_not_logged(live, capsys,
     assert not any(t.startswith("🟠 BOLD") for t in titles) and "⏸️ Slips sitting out" in titles
     sitting = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")["description"]
     assert "+0.5¢" in sitting and "**BOLD** · 2 real legs, needs 3 legs in all" in sitting
+
+
+def test_ludicrous_slip_and_shared_leg_note(live, capsys, monkeypatch):
+    """LUDICROUS is one more fun slip (10 legs by default; 3 here to fit the sample slate),
+    with the same below-the-bar treatment. The header says when one leg carries several slips."""
+    main, posts, results, raw = live
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--crazy-legs", "3",
+                                      "--ludicrous-legs", "3"])
+    assert main.main() == 0
+    card = next(e for p in posts for e in p["embeds"] if e["title"] == "🚀 LUDICROUS · 3 legs · ⚠️ below the bar")
+    assert "⚠️ **Below the bar today:**" in card["description"] and "because why not" in card["description"]
+    assert "The legs multiplied at Kalshi's prices would pay" in card["description"]
+    header = posts[0]["embeds"][0]["description"]
+    # SAFE COMBO, BOLD, CRAZY and LUDICROUS all lean on the same two real legs.
+    assert "🔗 **Denver Nuggets to win** is in 4 of the 4 slips. If it misses, they all miss" in header
+    assert header.count("🔗") == 2 and "LUDICROUS" not in header.split("🔗")[0]  # warned slips aren't paper-traded
+    assert "Same leg in 4 of 4 slips" in capsys.readouterr().out
+
+    # By default it needs 8 games, so on the 3-game sample slate it sits out.
+    posts.clear()
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports"])
+    assert main.main() == 0
+    sitting = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")["description"]
+    assert "**LUDICROUS** · 2 real legs, needs 8 legs in all" in sitting
+    assert "🔗" not in posts[0]["embeds"][0]["description"]

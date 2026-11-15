@@ -14,13 +14,13 @@ from datetime import datetime, timezone
 
 import requests
 
-from .sports import Edge, Slip, SportsPick
+from .sports import Edge, Slip, SportsPick, shared_legs
 
 BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
 COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C,
-          "best 2": 0x16A085, "bold": 0xE67E22, "crazy": 0x9B59B6, "sharp": 0x3498DB, "none": 0x95A5A6, "open": 0x607D8B,
+          "best 2": 0x16A085, "bold": 0xE67E22, "crazy": 0x9B59B6, "ludicrous": 0xE91E63, "sharp": 0x3498DB, "none": 0x95A5A6, "open": 0x607D8B,
           "problem": 0xE74C3C, "lag": 0xF1C40F}
-SLIP_ICONS = {"safe combo": "🔷", "best 2": "✌️", "sharp": "🔵", "bold": "🟠", "crazy": "🟣"}
+SLIP_ICONS = {"safe combo": "🔷", "best 2": "✌️", "sharp": "🔵", "bold": "🟠", "crazy": "🟣", "ludicrous": "🚀"}
 _MAX_EMBEDS = 10  # Discord's limit per post
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
 _MAX_TOTAL = 5500  # ...and 6000 characters of card text per post; leave some headroom
@@ -172,6 +172,7 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
         "best 2": "The two strongest legs today, from different games. Small edges, so still fun money.",
         "bold": "Just for fun, a long shot. No leg is priced worse than fair.",
         "crazy": "No leg is worse than fair, but it almost never hits. Lottery-ticket money.",
+        "ludicrous": "Ten legs, because why not. No leg is worse than fair, and it still basically never hits.",
     }[tier]
     if slip.below_bar:
         n, real = len(slip.legs), slip.real_legs
@@ -181,7 +182,8 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
         if slip.weak:
             why.append(f"{_plural(len(slip.weak), '🔻 weak leg')} priced worse than fair")
         blurb = {"sharp": "Exact-line legs only, no line nudging.", "bold": "Just for fun, a long shot.",
-                 "crazy": "It almost never hits. Lottery-ticket money."}.get(tier, blurb)
+                 "crazy": "It almost never hits. Lottery-ticket money.",
+                 "ludicrous": "Ten legs, because why not. It basically never hits. Pocket change only."}.get(tier, blurb)
         blurb = (f"⚠️ **Below the bar today:** {', '.join(why)}. Choppa wouldn't take this one. It's shown "
                  f"for fun only and isn't paper-traded.\n{blurb}")
     elif slip.filler:
@@ -192,6 +194,7 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
         "",
         f"Hits **{slip.win_prob:.1%}** (about 1 in {slip.fair_payout:.0f})",
         f"Fair payout **{slip.fair_payout:.1f}x** · ${stake:.2f} should return about ${stake * slip.fair_payout:.2f}",
+        f"The legs multiplied at Kalshi's prices would pay {1 / slip.price:.1f}x.",
         f"Compare with Kalshi's combo quote: below {slip.fair_payout:.1f}x means you're paying extra.",
     ] + ([f"First game starts <t:{int(first.timestamp())}:R>"] if first else [])
     title = f"{SLIP_ICONS[tier]} {tier.upper()} · {len(slip.legs)} legs" + (" · ⚠️ below the bar" if slip.below_bar else "")
@@ -420,6 +423,8 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
     settled, problems = settled or [], problems or []
     extra = ([f"📝 {note}"] if note else []) + (
         [f"🎟️ {credits} sportsbook-odds credits left this month"] if credits is not None else [])
+    extra += [f"🔗 **{e.bet.split(' (')[0]}** is in {count} of the {len(slips)} slips. If it misses, they all miss, "
+              "so they aren't separate bets." for e, count in shared_legs([slip for _, slip, _ in slips])[:2]]
     header = {
         "title": f"🏀🏈 {name}'s picks" + ("  (SAMPLE DATA, prices made up)" if sample else ""),
         "color": COLORS["header"],
