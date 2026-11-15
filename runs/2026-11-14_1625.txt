@@ -1,0 +1,53 @@
+  NBA: 384 open Kalshi markets, 27 games in the next 3 days
+  NBA: 4 games with sportsbook odds (394 credits left this month)
+  NFL: 674 open Kalshi markets, 13 games in the next 3 days
+  NFL: 13 games with sportsbook odds (391 credits left this month)
+  NCAA basketball: 1914 open Kalshi markets, 146 games in the next 3 days
+  NCAA basketball: 49 games with sportsbook odds (388 credits left this month)
+  NCAA football: 2340 open Kalshi markets, 42 games in the next 3 days
+  NCAA football: 16 games with sportsbook odds (385 credits left this month)
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-11-14 16:25  ·  bankroll $1,500
+========================================================================
+Compared 342 Kalshi markets with sportsbook prices.
+
+SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
+That's normal: Kalshi's sports prices usually track the books closely.
+
+BOLD: sitting out. Needs 4 legs that beat fair by 1.0 cents or more; found 1.
+
+SHARP: sitting out. Needs 4 legs that beat fair by 1.0 cents or more; found 0.
+
+CRAZY: sitting out. Needs 6 legs that beat fair by 1.0 cents or more; found 1.
+
+Closest calls (not recommended):
+  +0.021  NCAA basketball Niagara Purple Eagles at Iowa State Cyclones: Iowa State Cyclones -38.5 (must win by more than 38.5), Kalshi YES $0.48 vs fair 51.8% (line nudged 0.5 pt, so it needs more)
+  +0.009  NCAA basketball Washington Huskies at Utah Utes: Utah Utes to win (NO on Washington Huskies), Kalshi NO $0.57 vs fair 59.6%
+  +0.008  NCAA basketball Idaho State Bengals at Seattle Redhawks: Idaho State Bengals to win, Kalshi YES $0.06 vs fair 7.2%
+  +0.030  NCAA basketball New Hampshire Wildcats at Boston College Eagles: Under 133.5 total points, Kalshi NO $0.49 vs fair 53.7% (line nudged 1.5 pt, so it needs more)
+  +0.007  NCAA basketball Baylor Bears at Texas Longhorns: Texas Longhorns to win (NO on Baylor Bears), Kalshi NO $0.65 vs fair 67.3%
+
+Skipped:
+   2124  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1224  game already started
+    871  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    549  game more than 3 days out (--days)
+    202  game starts in under 5 minutes
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Nov 17: Portland wins  [KXNBAGAME-26NOV17PORMIN]
+  NBA Nov 17: Toronto wins  [KXNBAGAME-26NOV17NYKTOR]
+  NBA Nov 17: Utah wins  [KXNBAGAME-26NOV17UTALAC]
+  NBA Nov 17: Los Angeles L wins  [KXNBAGAME-26NOV17CHALAL]
+  NBA Nov 17: San Antonio wins  [KXNBAGAME-26NOV17DETSAS]
+  NBA Nov 16: Miami wins  [KXNBAGAME-26NOV16HOUMIA]
+  NBA Nov 16: Philadelphia wins  [KXNBAGAME-26NOV16PHIBKN]
+  NBA Nov 16: Phoenix wins  [KXNBAGAME-26NOV16PHXDEN]
+  ...and 118 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+  LOST SAFE: Boston College Eagles to win (Boston College Eagles at Notre Dame Fighting Irish) (-8.43)
+Posted to Discord.
