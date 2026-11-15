@@ -41,8 +41,8 @@ BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
-SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy")
-DAILY_TIERS = ("best 2", "sharp", "bold", "crazy")  # fun slips: one of each per day is plenty
+SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous")
+DAILY_TIERS = ("best 2", "sharp", "bold", "crazy", "ludicrous")  # fun slips: one of each per day is plenty
 STALE_AFTER = timedelta(days=10)  # no result this long after the game: treat it as void
 LATER_LOOK = timedelta(minutes=30)  # a re-check sooner than this says nothing about line movement
 

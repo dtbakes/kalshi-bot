@@ -95,6 +95,10 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--crazy-legs", type=int, default=7,
                    help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
     s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
+    s.add_argument("--ludicrous-legs", type=int, default=10,
+                   help="legs on the LUDICROUS slip (needs at least 8 games); 0 to hide it (default 10)")
+    s.add_argument("--ludicrous-stake", type=float, default=1.0,
+                   help="fun-money dollars for the LUDICROUS slip (default 1)")
     s.add_argument("--slip-min-edge", type=float, default=sports.SLIP_MIN_EDGE,
                    help="a real slip leg beats fair by this much after fees, in dollars; nudged lines need "
                         "1.5 cents more per point (default 0.005 = half a cent)")
@@ -406,6 +410,7 @@ def run_sports(args: argparse.Namespace) -> int:
     bold = fun_slip("bold", args.bold_legs, args.bold_legs)
     sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
     crazy = fun_slip("crazy", args.crazy_legs, min(6, args.crazy_legs))
+    ludicrous = fun_slip("ludicrous", args.ludicrous_legs, min(8, args.ludicrous_legs))
     if sharp and bold and [e.sm.market.ticker for e in bold.legs] == [e.sm.market.ticker for e in sharp.legs]:
         print("\nSHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).")
     elif sharp:
@@ -421,6 +426,13 @@ def run_sports(args: argparse.Namespace) -> int:
                                warned(crazy, "you're paying extra for the fun. "
                                              f"Lottery-ticket money only (${args.crazy_stake:.2f}).")))
         slips.append(("crazy", crazy, args.crazy_stake))
+    if ludicrous:
+        print("\n" + fmt_slip("LUDICROUS  ·  because why not", ludicrous, args.ludicrous_stake,
+                               warned(ludicrous, "you're paying extra for the fun. "
+                                                 f"Pocket change only (${args.ludicrous_stake:.2f}).")))
+        slips.append(("ludicrous", ludicrous, args.ludicrous_stake))
+    for e, count in sports.shared_legs([slip for _, slip, _ in slips]):
+        print(f"\nSame leg in {count} of {len(slips)} slips: {e.bet}. If it misses, they all miss.")
     for tier, chosen, need in (skipped if compared else []):
         if args.hide_weak_slips:
             print(f"\n{tier.upper()}: sitting out. Needs {need} legs at fair or better, at least "

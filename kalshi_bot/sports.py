@@ -614,6 +614,19 @@ def weak_slip(edges: list[Edge], *, legs: int, need: int | None = None,
                 below_bar=True)
 
 
+def shared_legs(slips: list[Slip], min_slips: int = 3) -> list[tuple[Edge, int]]:
+    """Legs that sit in `min_slips` or more of today's slips, most-shared first. The slips
+    all draw on the same few best legs, so one miss can sink several at once: they are
+    not separate bets."""
+    seen: dict[tuple[str, str], tuple[Edge, int]] = {}
+    for slip in slips:
+        for e in slip.legs:
+            key = (e.sm.market.ticker, e.side)
+            seen[key] = (e, seen.get(key, (e, 0))[1] + 1)
+    shared = [pair for pair in seen.values() if pair[1] >= min_slips]
+    return sorted(shared, key=lambda pair: pair[1], reverse=True)
+
+
 def build_best2(edges: list[Edge], *, min_edge: float = SLIP_MIN_EDGE) -> Slip | None:
     """BEST 2: the two strongest real legs from different games, whenever there are two.
     Small enough to post on days the bigger slips can't fill up without filler."""
