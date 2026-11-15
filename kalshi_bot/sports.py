@@ -498,10 +498,12 @@ class Slip:
     price; stacking legs multiplies the risk, so those are long shots, not edge bets."""
     legs: list[Edge]
     filler: frozenset = frozenset()  # tickers of legs that only fill the slip (see `fill_slip`)
+    weak: frozenset = frozenset()  # tickers of legs priced a little worse than fair (see `weak_slip`)
+    below_bar: bool = False  # shown with a warning: it missed the quality bar (see `weak_slip`)
 
     @property
     def real_legs(self) -> int:
-        return sum(e.sm.market.ticker not in self.filler for e in self.legs)
+        return sum(e.sm.market.ticker not in self.filler | self.weak for e in self.legs)
 
     @property
     def win_prob(self) -> float:
@@ -537,6 +539,7 @@ BoldSlip = Slip  # older name
 
 SLIP_MIN_EDGE = 0.005  # a "real" slip leg beats fair by this much (after fee and nudge penalty)
 SLIP_FILLER_EDGE = 0.0  # a filler leg is at least fair: it tops a fun slip up, and is never negative
+SLIP_WEAK_EDGE = -0.02  # the worst leg a below-the-bar slip may use: within 2 cents of fair
 SLIP_MIN_REAL = 2  # a fun slip needs this many real legs before filler may complete it
 
 
@@ -592,6 +595,23 @@ def fill_slip(edges: list[Edge], *, legs: int, need: int | None = None,
     if len(chosen) < need or len(real) < min(min_real, need):
         return None, real
     return Slip(chosen, frozenset(e.sm.market.ticker for e in chosen if e.score < min_edge)), real
+
+
+def weak_slip(edges: list[Edge], *, legs: int, need: int | None = None,
+              min_edge: float = SLIP_MIN_EDGE, filler_edge: float = SLIP_FILLER_EDGE,
+              weak_edge: float = SLIP_WEAK_EDGE, exact_only: bool = False) -> Slip | None:
+    """What a slip that missed the bar would look like, to show with a warning instead of
+    hiding it: the best legs available down to `weak_edge` (a little worse than fair),
+    with filler and weak legs marked and `below_bar` set. None if even that can't find
+    `need` legs."""
+    floor = min(min_edge, filler_edge, weak_edge)
+    chosen = slip_legs(edges, limit=legs, min_edge=floor, exact_only=exact_only)
+    if len(chosen) < (legs if need is None else need):
+        return None
+    return Slip(chosen,
+                filler=frozenset(e.sm.market.ticker for e in chosen if filler_edge <= e.score < min_edge),
+                weak=frozenset(e.sm.market.ticker for e in chosen if e.score < min(filler_edge, min_edge)),
+                below_bar=True)
 
 
 def build_best2(edges: list[Edge], *, min_edge: float = SLIP_MIN_EDGE) -> Slip | None:

@@ -105,6 +105,11 @@ def parse_args() -> argparse.Namespace:
                    help="no filler legs: SHARP/BOLD/CRAZY sit out unless every leg is a real one")
     s.add_argument("--slip-min-real", type=int, default=sports.SLIP_MIN_REAL,
                    help="real legs a SHARP/BOLD/CRAZY slip needs before filler may complete it (default 2)")
+    s.add_argument("--slip-weak-edge", type=float, default=sports.SLIP_WEAK_EDGE,
+                   help="a SHARP/BOLD/CRAZY slip that misses the bar is still shown, with a warning, using legs "
+                        "down to this edge (default -0.02 = within 2 cents of fair). Not paper-traded")
+    s.add_argument("--hide-weak-slips", action="store_true",
+                   help="don't show slips that miss the bar at all: they sit out instead")
     s.add_argument("--best2-stake", type=float, default=5.0,
                    help="fun-money dollars for the BEST 2 mini slip; 0 to hide it (default 5)")
     s.add_argument("--discord", action="store_true",
@@ -207,10 +212,13 @@ def fmt_sports_pick(i: int, pick: sports.SportsPick, bankroll: float, kelly: flo
 
 
 def fmt_slip(title: str, slip: sports.Slip, stake: float, note: str) -> str:
-    lines = [f"{title}  ·  {len(slip.legs)} legs from different games"]
+    lines = [f"{title}  ·  {len(slip.legs)} legs from different games"
+             + (f"  ·  BELOW THE BAR ({slip.real_legs} real, {len(slip.filler)} filler, {len(slip.weak)} weak)"
+                if slip.below_bar else "")]
     for e in slip.legs:
         nudged = f", line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""
-        filler = ", FILLER" if e.sm.market.ticker in slip.filler else ""
+        filler = (", FILLER" if e.sm.market.ticker in slip.filler
+                  else ", WEAK (worse than fair)" if e.sm.market.ticker in slip.weak else "")
         lines.append(f"   - {e.sm.league.name} {e.matchup}: {e.bet}  "
                      f"(Kalshi {e.side} ${e.price:.2f}, fair {e.win_prob:.0%}, edge {e.edge:+.3f}{nudged}{filler})")
     if slip.first_start:
@@ -383,9 +391,17 @@ def run_sports(args: argparse.Namespace) -> int:
         slip, real = sports.fill_slip(edges, legs=legs, need=need, min_edge=args.slip_min_edge,
                                       filler_edge=filler_edge, min_real=args.slip_min_real,
                                       exact_only=exact_only)
+        if not slip and not args.hide_weak_slips:
+            # Missed the bar: show what it would be, with a warning, rather than hiding it.
+            slip = sports.weak_slip(edges, legs=legs, need=need, min_edge=args.slip_min_edge,
+                                    filler_edge=filler_edge, weak_edge=args.slip_weak_edge,
+                                    exact_only=exact_only)
         if not slip:
             skipped.append((tier, real, need))
         return slip
+
+    def warned(slip: sports.Slip, note: str) -> str:
+        return ("this one is BELOW THE BAR, shown for fun only and not paper-traded." if slip.below_bar else note)
 
     bold = fun_slip("bold", args.bold_legs, args.bold_legs)
     sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
@@ -394,20 +410,25 @@ def run_sports(args: argparse.Namespace) -> int:
         print("\nSHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).")
     elif sharp:
         print("\n" + fmt_slip("SHARP  ·  exact-line legs only, no line nudging", sharp, args.bold_stake,
-                               f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
+                               warned(sharp, f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f}).")))
         slips.append(("sharp", sharp, args.bold_stake))
     if bold:
         print("\n" + fmt_slip("BOLD  ·  just for fun, a long shot", bold, args.bold_stake,
-                               f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f})."))
+                               warned(bold, f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f}).")))
         slips.append(("bold", bold, args.bold_stake))
     if crazy:
-        print("\n" + fmt_slip("CRAZY  ·  every leg beats fair, but it almost never hits", crazy, args.crazy_stake,
-                               f"you're paying extra for the fun. Lottery-ticket money only (${args.crazy_stake:.2f})."))
+        print("\n" + fmt_slip("CRAZY  ·  it almost never hits", crazy, args.crazy_stake,
+                               warned(crazy, "you're paying extra for the fun. "
+                                             f"Lottery-ticket money only (${args.crazy_stake:.2f}).")))
         slips.append(("crazy", crazy, args.crazy_stake))
     for tier, chosen, need in (skipped if compared else []):
-        print(f"\n{tier.upper()}: sitting out. Needs {need} legs at fair or better, at least "
-              f"{min(args.slip_min_real, need)} of them beating fair by {args.slip_min_edge * 100:.1f} cents; "
-              f"found {len(chosen)} that beat it.")
+        if args.hide_weak_slips:
+            print(f"\n{tier.upper()}: sitting out. Needs {need} legs at fair or better, at least "
+                  f"{min(args.slip_min_real, need)} of them beating fair by {args.slip_min_edge * 100:.1f} cents; "
+                  f"found {len(chosen)} that beat it.")
+        else:
+            print(f"\n{tier.upper()}: sitting out. Couldn't find {need} games with a leg within "
+                  f"{abs(args.slip_weak_edge) * 100:.0f} cents of fair, even counting weak ones.")
 
     near, seen = [], set()
     for e in edges:
@@ -443,13 +464,13 @@ def run_sports(args: argparse.Namespace) -> int:
         tracker.record_marks(edges, OUTPUT)  # the line check on picks from earlier runs
         lag.save_snapshots(OUTPUT, edges)  # what the next lag check compares against
         logged = [tier for tier, slip, stake in slips
-                  if tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier)]
+                  if not slip.below_bar and tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier)]
         added = tracker.record_sports_picks(picks, OUTPUT) if picks else 0
         if added or logged:
             parts = ([f"{added} SAFE pick{'s' if added != 1 else ''}"] if added else []) + [t.upper() for t in logged]
             paper_note = "Paper-traded this run: " + ", ".join(parts) + "."
             print(paper_note + " Saved in output/ and scored automatically.")
-        not_logged = [tier.upper() for tier, _, _ in slips if tier not in logged]
+        not_logged = [tier.upper() for tier, slip, _ in slips if tier not in logged and not slip.below_bar]
         if not_logged:
             print(f"Not logged again ({', '.join(not_logged)}): one slip per tier per day is paper-traded.")
         for s_ in settled_now:
@@ -477,6 +498,7 @@ def run_sports(args: argparse.Namespace) -> int:
             picks=picks, slips=slips, bankroll=args.bankroll, compared=compared, min_edge=args.min_edge,
             skipped=skipped if compared else [], slip_min_edge=args.slip_min_edge,
             slip_min_real=args.slip_min_real,
+            slip_weak_edge=None if args.hide_weak_slips else args.slip_weak_edge,
             sample=args.sample, settled=settled_now, summary=summary, note=paper_note, name=bot_name(),
             open_trades=still_open, problems=problems, credits=credits,
             mention=os.getenv("DISCORD_MENTION", "").strip()), "Posted to Discord.")
