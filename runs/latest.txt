@@ -1,84 +1,100 @@
-  NBA: 562 open Kalshi markets, 33 games in the next 3 days
-  NBA: 5 games with sportsbook odds (324 credits left this month)
-  NFL: 306 open Kalshi markets, 5 games in the next 3 days
-  NFL: 2 games with sportsbook odds (321 credits left this month)
-  NCAA basketball: 802 open Kalshi markets, 152 games in the next 3 days
-  NCAA basketball: 29 games with sportsbook odds (318 credits left this month)
-  NCAA football: 3356 open Kalshi markets, 5 games in the next 3 days
-  NCAA football: 3 games with sportsbook odds (315 credits left this month)
+  NBA: 563 open Kalshi markets, 33 games in the next 3 days
+  NBA: 5 games with sportsbook odds (312 credits left this month)
+  NFL: 757 open Kalshi markets, 5 games in the next 3 days
+  NFL: 2 games with sportsbook odds (309 credits left this month)
+  NCAA basketball: 926 open Kalshi markets, 150 games in the next 3 days
+  NCAA basketball: 28 games with sportsbook odds (306 credits left this month)
+  NCAA football: 3449 open Kalshi markets, 5 games in the next 3 days
+  NCAA football: 3 games with sportsbook odds (303 credits left this month)
+  NBA injury report: ESPN returned HTTP 403
+  NFL injury report: ESPN returned HTTP 403
+  NCAA basketball injury report: ESPN returned HTTP 403
+  NCAA football injury report: ESPN returned HTTP 403
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-11-15 14:30  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-11-15 15:07  ·  bankroll $1,500
 ========================================================================
 Compared 137 Kalshi markets with sportsbook prices.
 
 SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
 That's normal: Kalshi's sports prices usually track the books closely.
 
-SHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).
+SHARP  ·  exact-line legs only, no line nudging  ·  4 legs from different games  ·  BELOW THE BAR (0 real, 0 filler, 4 weak)
+   - NCAA basketball Western Kentucky Hilltoppers at Tulsa Golden Hurricane: Western Kentucky Hilltoppers to win  (Kalshi: YES on "Western Kentucky" @ $0.32, fair 33%, edge -0.000, WEAK (worse than fair))
+   - NCAA basketball Syracuse Orange at St. John's Red Storm: St. John's Red Storm -12.5 (must win by more than 12.5)  (Kalshi: YES on "St. John's wins by over 12.5 points" @ $0.47, fair 48%, edge -0.007, WEAK (worse than fair))
+   - NCAA basketball Texas State Bobcats at UTSA Roadrunners: Over 147.5 total points  (Kalshi: YES on "Over 147.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
+   - NBA Oklahoma City Thunder at Sacramento Kings: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5)  (Kalshi: NO on "Oklahoma City wins by over 10.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
+   First game starts Sun Nov 15, 4:00 PM PST.
+   Hits 3.9% of the time (about 1 in 25). Fair payout: 25.4x, so $5.00 should pay about $127.20.
+   Legs multiplied at Kalshi prices: $0.035 per $1 (pays 28.3x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 25.4x,
+   this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
 
 BOLD  ·  just for fun, a long shot  ·  4 legs from different games  ·  BELOW THE BAR (0 real, 0 filler, 4 weak)
    - NCAA basketball Western Kentucky Hilltoppers at Tulsa Golden Hurricane: Western Kentucky Hilltoppers to win  (Kalshi: YES on "Western Kentucky" @ $0.32, fair 33%, edge -0.000, WEAK (worse than fair))
-   - NBA Dallas Mavericks at Boston Celtics: Under 217.5 total points  (Kalshi: NO on "Over 217.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
-   - NBA Houston Rockets at Washington Wizards: Houston Rockets to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.75, fair 75%, edge -0.008, WEAK (worse than fair))
-   - NBA Oklahoma City Thunder at Sacramento Kings: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5)  (Kalshi: NO on "Oklahoma City wins by over 10.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
-   First game starts Sun Nov 15, 3:10 PM PST.
-   Hits 6.2% of the time (about 1 in 16). Fair payout: 16.2x, so $5.00 should pay about $80.99.
-   Legs multiplied at Kalshi prices: $0.056 per $1 (pays 17.7x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 16.2x,
+   - NCAA basketball Syracuse Orange at St. John's Red Storm: St. John's Red Storm -12.5 (must win by more than 12.5)  (Kalshi: YES on "St. John's wins by over 12.5 points" @ $0.47, fair 48%, edge -0.007, WEAK (worse than fair))
+   - NCAA basketball Texas State Bobcats at UTSA Roadrunners: Over 147.5 total points  (Kalshi: YES on "Over 147.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
+   - NCAA football Eastern Michigan Eagles at Western Michigan Broncos: Under 44.5 total points  (Kalshi: NO on "Over 44.5 points" @ $0.45, fair 48%, edge +0.008, line nudged 1 pt, WEAK (worse than fair))
+   First game starts Sun Nov 15, 4:00 PM PST.
+   Hits 3.8% of the time (about 1 in 26). Fair payout: 26.2x, so $5.00 should pay about $130.81.
+   Legs multiplied at Kalshi prices: $0.033 per $1 (pays 30.2x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 26.2x,
    this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
 
 CRAZY  ·  it almost never hits  ·  7 legs from different games  ·  BELOW THE BAR (0 real, 0 filler, 7 weak)
    - NCAA basketball Western Kentucky Hilltoppers at Tulsa Golden Hurricane: Western Kentucky Hilltoppers to win  (Kalshi: YES on "Western Kentucky" @ $0.32, fair 33%, edge -0.000, WEAK (worse than fair))
-   - NBA Dallas Mavericks at Boston Celtics: Under 217.5 total points  (Kalshi: NO on "Over 217.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
-   - NBA Houston Rockets at Washington Wizards: Houston Rockets to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.75, fair 75%, edge -0.008, WEAK (worse than fair))
+   - NCAA basketball Syracuse Orange at St. John's Red Storm: St. John's Red Storm -12.5 (must win by more than 12.5)  (Kalshi: YES on "St. John's wins by over 12.5 points" @ $0.47, fair 48%, edge -0.007, WEAK (worse than fair))
+   - NCAA basketball Texas State Bobcats at UTSA Roadrunners: Over 147.5 total points  (Kalshi: YES on "Over 147.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
+   - NCAA football Eastern Michigan Eagles at Western Michigan Broncos: Under 44.5 total points  (Kalshi: NO on "Over 44.5 points" @ $0.45, fair 48%, edge +0.008, line nudged 1 pt, WEAK (worse than fair))
+   - NCAA football Ball State Cardinals at Ohio Bobcats: Over 51.5 total points  (Kalshi: YES on "Over 51.5 points" @ $0.45, fair 48%, edge +0.008, line nudged 1 pt, WEAK (worse than fair))
    - NBA Oklahoma City Thunder at Sacramento Kings: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5)  (Kalshi: NO on "Oklahoma City wins by over 10.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
-   - NFL Los Angeles Chargers at Baltimore Ravens: Under 38.5 total points  (Kalshi: NO on "Over 38.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
-   - NBA Atlanta Hawks at Milwaukee Bucks: Atlanta Hawks to win (NO on Milwaukee Bucks)  (Kalshi: NO on "Milwaukee" @ $0.74, fair 74%, edge -0.011, WEAK (worse than fair))
-   - NFL Pittsburgh Steelers at Cincinnati Bengals: Pittsburgh Steelers to win  (Kalshi: YES on "Pittsburgh" @ $0.36, fair 36%, edge -0.014, WEAK (worse than fair))
-   First game starts Sun Nov 15, 3:10 PM PST.
-   Hits 0.8% of the time (about 1 in 123). Fair payout: 123.2x, so $2.00 should pay about $246.44.
-   Legs multiplied at Kalshi prices: $0.007 per $1 (pays 138.5x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 123.2x,
+   - NBA Houston Rockets at Washington Wizards: Houston Rockets to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.75, fair 75%, edge -0.010, WEAK (worse than fair))
+   First game starts Sun Nov 15, 4:00 PM PST.
+   Hits 0.7% of the time (about 1 in 150). Fair payout: 149.6x, so $2.00 should pay about $299.17.
+   Legs multiplied at Kalshi prices: $0.005 per $1 (pays 186.1x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 149.6x,
    this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
 
 LUDICROUS  ·  because why not  ·  10 legs from different games  ·  BELOW THE BAR (0 real, 0 filler, 10 weak)
    - NCAA basketball Western Kentucky Hilltoppers at Tulsa Golden Hurricane: Western Kentucky Hilltoppers to win  (Kalshi: YES on "Western Kentucky" @ $0.32, fair 33%, edge -0.000, WEAK (worse than fair))
-   - NBA Dallas Mavericks at Boston Celtics: Under 217.5 total points  (Kalshi: NO on "Over 217.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
-   - NBA Houston Rockets at Washington Wizards: Houston Rockets to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.75, fair 75%, edge -0.008, WEAK (worse than fair))
+   - NCAA basketball Syracuse Orange at St. John's Red Storm: St. John's Red Storm -12.5 (must win by more than 12.5)  (Kalshi: YES on "St. John's wins by over 12.5 points" @ $0.47, fair 48%, edge -0.007, WEAK (worse than fair))
+   - NCAA basketball Texas State Bobcats at UTSA Roadrunners: Over 147.5 total points  (Kalshi: YES on "Over 147.5 points" @ $0.49, fair 50%, edge -0.007, WEAK (worse than fair))
+   - NCAA football Eastern Michigan Eagles at Western Michigan Broncos: Under 44.5 total points  (Kalshi: NO on "Over 44.5 points" @ $0.45, fair 48%, edge +0.008, line nudged 1 pt, WEAK (worse than fair))
+   - NCAA football Ball State Cardinals at Ohio Bobcats: Over 51.5 total points  (Kalshi: YES on "Over 51.5 points" @ $0.45, fair 48%, edge +0.008, line nudged 1 pt, WEAK (worse than fair))
    - NBA Oklahoma City Thunder at Sacramento Kings: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5)  (Kalshi: NO on "Oklahoma City wins by over 10.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
-   - NFL Los Angeles Chargers at Baltimore Ravens: Under 38.5 total points  (Kalshi: NO on "Over 38.5 points" @ $0.48, fair 49%, edge -0.009, WEAK (worse than fair))
-   - NBA Atlanta Hawks at Milwaukee Bucks: Atlanta Hawks to win (NO on Milwaukee Bucks)  (Kalshi: NO on "Milwaukee" @ $0.74, fair 74%, edge -0.011, WEAK (worse than fair))
-   - NFL Pittsburgh Steelers at Cincinnati Bengals: Pittsburgh Steelers to win  (Kalshi: YES on "Pittsburgh" @ $0.36, fair 36%, edge -0.014, WEAK (worse than fair))
-   - NCAA basketball Florida A&M Rattlers at UTEP Miners: Over 141.5 total points  (Kalshi: YES on "Over 141.5 points" @ $0.49, fair 50%, edge -0.006, line nudged 0.5 pt, WEAK (worse than fair))
-   - NBA New York Knicks at Toronto Raptors: New York Knicks to win  (Kalshi: YES on "New York" @ $0.61, fair 61%, edge -0.015, WEAK (worse than fair))
-   - NCAA basketball Coastal Carolina Chanticleers at Wisconsin Badgers: Under 147.5 total points  (Kalshi: NO on "Over 147.5 points" @ $0.47, fair 49%, edge -0.000, line nudged 1 pt, WEAK (worse than fair))
-   First game starts Sun Nov 15, 3:10 PM PST.
-   Hits 0.1% of the time (about 1 in 826). Fair payout: 825.8x, so $1.00 should pay about $825.81.
-   Legs multiplied at Kalshi prices: $0.001 per $1 (pays 986.2x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 825.8x,
+   - NBA Houston Rockets at Washington Wizards: Houston Rockets to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.75, fair 75%, edge -0.010, WEAK (worse than fair))
+   - NFL Pittsburgh Steelers at Cincinnati Bengals: Pittsburgh Steelers to win (NO on Cincinnati Bengals)  (Kalshi: NO on "Cincinnati" @ $0.36, fair 36%, edge -0.013, WEAK (worse than fair))
+   - NFL Los Angeles Chargers at Baltimore Ravens: Under 38.5 total points  (Kalshi: NO on "Over 38.5 points" @ $0.48, fair 48%, edge -0.014, WEAK (worse than fair))
+   - NBA Atlanta Hawks at Milwaukee Bucks: Atlanta Hawks -8.5 (must win by more than 8.5)  (Kalshi: YES on "Atlanta wins by over 8.5 points" @ $0.50, fair 50%, edge -0.015, WEAK (worse than fair))
+   First game starts Sun Nov 15, 4:00 PM PST.
+   Hits 0.1% of the time (about 1 in 1699). Fair payout: 1698.7x, so $1.00 should pay about $1698.70.
+   Legs multiplied at Kalshi prices: $0.000 per $1 (pays 2154.3x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 1698.7x,
    this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
 
-Same leg in 3 of 3 slips: Western Kentucky Hilltoppers to win. If it misses, they all miss.
+Same leg in 4 of 4 slips: Western Kentucky Hilltoppers to win. If it misses, they all miss.
 
-Same leg in 3 of 3 slips: Under 217.5 total points. If it misses, they all miss.
+Same leg in 4 of 4 slips: St. John's Red Storm -12.5 (must win by more than 12.5). If it misses, they all miss.
 
-Same leg in 3 of 3 slips: Houston Rockets to win (NO on Washington Wizards). If it misses, they all miss.
+Same leg in 4 of 4 slips: Over 147.5 total points. If it misses, they all miss.
 
-Same leg in 3 of 3 slips: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5). If it misses, they all miss.
+Same leg in 3 of 4 slips: Sacramento Kings +10.5 (Oklahoma City Thunder doesn't win by more than 10.5). If it misses, they all miss.
+
+Same leg in 3 of 4 slips: Under 44.5 total points. If it misses, they all miss.
 
 Closest calls (not recommended):
-  +0.013  NCAA basketball Richmond Spiders at Virginia Tech Hokies: Virginia Tech Hokies to win, Kalshi YES on "Virginia Tech" @ $0.89 vs fair 91.0%
-  +0.003  NCAA basketball Tarleton State Texans at Drake Bulldogs: Drake Bulldogs to win (NO on Tarleton State Texans), Kalshi NO on "Tarleton St." @ $0.82 vs fair 83.3%
-  +0.001  NBA Dallas Mavericks at Boston Celtics: Boston Celtics to win, Kalshi YES on "Boston" @ $0.88 vs fair 88.8%
+  +0.008  NCAA basketball Tarleton State Texans at Drake Bulldogs: Tarleton State Texans to win, Kalshi YES on "Tarleton St." @ $0.15 vs fair 16.7%
+  +0.005  NCAA basketball Portland St Vikings at Saint Mary's Gaels: Portland St Vikings to win, Kalshi YES on "Portland St." @ $0.05 vs fair 5.8%
+  +0.004  NCAA basketball Richmond Spiders at Virginia Tech Hokies: Virginia Tech Hokies to win, Kalshi YES on "Virginia Tech" @ $0.89 vs fair 90.1%
   -0.000  NCAA basketball Western Kentucky Hilltoppers at Tulsa Golden Hurricane: Western Kentucky Hilltoppers to win, Kalshi YES on "Western Kentucky" @ $0.32 vs fair 33.5%
-  -0.001  NCAA basketball Syracuse Orange at St. John's Red Storm: St. John's Red Storm to win (NO on Syracuse Orange), Kalshi NO on "Syracuse" @ $0.87 vs fair 87.7%
+  -0.001  NCAA basketball Montana Grizzlies at Kansas St Wildcats: Kansas St Wildcats to win, Kalshi YES on "Kansas St." @ $0.92 vs fair 92.4%
 
 Skipped:
-   3171  game more than 3 days out (--days)
-    660  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-    576  game already started
-    482  no sportsbook odds for this game (not posted yet, or team names didn't match)
+   3718  game more than 3 days out (--days)
+    692  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+    514  game already started
+    506  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    128  game starts in under 5 minutes
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
   NBA Nov 18: Utah wins  [KXNBAGAME-26NOV18UTALAL]
@@ -94,10 +110,9 @@ Games on Kalshi with no sportsbook match (send these to Claude if a real game is
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
-  LOST SAFE: Iowa State Cyclones -38.5 (must win by more than 38.5) (Niagara Purple Eagles at Iowa State Cyclones) (-9.75)
-  LOST BEST 2: Iowa State Cyclones -38.5 (must win by more than 38.5) + Utah Utes to win (NO on Washington Huskies) (-5.00)
-  LOST LUDICROUS ⚠️: Iowa State Cyclones -38.5 (must win by more than 38.5) + Utah Utes to win (NO on Washington Huskies) + Over 51.5 total points + Over 65.5 total points + Quinnipiac Bobcats to win + Under 38.5 total points + Harvard Crimson to win + New Mexico St Aggies +12.5 (San Diego St Aztecs doesn't win by more than 12.5) + Kansas City Chiefs -3.5 (must win by more than 3.5) + Under 55.5 total points (-1.00)
-  LOST BOLD ⚠️: Philadelphia 76ers to win + Under 233.5 total points + Quinnipiac Bobcats -4.5 (must win by more than 4.5) + Over 154.5 total points (-5.00)
-  LOST CRAZY ⚠️: Philadelphia 76ers to win + Under 233.5 total points + Quinnipiac Bobcats -4.5 (must win by more than 4.5) + Over 154.5 total points + Saint Louis Billikens -7.5 (must win by more than 7.5) + San Antonio Spurs -16.5 (must win by more than 16.5) + San Francisco 49ers -4.5 (must win by more than 4.5) (-2.00)
-  LOST LUDICROUS ⚠️: Philadelphia 76ers to win + Under 233.5 total points + Quinnipiac Bobcats -4.5 (must win by more than 4.5) + Over 154.5 total points + Saint Louis Billikens -7.5 (must win by more than 7.5) + San Antonio Spurs -16.5 (must win by more than 16.5) + San Francisco 49ers -4.5 (must win by more than 4.5) + Colgate Raiders to win + Michigan Wolverines -26.5 (must win by more than 26.5) + Over 226.5 total points (-1.00)
-Posted to Discord. (2 posts, Discord's size limit)
+Tracked apart as below the bar: SHARP. Saved in output/ and scored automatically.
+
+Problems this run:
+  - The NBA injury report didn't load (ESPN returned HTTP 403), so picks have no injury labels this run. Check injuries yourself.
+  - The NFL injury report didn't load (ESPN returned HTTP 403), so picks have no injury labels this run. Check injuries yourself.
+Posted to Discord. (3 posts, Discord's size limit)
