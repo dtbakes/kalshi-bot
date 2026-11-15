@@ -498,11 +498,11 @@ def test_default_run_skips_slips_without_enough_good_legs(live, capsys):
     assert posts[0]["content"] == "🟢 2 new SAFE picks · 1 slip"  # the SAFE COMBO; BEST 2 would repeat it
     card = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")
     text = card["description"]
-    assert "+0.5¢" in text and "**BOLD** · 2 real legs, needs 4 legs in all" in text
+    assert "within 2¢" in text and "**BOLD** · 2 real legs, needs 4 legs in all" in text
     assert "**SHARP** · 1 real leg, needs 4" in text and "**CRAZY** · 2 real legs, needs 6" in text
     assert "Real legs found:" in text and "Kansas City Chiefs" not in text  # the -1.2¢ leg is out
     assert "Paper-traded this run: 2 SAFE picks, SAFE COMBO." in posts[0]["embeds"][0]["description"]
-    assert "BOLD: sitting out. Needs 4 legs" in capsys.readouterr().out
+    assert "BOLD: sitting out. Couldn't find 4 games" in capsys.readouterr().out
 
 
 def test_filler_tops_up_a_slip_and_best2_posts_alone(live, monkeypatch):
@@ -530,3 +530,29 @@ def test_filler_tops_up_a_slip_and_best2_posts_alone(live, monkeypatch):
                                       "--no-filler"])
     assert main.main() == 0
     assert "🟠 BOLD · 3 legs" not in _titles(posts) and "⏸️ Slips sitting out" in _titles(posts)
+
+
+def test_slip_below_the_bar_is_shown_with_a_warning_and_not_logged(live, capsys, monkeypatch):
+    """A 3-leg BOLD on the sample slate has 2 real legs and one priced worse than fair. It
+    used to sit out; now it posts with a warning and weak-leg tag, and isn't paper-traded."""
+    main, posts, results, raw = live
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3"])
+    assert main.main() == 0
+    card = next(e for p in posts for e in p["embeds"] if e["title"] == "🟠 BOLD · 3 legs · ⚠️ below the bar")
+    text = card["description"]
+    assert text.startswith("⚠️ **Below the bar today:** only 2 of 3 legs have a real edge, 1 🔻 weak leg priced worse than fair.")
+    assert "isn't paper-traded" in text and "**Kansas City Chiefs to win** · 🔻 weak" in text
+    assert "No leg is priced worse than fair" not in text
+    assert "BOLD" not in posts[0]["embeds"][0]["description"]  # header: not paper-traded
+    assert all(r["tier"] != "bold" for r in _rows(main.OUTPUT / "bold_slips.csv"))
+    out = capsys.readouterr().out
+    assert "BELOW THE BAR (2 real, 0 filler, 1 weak)" in out and "WEAK (worse than fair)" in out
+
+    # --hide-weak-slips: back to sitting out, with the quality-bar explanation.
+    posts.clear()
+    monkeypatch.setattr(sys, "argv", ["main.py", "--sports", "--bold-legs", "3", "--hide-weak-slips"])
+    assert main.main() == 0
+    titles = _titles(posts)
+    assert not any(t.startswith("🟠 BOLD") for t in titles) and "⏸️ Slips sitting out" in titles
+    sitting = next(e for p in posts for e in p["embeds"] if e["title"] == "⏸️ Slips sitting out")["description"]
+    assert "+0.5¢" in sitting and "**BOLD** · 2 real legs, needs 3 legs in all" in sitting

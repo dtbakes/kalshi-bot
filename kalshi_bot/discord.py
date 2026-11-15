@@ -158,8 +158,8 @@ def lag_message(found: list, bankroll: float, name: str = BOT_NAME, mention: str
                 "Research only, not financial advice. Prices move: re-check Kalshi before trading.")}]}
 
 
-def _leg(e: Edge, filler: bool = False) -> str:
-    return (f"• **{e.bet}**" + (" · ⚪ filler" if filler else "") + f"\n  {e.sm.league.name} · {e.matchup}\n"
+def _leg(e: Edge, filler: bool = False, weak: bool = False) -> str:
+    return (f"• **{e.bet}**" + (" · 🔻 weak" if weak else " · ⚪ filler" if filler else "") + f"\n  {e.sm.league.name} · {e.matchup}\n"
             f"  Kalshi {e.side} ${e.price:.2f} · fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
             + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else ""))
 
@@ -173,29 +173,46 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
         "bold": "Just for fun, a long shot. No leg is priced worse than fair.",
         "crazy": "No leg is worse than fair, but it almost never hits. Lottery-ticket money.",
     }[tier]
-    if slip.filler:
+    if slip.below_bar:
+        n, real = len(slip.legs), slip.real_legs
+        why = [f"only {real} of {n} legs {'has' if real == 1 else 'have'} a real edge"]
+        if slip.filler:
+            why.append(f"{_plural(len(slip.filler), '⚪ filler leg')} at about fair")
+        if slip.weak:
+            why.append(f"{_plural(len(slip.weak), '🔻 weak leg')} priced worse than fair")
+        blurb = {"sharp": "Exact-line legs only, no line nudging.", "bold": "Just for fun, a long shot.",
+                 "crazy": "It almost never hits. Lottery-ticket money."}.get(tier, blurb)
+        blurb = (f"⚠️ **Below the bar today:** {', '.join(why)}. Choppa wouldn't take this one. It's shown "
+                 f"for fun only and isn't paper-traded.\n{blurb}")
+    elif slip.filler:
         blurb += (f"\n**{slip.real_legs} of {len(slip.legs)} legs have a real edge.** The ⚪ filler legs are "
                   "priced at about fair: they complete the slip but add no edge.")
     first = slip.first_start
-    lines = [blurb, ""] + [_leg(e, e.sm.market.ticker in slip.filler) for e in slip.legs] + [
+    lines = [blurb, ""] + [_leg(e, e.sm.market.ticker in slip.filler, e.sm.market.ticker in slip.weak) for e in slip.legs] + [
         "",
         f"Hits **{slip.win_prob:.1%}** (about 1 in {slip.fair_payout:.0f})",
         f"Fair payout **{slip.fair_payout:.1f}x** · ${stake:.2f} should return about ${stake * slip.fair_payout:.2f}",
         f"Compare with Kalshi's combo quote: below {slip.fair_payout:.1f}x means you're paying extra.",
     ] + ([f"First game starts <t:{int(first.timestamp())}:R>"] if first else [])
-    return {"title": f"{SLIP_ICONS[tier]} {tier.upper()} · {len(slip.legs)} legs", "color": COLORS[tier],
+    title = f"{SLIP_ICONS[tier]} {tier.upper()} · {len(slip.legs)} legs" + (" · ⚠️ below the bar" if slip.below_bar else "")
+    return {"title": title, "color": COLORS["none"] if slip.below_bar else COLORS[tier],
             "description": "\n".join(lines)[:_MAX_DESC]}
 
 
 def skipped_card(skipped: list[tuple[str, list[Edge], int]], slip_min_edge: float,
-                 slip_min_real: int = 2) -> dict | None:
+                 slip_min_real: int = 2, slip_weak_edge: float | None = None) -> dict | None:
     """Slips that sat out this run, with the real legs each one found, so a quiet day still
-    shows what was close."""
+    shows what was close. With `slip_weak_edge` set, slips that only miss the quality bar
+    are posted with a warning instead, so these are the ones short of games altogether."""
     if not skipped:
         return None
-    lines = [f"A slip needs a full set of legs priced at fair or better, and at least {slip_min_real} of them "
-             f"beating the sportsbooks' fair price by {_cents(slip_min_edge)} or more after fees (nudged lines "
-             "need more). These didn't get there, so they sat out instead of being filled with coin flips.", ""]
+    if slip_weak_edge is None:
+        lines = [f"A slip needs a full set of legs priced at fair or better, and at least {slip_min_real} of them "
+                 f"beating the sportsbooks' fair price by {_cents(slip_min_edge)} or more after fees (nudged lines "
+                 "need more). These didn't get there, so they sat out instead of being filled with coin flips.", ""]
+    else:
+        lines = [f"Not enough games today had a leg within {abs(slip_weak_edge) * 100:.0f}¢ of the sportsbooks' fair "
+                 "price, even counting weak ones, so these couldn't be built at all.", ""]
     for tier, legs, need in skipped:
         lines.append(f"{SLIP_ICONS[tier]} **{tier.upper()}** · {_plural(len(legs), 'real leg')}, needs {need} legs in all")
     best: dict[str, Edge] = {}
@@ -394,7 +411,8 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
                   name: str = BOT_NAME, note: str = "", open_trades: dict | None = None,
                   problems: list[str] | None = None, credits: int | None = None,
                   mention: str = "", skipped: list | None = None,
-                  slip_min_edge: float = 0.005, slip_min_real: int = 2) -> dict:
+                  slip_min_edge: float = 0.005, slip_min_real: int = 2,
+                  slip_weak_edge: float | None = None) -> dict:
     """The webhook payload: a headline, a header card, any problems, one card per new SAFE
     pick, the slips, then (when given) open paper trades, trades that just settled and the
     scoreboard. It can hold more than one post's worth; `send` splits it up."""
@@ -427,7 +445,7 @@ def build_message(*, picks: list[SportsPick], slips: list[tuple[str, Slip, float
             embeds.append({"title": "No SAFE picks right now", "color": COLORS["none"], "description": why})
     embeds += [pick_card(i, p, bankroll) for i, p in enumerate(picks, 1)]
     embeds += [slip_card(tier, slip, stake) for tier, slip, stake in slips]
-    embeds += [c for c in (skipped_card(skipped or [], slip_min_edge, slip_min_real),) if c]
+    embeds += [c for c in (skipped_card(skipped or [], slip_min_edge, slip_min_real, slip_weak_edge),) if c]
     embeds += [c for c in (open_card(open_trades, bankroll), results_card(settled),
                            scoreboard_card(summary or {}, 0 if sample else bankroll)) if c]
     return {"username": name, "content": _headline(picks, slips, settled, problems, sample, mention),
