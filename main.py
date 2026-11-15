@@ -111,7 +111,7 @@ def parse_args() -> argparse.Namespace:
                    help="real legs a SHARP/BOLD/CRAZY slip needs before filler may complete it (default 2)")
     s.add_argument("--slip-weak-edge", type=float, default=sports.SLIP_WEAK_EDGE,
                    help="a SHARP/BOLD/CRAZY slip that misses the bar is still shown, with a warning, using legs "
-                        "down to this edge (default -0.02 = within 2 cents of fair). Not paper-traded")
+                        "down to this edge (default -0.02 = within 2 cents of fair). Scored on its own scoreboard line")
     s.add_argument("--hide-weak-slips", action="store_true",
                    help="don't show slips that miss the bar at all: they sit out instead")
     s.add_argument("--best2-stake", type=float, default=5.0,
@@ -405,7 +405,7 @@ def run_sports(args: argparse.Namespace) -> int:
         return slip
 
     def warned(slip: sports.Slip, note: str) -> str:
-        return ("this one is BELOW THE BAR, shown for fun only and not paper-traded." if slip.below_bar else note)
+        return ("this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line." if slip.below_bar else note)
 
     bold = fun_slip("bold", args.bold_legs, args.bold_legs)
     sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
@@ -477,10 +477,16 @@ def run_sports(args: argparse.Namespace) -> int:
         lag.save_snapshots(OUTPUT, edges)  # what the next lag check compares against
         logged = [tier for tier, slip, stake in slips
                   if not slip.below_bar and tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier)]
+        tracked = [tier for tier, slip, stake in slips
+                   if slip.below_bar and tracker.record_bold_slip(slip, stake, OUTPUT, tier=tier, warned=True)]
         added = tracker.record_sports_picks(picks, OUTPUT) if picks else 0
         if added or logged:
             parts = ([f"{added} SAFE pick{'s' if added != 1 else ''}"] if added else []) + [t.upper() for t in logged]
             paper_note = "Paper-traded this run: " + ", ".join(parts) + "."
+        if tracked:
+            paper_note += ((" " if paper_note else "") + "Tracked apart as below the bar: "
+                           + ", ".join(t.upper() for t in tracked) + ".")
+        if paper_note:
             print(paper_note + " Saved in output/ and scored automatically.")
         not_logged = [tier.upper() for tier, slip, _ in slips if tier not in logged and not slip.below_bar]
         if not_logged:
