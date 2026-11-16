@@ -99,6 +99,10 @@ def parse_args() -> argparse.Namespace:
                    help="legs on the LUDICROUS slip (needs at least 8 games); 0 to hide it (default 10)")
     s.add_argument("--ludicrous-stake", type=float, default=1.0,
                    help="fun-money dollars for the LUDICROUS slip (default 1)")
+    s.add_argument("--chalk-legs", type=int, default=7,
+                   help="legs on the CHALK slip, the day's biggest favorites (needs at least 5 games); "
+                        "0 to hide it (default 7)")
+    s.add_argument("--chalk-stake", type=float, default=2.0, help="fun-money dollars for the CHALK slip (default 2)")
     s.add_argument("--slip-min-edge", type=float, default=sports.SLIP_MIN_EDGE,
                    help="a real slip leg beats fair by this much after fees, in dollars; nudged lines need "
                         "1.5 cents more per point (default 0.005 = half a cent)")
@@ -466,10 +470,21 @@ def run_sports(args: argparse.Namespace) -> int:
                                warned(ludicrous, "you're paying extra for the fun. "
                                                  f"Pocket change only (${args.ludicrous_stake:.2f}).")))
         slips.append(("ludicrous", ludicrous, args.ludicrous_stake))
+    if args.chalk_legs > 0:
+        chalk, favorites = sports.build_chalk_slip(edges, legs=args.chalk_legs)
+        if chalk:
+            print("\n" + fmt_slip("CHALK  ·  the day's biggest favorites, no edge claimed", chalk, args.chalk_stake,
+                                   f"you're paying extra for the chalk. Fun money only (${args.chalk_stake:.2f})."))
+            slips.append(("chalk", chalk, args.chalk_stake))
+        else:
+            skipped.append(("chalk", favorites, min(5, args.chalk_legs)))
     for e, count in sports.shared_legs([slip for _, slip, _ in slips]):
         print(f"\nSame leg in {count} of {len(slips)} slips: {e.bet}. If it misses, they all miss.")
     for tier, chosen, need in (skipped if compared else []):
-        if args.hide_weak_slips:
+        if tier == "chalk":
+            print(f"\nCHALK: sitting out. Found {len(chosen)} game-winner favorites between "
+                  f"{sports.CHALK_MIN_PROB:.0%} and {sports.CHALK_MAX_PROB:.0%}, needs {need}.")
+        elif args.hide_weak_slips:
             print(f"\n{tier.upper()}: sitting out. Needs {need} legs at fair or better, at least "
                   f"{min(args.slip_min_real, need)} of them beating fair by {args.slip_min_edge * 100:.1f} cents; "
                   f"found {len(chosen)} that beat it.")
