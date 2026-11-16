@@ -1,0 +1,12 @@
+name: espn-probe (temporary)
+on:
+  push:
+    branches: [espn-injury-fix]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests && python scripts/espn_probe.py
