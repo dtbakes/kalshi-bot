@@ -988,5 +988,17 @@
 "mid": 0.025,
 "books": 5,
 "at": "2026-11-16T17:45:29+00:00"
+},
+"KXNCAAMBGAME-26NOV16IONAUMBC-UMBC": {
+"fair": 0.435,
+"mid": 0.435,
+"books": 6,
+"at": "2026-11-16T20:15:31+00:00"
+},
+"KXNCAAMBGAME-26NOV16IONAUMBC-IONA": {
+"fair": 0.565,
+"mid": 0.565,
+"books": 6,
+"at": "2026-11-16T20:15:31+00:00"
 }
 }
