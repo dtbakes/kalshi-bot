@@ -666,3 +666,35 @@ def build_safe_combo(picks: list[SportsPick], *, max_legs: int = 3) -> Slip | No
             chosen.append(p.edge)
             games.add(p.edge.sm.game_id)
     return Slip(chosen) if len(chosen) >= 2 else None
+
+
+CHALK_MIN_PROB = 0.55  # a CHALK leg is a real favorite...
+CHALK_MAX_PROB = 0.95  # ...but not a near-lock that adds nothing and has a thin Kalshi book
+CHALK_WORST_EDGE = -0.03  # and isn't priced more than 3 cents worse than the books' fair price
+
+
+def build_chalk_slip(edges: list[Edge], *, legs: int = 7, need: int | None = None,
+                     min_prob: float = CHALK_MIN_PROB, max_prob: float = CHALK_MAX_PROB,
+                     worst_edge: float = CHALK_WORST_EDGE) -> tuple[Slip | None, list[Edge]]:
+    """CHALK: the day's biggest favorites, stacked. One game-winner leg per game (the side
+    the sportsbooks make likeliest to win), heaviest favorites first, up to `legs`. No edge
+    is claimed: legs only have to sit between `min_prob` and `max_prob` and be priced no
+    worse than `worst_edge` against fair; legs priced worse than fair are marked weak.
+    Needs `need` legs (default: 5, or `legs` if smaller). Returns (slip or None, the
+    favorites found)."""
+    best: dict[tuple, Edge] = {}
+    for e in edges:
+        if e.sm.kind != "winner" or e.suspect or e.score < worst_edge:
+            continue
+        if not min_prob <= e.win_prob <= max_prob:
+            continue
+        cur = best.get(e.sm.game_id)
+        # YES on one team and NO on the other are the same bet: keep the cheaper one.
+        if cur is None or (round(e.win_prob, 3), e.score) > (round(cur.win_prob, 3), cur.score):
+            best[e.sm.game_id] = e
+    chosen = sorted(best.values(), key=lambda e: e.win_prob, reverse=True)[:max(legs, 0)]
+    need = min(5, legs) if need is None else need
+    if legs <= 0 or len(chosen) < need:
+        return None, chosen
+    return Slip(chosen, weak=frozenset(e.sm.market.ticker for e in chosen if e.edge < 0)), chosen
+

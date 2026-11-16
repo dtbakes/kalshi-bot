@@ -43,8 +43,8 @@ TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
 WARNED_TIER = "below the bar"  # every slip posted with a warning, pooled, kept out of the main record
-SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous", WARNED_TIER)
-DAILY_TIERS = ("best 2", "sharp", "bold", "crazy", "ludicrous")  # fun slips: one of each per day is plenty
+SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous", "chalk", WARNED_TIER)
+DAILY_TIERS = ("best 2", "sharp", "bold", "crazy", "ludicrous", "chalk")  # fun slips: one of each per day is plenty
 STALE_AFTER = timedelta(days=10)  # no result this long after the game: treat it as void
 LATER_LOOK = timedelta(minutes=30)  # a re-check sooner than this says nothing about line movement
 
