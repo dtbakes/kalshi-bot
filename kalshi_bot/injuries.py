@@ -29,7 +29,13 @@ import requests
 
 from .teams import TABLES, college_norm, name_matches
 
-URL = "https://site.api.espn.com/apis/site/v2/sports/{path}/injuries"
+# Two ESPN hosts that serve the same public report. The first one refused our old custom
+# User-Agent ("choppa-picks-bot") with HTTP 403 from GitHub's runners, while the plain
+# python-requests default went through, so we no longer set one. If a host still refuses,
+# the second is tried before giving up.
+URLS = ("https://site.api.espn.com/apis/site/v2/sports/{path}/injuries",
+        "https://site.web.api.espn.com/apis/site/v2/sports/{path}/injuries")
+URL = URLS[0]
 PATHS = {"nba": "basketball/nba", "nfl": "football/nfl",
          "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football"}
 NEWS_HOURS = 72  # an "out" this recent may not be fully priced in yet
@@ -128,21 +134,31 @@ def fetch(league_key: str, *, cache_dir: Path | None = None, cache_minutes: floa
         except (ValueError, KeyError):
             data = None
     if data is None:
-        try:
-            resp = requests.get(URL.format(path=path), timeout=timeout,
-                                headers={"User-Agent": "choppa-picks-bot"})
-        except requests.RequestException as e:
-            raise InjuryError(f"couldn't reach ESPN ({type(e).__name__})") from None
-        if resp.status_code >= 400:
-            raise InjuryError(f"ESPN returned HTTP {resp.status_code}")
-        try:
-            data = resp.json()
-        except ValueError:
-            raise InjuryError("ESPN sent something that isn't JSON") from None
+        data = _download(path, timeout)
         if cache:
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps({"fetched_at": time.time(), "data": data}))
     return parse(data, league_key)
+
+
+def _download(path: str, timeout: int) -> dict:
+    """The report JSON, trying each host in URLS. Raises InjuryError with the first host's
+    problem if none of them answer with JSON."""
+    errors = []
+    for url in URLS:
+        try:
+            resp = requests.get(url.format(path=path), timeout=timeout)
+        except requests.RequestException as e:
+            errors.append(f"couldn't reach ESPN ({type(e).__name__})")
+            continue
+        if resp.status_code >= 400:
+            errors.append(f"ESPN returned HTTP {resp.status_code}")
+            continue
+        try:
+            return resp.json()
+        except ValueError:
+            errors.append("ESPN sent something that isn't JSON")
+    raise InjuryError(errors[0])
 
 
 def team_injuries(report: dict[str, list[Injury]], team: str, league_key: str) -> list[Injury] | None:
