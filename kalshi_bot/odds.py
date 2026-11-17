@@ -202,10 +202,21 @@ class FairValue:
     median: float | None = None  # the plain median across every book, for comparison
 
     @property
+    def sharp_label(self) -> str:
+        """Which sharp books set the price, in plain words. Says "Pinnacle-weighted" only
+        when Pinnacle actually priced this bet; otherwise names the other sharp books.
+        "" when no sharp book weighed in."""
+        if not self.sharp:
+            return ""
+        if any(name.lower() == "pinnacle" for name in self.sharp):
+            return "Pinnacle-weighted"
+        return f"sharp-book-weighted ({', '.join(self.sharp)})"
+
+    @property
     def source(self) -> str:
         """Where the fair price came from, in a few words, e.g. "Pinnacle-weighted, 6 books"."""
         if self.sharp:
-            return f"{' + '.join(self.sharp)}-weighted, {self.books} books"
+            return f"{self.sharp_label}, {self.books} books"
         return f"median of {self.books} books, no sharp book"
 
     @property

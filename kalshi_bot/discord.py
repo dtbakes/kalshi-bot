@@ -170,7 +170,7 @@ def _leg(e: Edge, filler: bool = False, weak: bool = False) -> str:
             f"  On Kalshi: buy **{e.kalshi_order}** @ ${e.price:.2f}\n"
             f"  fair {e.win_prob:.0%} · edge {_cents(e.edge)}"
             + (f" · line nudged {e.fair.max_shift:g} pt" if e.fair.max_shift else "")
-            + (f" · {' + '.join(e.fair.sharp)}-weighted" if e.fair.sharp else "")
+            + (f" · {e.fair.sharp_label}" if e.fair.sharp else "")
             + "".join(f"\n  {line}" for line in e.injury.splitlines()))
 
 

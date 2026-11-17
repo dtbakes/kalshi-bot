@@ -196,6 +196,27 @@ def test_fetch_caches_and_reports_errors(monkeypatch, tmp_path):
         injuries.fetch("nfl")
 
 
+def test_fetch_falls_back_to_second_espn_host_and_sends_no_custom_user_agent(monkeypatch):
+    monkeypatch.undo()
+    calls = []
+
+    class Resp:
+        def __init__(self, code):
+            self.status_code = code
+
+        def json(self):
+            return _espn("Denver Nuggets", ("Jokic", "C", "Questionable", NOW))
+
+    def fake_get(url, **kw):
+        calls.append((url, kw.get("headers")))
+        return Resp(403 if "site.api.espn.com" in url else 200)
+
+    monkeypatch.setattr(injuries.requests, "get", fake_get)
+    assert "Denver Nuggets" in injuries.fetch("nba")
+    assert [u.split("/")[2] for u, _ in calls] == ["site.api.espn.com", "site.web.api.espn.com"]
+    assert all(h is None for _, h in calls)  # the old "choppa-picks-bot" User-Agent got 403s
+
+
 def test_espn_outage_is_reported_for_pro_leagues_only(monkeypatch, edges):
     def down(league_key, **kw):
         raise injuries.InjuryError("couldn't reach ESPN (ConnectionError)")
@@ -211,3 +232,13 @@ def test_sample_run_shows_sharp_and_injury_labels(edges):
     main.check_injuries(edges, list(sports.LEAGUES.values()), sample=True)
     assert any(e.injury for e in edges)
     assert any(e.fair.sharp == ["Pinnacle"] for e in edges)
+
+
+def test_sharp_label_says_pinnacle_only_when_pinnacle_priced_it():
+    with_pin = odds.FairValue(0.5, 5, sharp=["LowVig.ag", "Pinnacle"])
+    assert with_pin.sharp_label == "Pinnacle-weighted"
+    assert with_pin.source == "Pinnacle-weighted, 5 books"
+    without = odds.FairValue(0.5, 6, sharp=["BetAnySports", "BetOnline.ag", "LowVig.ag"])
+    assert without.sharp_label == "sharp-book-weighted (BetAnySports, BetOnline.ag, LowVig.ag)"
+    assert without.source == "sharp-book-weighted (BetAnySports, BetOnline.ag, LowVig.ag), 6 books"
+    assert odds.FairValue(0.5, 3).sharp_label == ""
