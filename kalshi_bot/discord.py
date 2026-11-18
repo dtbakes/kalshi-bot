@@ -20,8 +20,11 @@ BOT_NAME = "Choppa"  # change with CHOPPA_NAME in .env
 COLORS = {"header": 0x5865F2, "results": 0xF1C40F, "scoreboard": 0x34495E, "safe": 0x2ECC71, "safe combo": 0x1ABC9C,
           "best 2": 0x16A085, "bold": 0xE67E22, "crazy": 0x9B59B6, "ludicrous": 0xE91E63, "chalk": 0xECF0F1, "sharp": 0x3498DB, "none": 0x95A5A6, "open": 0x607D8B,
           "problem": 0xE74C3C, "lag": 0xF1C40F}
-SLIP_ICONS = {"safe combo": "🔷", "best 2": "✌️", "sharp": "🔵", "bold": "🟠", "crazy": "🟣", "ludicrous": "🚀",
-              "chalk": "🖍️", "below the bar": "⚠️"}  # the pooled scoreboard line for slips posted with a warning
+SLIP_ICONS = {"best 2": "✌️", "bold": "🟠", "chalk": "🖍️",
+              "below the bar": "⚠️",  # the pooled scoreboard line for slips posted with a warning
+              # Retired 2026-11-18, kept so older paper trades still show on the scoreboard.
+              "safe combo": "🔷", "sharp": "🔵", "crazy": "🟣", "ludicrous": "🚀"}
+RETIRED_TIERS = ("safe combo", "sharp", "crazy", "ludicrous")
 _MAX_EMBEDS = 10  # Discord's limit per post
 _MAX_DESC = 4000  # Discord allows 4096 characters per card
 _MAX_TOTAL = 5500  # ...and 6000 characters of card text per post; leave some headroom
@@ -176,13 +179,9 @@ def _leg(e: Edge, filler: bool = False, weak: bool = False) -> str:
 
 def slip_card(tier: str, slip: Slip, stake: float) -> dict:
     blurb = {
-        "safe combo": "SAFE picks stacked. Only take it if Kalshi's combo pays at least the fair payout.",
-        "sharp": ("Like BOLD, but only legs where the sportsbooks' line is exactly Kalshi's line. "
-                  "No line nudging, so these fair prices are the most reliable."),
-        "best 2": "The two strongest legs today, from different games. Small edges, so still fun money.",
+        "best 2": ("The two strongest legs today, from different games (SAFE picks first). "
+                   "Small edges, so still fun money."),
         "bold": "Just for fun, a long shot. No leg is priced worse than fair.",
-        "crazy": "No leg is worse than fair, but it almost never hits. Lottery-ticket money.",
-        "ludicrous": "Ten legs, because why not. No leg is worse than fair, and it still basically never hits.",
         "chalk": ("The day's biggest favorites, one game winner per game, stacked. **No edge claimed:** this is "
                   "favorites-stacking, paper-traded on its own scoreboard line to see if the style pays. "
                   "Legs priced worse than fair are marked 🔻."),
@@ -194,9 +193,7 @@ def slip_card(tier: str, slip: Slip, stake: float) -> dict:
             why.append(f"{_plural(len(slip.filler), '⚪ filler leg')} at about fair")
         if slip.weak:
             why.append(f"{_plural(len(slip.weak), '🔻 weak leg')} priced worse than fair")
-        blurb = {"sharp": "Exact-line legs only, no line nudging.", "bold": "Just for fun, a long shot.",
-                 "crazy": "It almost never hits. Lottery-ticket money.",
-                 "ludicrous": "Ten legs, because why not. It basically never hits. Pocket change only."}.get(tier, blurb)
+        blurb = {"bold": "Just for fun, a long shot."}.get(tier, blurb)
         blurb = (f"⚠️ **Below the bar today:** {', '.join(why)}. Choppa wouldn't take this one. It's shown "
                  f"for fun only and scored on its own scoreboard line, apart from the main record.\n{blurb}")
     elif slip.filler:
@@ -228,7 +225,8 @@ def skipped_card(skipped: list[tuple[str, list[Edge], int]], slip_min_edge: floa
                  "need more). These didn't get there, so they sat out instead of being filled with coin flips.", ""]
     else:
         lines = [f"Not enough games today had a leg within {abs(slip_weak_edge) * 100:.0f}¢ of the sportsbooks' fair "
-                 "price, even counting weak ones, so these couldn't be built at all.", ""]
+                 "price, or none of the legs beat fair. A slip with no real leg is only paying Kalshi's combo "
+                 "markup, so these sat out.", ""]
     for tier, legs, need in skipped:
         found = _plural(len(legs), "favorite") + " found" if tier == "chalk" else _plural(len(legs), "real leg")
         lines.append(f"{SLIP_ICONS[tier]} **{tier.upper()}** · {found}, needs {need} legs in all")
@@ -362,10 +360,22 @@ def scoreboard_card(summary: dict, bankroll: float = 0) -> dict | None:
             line += (f"\nKalshi caught up (moved our way) on {check['moved_our_way']} of {check['marked']}, "
                      f"average {_cents(check['avg_move'])}")
         lines.append(line)
+    legs = summary.get("legs")
+    if legs and legs["settled"]:
+        line = (f"🧩 **Slip legs, one by one** · {_counts(legs)}\n"
+                f"Hit {legs['wins']} (fair odds expected {legs['expected_wins']:.1f})")
+        kinds = [f"{k} {g['wins']}-{g['settled'] - g['wins']}" for k, g in legs["by_type"].items()]
+        if len(kinds) > 1:
+            line += "\nBy leg type (won-lost): " + " · ".join(kinds)
+        check = legs.get("line_check")
+        if check and check.get("marked"):
+            line += (f"\nKalshi's price moved our way on {check['moved_our_way']} of {check['marked']} "
+                     f"(average {_cents(check['avg_move'])})")
+        lines.append(line)
     for tier, icon in SLIP_ICONS.items():
         t = summary.get(tier)
         if t:
-            line = f"{icon} **{tier.upper()}** · {_counts(t)}"
+            line = f"{icon} **{tier.upper()}**" + (" (retired)" if tier in RETIRED_TIERS else "") + f" · {_counts(t)}"
             if tier == "below the bar":
                 line += "\nSlips posted with a warning. Tracked for curiosity, not counted in the overall P/L."
             if t["settled"]:
