@@ -90,15 +90,6 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--bold-legs", type=int, default=4,
                    help="legs on the BOLD slip, each from a different game; 0 to hide it (default 4)")
     s.add_argument("--bold-stake", type=float, default=5.0, help="fun-money dollars for the BOLD slip (default 5)")
-    s.add_argument("--sharp-legs", type=int, default=4,
-                   help="legs on the SHARP slip (only legs at Kalshi's exact line); 0 to hide it (default 4)")
-    s.add_argument("--crazy-legs", type=int, default=7,
-                   help="legs on the CRAZY slip (needs at least 6 games); 0 to hide it (default 7)")
-    s.add_argument("--crazy-stake", type=float, default=2.0, help="fun-money dollars for the CRAZY slip (default 2)")
-    s.add_argument("--ludicrous-legs", type=int, default=10,
-                   help="legs on the LUDICROUS slip (needs at least 8 games); 0 to hide it (default 10)")
-    s.add_argument("--ludicrous-stake", type=float, default=1.0,
-                   help="fun-money dollars for the LUDICROUS slip (default 1)")
     s.add_argument("--chalk-legs", type=int, default=7,
                    help="legs on the CHALK slip, the day's biggest favorites (needs at least 5 games); "
                         "0 to hide it (default 7)")
@@ -107,19 +98,19 @@ def parse_args() -> argparse.Namespace:
                    help="a real slip leg beats fair by this much after fees, in dollars; nudged lines need "
                         "1.5 cents more per point (default 0.005 = half a cent)")
     s.add_argument("--slip-filler-edge", type=float, default=sports.SLIP_FILLER_EDGE,
-                   help="filler legs that top up SHARP/BOLD/CRAZY must be at least this good (default 0 = at "
+                   help="filler legs that top up BOLD must be at least this good (default 0 = at "
                         "least fair, never negative)")
     s.add_argument("--no-filler", action="store_true",
-                   help="no filler legs: SHARP/BOLD/CRAZY sit out unless every leg is a real one")
+                   help="no filler legs: BOLD sits out unless every leg is a real one")
     s.add_argument("--slip-min-real", type=int, default=sports.SLIP_MIN_REAL,
-                   help="real legs a SHARP/BOLD/CRAZY slip needs before filler may complete it (default 2)")
+                   help="real legs a BOLD slip needs before filler may complete it (default 2)")
     s.add_argument("--slip-weak-edge", type=float, default=sports.SLIP_WEAK_EDGE,
-                   help="a SHARP/BOLD/CRAZY slip that misses the bar is still shown, with a warning, using legs "
+                   help="a BOLD slip that misses the bar (but still has a real leg) is still shown, with a warning, using legs "
                         "down to this edge (default -0.02 = within 2 cents of fair). Scored on its own scoreboard line")
     s.add_argument("--hide-weak-slips", action="store_true",
                    help="don't show slips that miss the bar at all: they sit out instead")
     s.add_argument("--best2-stake", type=float, default=5.0,
-                   help="fun-money dollars for the BEST 2 mini slip; 0 to hide it (default 5)")
+                   help="fun-money dollars for the BEST 2 mini slip (SAFE picks first); 0 to hide it (default 5)")
     s.add_argument("--discord", action="store_true",
                    help="post to Discord even with --sample (normal runs post whenever DISCORD_WEBHOOK_URL is set)")
     s.add_argument("--no-discord", action="store_true", help="don't post this run to Discord")
@@ -407,23 +398,16 @@ def run_sports(args: argparse.Namespace) -> int:
         print("That's normal: Kalshi's sports prices usually track the books closely.")
 
     slips: list[tuple[str, sports.Slip, float]] = []
-    combo = sports.build_safe_combo(picks)
-    if combo:
-        sizing = size_bet(combo.win_prob, combo.price, bankroll=args.bankroll, kelly_mult=args.kelly,
-                          max_stake=args.bankroll * args.min_stake_pct / 100, available=None)
-        if sizing:
-            print("\n" + fmt_slip("SAFE COMBO  ·  SAFE picks stacked", combo, sizing.cost,
-                                   f"the edge is gone; skip it. Stake ${sizing.cost:.2f} ({args.kelly:g}x Kelly, "
-                                   f"capped at {args.min_stake_pct:g}%)."))
-            slips.append(("safe combo", combo, sizing.cost))
-    # SHARP, BOLD and CRAZY: real legs beat fair by --slip-min-edge; filler legs (at least
-    # fair, tagged) may top a slip up once it has --slip-min-real real ones. Otherwise it sits out.
+    # BEST 2: SAFE picks first, then the strongest real legs. BOLD: real legs beat fair by
+    # --slip-min-edge; filler legs (at least fair, tagged) may top it up once it has
+    # --slip-min-real real ones. Otherwise it's shown below the bar, or sits out.
     filler_edge = args.slip_min_edge if args.no_filler else args.slip_filler_edge
-    best2 = sports.build_best2(edges, min_edge=args.slip_min_edge) if args.best2_stake > 0 else None
-    if best2 and combo and ({e.sm.market.ticker for e in best2.legs} == {e.sm.market.ticker for e in combo.legs}):
-        best2 = None  # the SAFE COMBO already is these two legs
+    best2 = sports.build_best2(edges, picks=picks, min_edge=args.slip_min_edge) if args.best2_stake > 0 else None
     if best2:
-        print("\n" + fmt_slip("BEST 2  ·  the two strongest legs today", best2, args.best2_stake,
+        safe_legs = {p.edge.sm.market.ticker for p in picks}
+        both_safe = all(e.sm.market.ticker in safe_legs for e in best2.legs)
+        print("\n" + fmt_slip("BEST 2  ·  " + ("two SAFE picks stacked" if both_safe else "the two strongest legs today"),
+                               best2, args.best2_stake,
                                f"the small edge is gone. Fun money only (${args.best2_stake:.2f})."))
         slips.append(("best 2", best2, args.best2_stake))
     skipped: list[tuple[str, list, int]] = []
@@ -447,29 +431,10 @@ def run_sports(args: argparse.Namespace) -> int:
         return ("this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line." if slip.below_bar else note)
 
     bold = fun_slip("bold", args.bold_legs, args.bold_legs)
-    sharp = fun_slip("sharp", args.sharp_legs, args.sharp_legs, exact_only=True)
-    crazy = fun_slip("crazy", args.crazy_legs, min(6, args.crazy_legs))
-    ludicrous = fun_slip("ludicrous", args.ludicrous_legs, min(8, args.ludicrous_legs))
-    if sharp and bold and [e.sm.market.ticker for e in bold.legs] == [e.sm.market.ticker for e in sharp.legs]:
-        print("\nSHARP: same legs as BOLD today (every BOLD leg is at Kalshi's exact line).")
-    elif sharp:
-        print("\n" + fmt_slip("SHARP  ·  exact-line legs only, no line nudging", sharp, args.bold_stake,
-                               warned(sharp, f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f}).")))
-        slips.append(("sharp", sharp, args.bold_stake))
     if bold:
         print("\n" + fmt_slip("BOLD  ·  just for fun, a long shot", bold, args.bold_stake,
                                warned(bold, f"you're paying extra for the fun. Fun money only (${args.bold_stake:.2f}).")))
         slips.append(("bold", bold, args.bold_stake))
-    if crazy:
-        print("\n" + fmt_slip("CRAZY  ·  it almost never hits", crazy, args.crazy_stake,
-                               warned(crazy, "you're paying extra for the fun. "
-                                             f"Lottery-ticket money only (${args.crazy_stake:.2f}).")))
-        slips.append(("crazy", crazy, args.crazy_stake))
-    if ludicrous:
-        print("\n" + fmt_slip("LUDICROUS  ·  because why not", ludicrous, args.ludicrous_stake,
-                               warned(ludicrous, "you're paying extra for the fun. "
-                                                 f"Pocket change only (${args.ludicrous_stake:.2f}).")))
-        slips.append(("ludicrous", ludicrous, args.ludicrous_stake))
     if args.chalk_legs > 0:
         chalk, favorites = sports.build_chalk_slip(edges, legs=args.chalk_legs)
         if chalk:
@@ -489,8 +454,9 @@ def run_sports(args: argparse.Namespace) -> int:
                   f"{min(args.slip_min_real, need)} of them beating fair by {args.slip_min_edge * 100:.1f} cents; "
                   f"found {len(chosen)} that beat it.")
         else:
-            print(f"\n{tier.upper()}: sitting out. Couldn't find {need} games with a leg within "
-                  f"{abs(args.slip_weak_edge) * 100:.0f} cents of fair, even counting weak ones.")
+            print(f"\n{tier.upper()}: sitting out. Needs {need} games with a leg within "
+                  f"{abs(args.slip_weak_edge) * 100:.0f} cents of fair, and at least one leg beating fair by "
+                  f"{args.slip_min_edge * 100:.1f} cents; found {len(chosen)} that beat it.")
 
     near, seen = [], set()
     for e in edges:
