@@ -1,16 +1,4 @@
 {
-"KXNCAAMBGAME-26NOV17MURRHOF-HOF": {
-"fair": 0.1475,
-"mid": 0.155,
-"books": 9,
-"at": "2026-11-17T16:45:30+00:00"
-},
-"KXNCAAMBGAME-26NOV17MURRHOF-MURR": {
-"fair": 0.8525,
-"mid": 0.845,
-"books": 9,
-"at": "2026-11-17T16:45:30+00:00"
-},
 "KXNCAAMBGAME-26NOV17HOURUTG-RUTG": {
 "fair": 0.061,
 "mid": 0.055,
@@ -2748,16 +2736,16 @@
 "at": "2026-11-18T05:26:52+00:00"
 },
 "KXNCAAMBGAME-26NOV18RUTGND-RUTG": {
-"fair": 0.4269,
-"mid": 0.395,
+"fair": 0.4261,
+"mid": 0.415,
 "books": 9,
-"at": "2026-11-18T16:45:28+00:00"
+"at": "2026-11-18T17:15:32+00:00"
 },
 "KXNCAAMBGAME-26NOV18RUTGND-ND": {
-"fair": 0.5731,
-"mid": 0.605,
+"fair": 0.5739,
+"mid": 0.585,
 "books": 9,
-"at": "2026-11-18T16:45:28+00:00"
+"at": "2026-11-18T17:15:32+00:00"
 },
 "KXNCAAFGAME-26NOV20UNMWYO-UNM": {
 "fair": 0.7283,
