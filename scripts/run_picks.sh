@@ -37,9 +37,9 @@ safe=$(grep -cE '^[0-9]+\. (NBA|NFL|NCAA)' "$out")
 if [ $status -ne 0 ]; then
   msg="The run failed. Open output/runs/latest.txt to see why."
 elif [ "$safe" -gt 0 ]; then
-  msg="$safe SAFE pick(s), plus BEST 2/BOLD/CHALK slips. Opening the results."
+  msg="$safe SAFE pick(s), plus combo/BOLD/CRAZY slips. Opening the results."
 else
-  msg="No SAFE picks right now. BEST 2/BOLD/CHALK slips are in output/runs/latest.txt."
+  msg="No SAFE picks right now. BOLD/CRAZY slips are in output/runs/latest.txt."
 fi
 osascript -e "display notification \"$msg\" with title \"Kalshi picks\" sound name \"Glass\"" 2>/dev/null
 # With Discord set up, the picks are already on your phone, so TextEdit stays closed

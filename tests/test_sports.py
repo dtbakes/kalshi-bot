@@ -357,22 +357,23 @@ def test_bold_slip_one_leg_per_game_and_settles(tmp_path, sample):
     assert "BOLD slips: 1 logged, 1 settled" in tracker.scoreboard(tmp_path)
 
 
-def test_best2_stacks_safe_picks_first(tmp_path, sample):
-    """BEST 2 took over the SAFE COMBO's job: with two SAFE picks, it's them."""
+def test_safe_combo_and_crazy_tiers(tmp_path, sample):
     from kalshi_bot import tracker
     markets, games, books = sample
     edges = sports.find_edges(markets, games, [NBA, NFL])
     picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get)
-    best = sports.build_best2(edges, picks=picks)
-    assert best and {e.sm.market.ticker for e in best.legs} == {p.edge.sm.market.ticker for p in picks[:2]}
-    assert len({e.sm.game_id for e in best.legs}) == 2
-    one = sports.build_best2(edges, picks=picks[:1])  # one SAFE pick, topped up with the best other real leg
-    assert one and one.legs[0] is picks[0].edge and len({e.sm.game_id for e in one.legs}) == 2
+    combo = sports.build_safe_combo(picks)
+    assert combo and len(combo.legs) == 2 and all(e.edge > 0 for e in combo.legs)
+    assert len({e.sm.game_id for e in combo.legs}) == 2
+    assert sports.build_safe_combo(picks[:1]) is None  # a combo needs 2 games
 
-    assert tracker.record_bold_slip(best, 5, tmp_path, tier="best 2")
+    # CRAZY needs at least 6 games; the sample has 3.
+    assert sports.build_bold_slip(edges, legs=7, min_legs=6) is None
+    assert sports.build_bold_slip(edges, legs=7, min_legs=3)
+
+    assert tracker.record_bold_slip(combo, 15, tmp_path, tier="safe combo")
     board = tracker.scoreboard(tmp_path)
-    assert "BEST 2 slips: 1 logged, 0 settled" in board
-    assert "Slip legs, one by one: 2 logged, 0 settled, 2 open" in board
+    assert "SAFE COMBO slips: 1 logged, 0 settled" in board
 
 
 def test_discord_message_cards(sample, monkeypatch):
@@ -380,12 +381,12 @@ def test_discord_message_cards(sample, monkeypatch):
     markets, games, books = sample
     edges = sports.find_edges(markets, games, [NBA, NFL])
     picks = sports.choose_picks(edges, bankroll=1500, top_of_book=books.get)
-    slips = [("best 2", sports.build_best2(edges, picks=picks), 5.0),
+    slips = [("safe combo", sports.build_safe_combo(picks), 14.89),
              ("bold", sports.build_bold_slip(edges, legs=4), 5.0)]
     msg = discord.build_message(picks=picks, slips=slips, bankroll=1500, compared=6, min_edge=0.02, sample=True)
     titles = [e["title"] for e in msg["embeds"]]
     assert "SAMPLE" in titles[0]
-    assert titles[1].startswith("🟢 SAFE 1") and titles[3].startswith("✌️ BEST 2") and titles[4].startswith("🟠 BOLD")
+    assert titles[1].startswith("🟢 SAFE 1") and titles[3].startswith("🔷 SAFE COMBO") and titles[4].startswith("🟠 BOLD")
     assert all(len(e["description"]) <= 4096 for e in msg["embeds"])
     assert "<t:" in msg["embeds"][1]["description"]  # shows in the viewer's time zone
 
@@ -461,13 +462,18 @@ def test_safe_picks_skip_long_shots():
     assert len(sports.choose_picks(edges, bankroll=1500, min_prob=0.01, max_prob=0.99)) == 1
 
 
-def test_nudged_legs_are_marked_on_slip_cards(sample):
+def test_sharp_slip_uses_exact_line_legs_only(sample):
     from kalshi_bot import discord
     markets, games, _ = sample
     edges = sports.find_edges(markets, games, [NBA, NFL])
     bold = sports.build_bold_slip(edges, legs=4)
     assert any(e.fair.max_shift > 0 for e in bold.legs)  # the Under 221.5 leg was nudged 1 pt
+    sharp = sports.build_bold_slip(edges, legs=4, exact_only=True, min_legs=2)
+    assert sharp and all(e.fair.max_shift == 0 for e in sharp.legs)
+    assert len({e.sm.game_id for e in sharp.legs}) == len(sharp.legs)
     assert "line nudged 1 pt" in discord.slip_card("bold", bold, 5)["description"]
+    card = discord.slip_card("sharp", sharp, 5)
+    assert card["title"].startswith("🔵 SHARP") and "nudged" not in card["description"].split("\n", 2)[2]
 
 
 def test_slip_legs_floor_drops_weak_and_negative_legs(sample):

@@ -515,9 +515,9 @@ def load_sample(path) -> tuple[list[dict], dict[str, list[dict]], dict[str, TopO
 @dataclass
 class Slip:
     """A multi-leg slip (Kalshi combo) with every leg from a different game.
-    BEST 2 takes the two strongest legs (SAFE picks first). BOLD uses the best-value side
-    from each game, priced at or near the sportsbooks' fair price; stacking legs multiplies
-    the risk, so it's a long shot, not an edge bet. CHALK stacks favorites, no edge claimed."""
+    SAFE COMBO slips are built from SAFE picks (each with a real edge). BOLD and CRAZY
+    slips use the best-value side from each game, priced at or near the sportsbooks' fair
+    price; stacking legs multiplies the risk, so those are long shots, not edge bets."""
     legs: list[Edge]
     filler: frozenset = frozenset()  # tickers of legs that only fill the slip (see `fill_slip`)
     weak: frozenset = frozenset()  # tickers of legs priced a little worse than fair (see `weak_slip`)
@@ -563,7 +563,6 @@ SLIP_MIN_EDGE = 0.005  # a "real" slip leg beats fair by this much (after fee an
 SLIP_FILLER_EDGE = 0.0  # a filler leg is at least fair: it tops a fun slip up, and is never negative
 SLIP_WEAK_EDGE = -0.02  # the worst leg a below-the-bar slip may use: within 2 cents of fair
 SLIP_MIN_REAL = 2  # a fun slip needs this many real legs before filler may complete it
-WEAK_MIN_REAL = 1  # a below-the-bar slip still needs one real leg, or it sits out
 
 
 def slip_legs(edges: list[Edge], *, limit: int, min_edge: float = -0.02,
@@ -584,7 +583,7 @@ def slip_legs(edges: list[Edge], *, limit: int, min_edge: float = -0.02,
         if e.suspect:
             continue  # an edge that big is likelier a data problem; don't build a slip on it
         if exact_only and e.fair.max_shift > 0:
-            continue  # only legs where the sportsbooks' line is exactly Kalshi's line
+            continue  # SHARP: only legs where the sportsbooks' line is exactly Kalshi's line
         chosen.append(e)
         games.add(e.sm.game_id)
     return chosen
@@ -594,7 +593,8 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
                     min_prob: float = 0.30, max_prob: float = 0.80,
                     min_legs: int | None = None, exact_only: bool = False) -> Slip | None:
     """Best edge from each game, up to `legs` games (see `slip_legs`). None if fewer than
-    `min_legs` games qualify (default: 3, or `legs` if smaller). The run itself passes
+    `min_legs` games qualify (default: 3, or `legs` if smaller). Used for BOLD (4 legs),
+    CRAZY (6 to 8) and, with `exact_only`, SHARP. The run itself passes
     `min_edge=SLIP_MIN_EDGE` and the full leg count, so a slip is skipped rather than
     padded with legs that are only "close to fair"."""
     chosen = slip_legs(edges, limit=legs, min_edge=min_edge, min_prob=min_prob,
@@ -606,7 +606,7 @@ def build_bold_slip(edges: list[Edge], *, legs: int = 4, min_edge: float = -0.02
 def fill_slip(edges: list[Edge], *, legs: int, need: int | None = None,
               min_edge: float = SLIP_MIN_EDGE, filler_edge: float = SLIP_FILLER_EDGE,
               min_real: int = SLIP_MIN_REAL, exact_only: bool = False) -> tuple[Slip | None, list[Edge]]:
-    """A BOLD slip: real legs first (score >= `min_edge`), topped up to
+    """A SHARP, BOLD or CRAZY slip: real legs first (score >= `min_edge`), topped up to
     `legs` with filler legs (score >= `filler_edge`, so at least fair) and marked as such.
     Needs `need` legs in all (default: `legs`) and `min_real` real ones. Returns
     (slip or None, the real legs found), so a slip that sits out can say what it had."""
@@ -621,18 +621,14 @@ def fill_slip(edges: list[Edge], *, legs: int, need: int | None = None,
 
 def weak_slip(edges: list[Edge], *, legs: int, need: int | None = None,
               min_edge: float = SLIP_MIN_EDGE, filler_edge: float = SLIP_FILLER_EDGE,
-              weak_edge: float = SLIP_WEAK_EDGE, exact_only: bool = False,
-              min_real: int = WEAK_MIN_REAL) -> Slip | None:
+              weak_edge: float = SLIP_WEAK_EDGE, exact_only: bool = False) -> Slip | None:
     """What a slip that missed the bar would look like, to show with a warning instead of
     hiding it: the best legs available down to `weak_edge` (a little worse than fair),
     with filler and weak legs marked and `below_bar` set. None if even that can't find
-    `need` legs, or if fewer than `min_real` of them are real: a slip made only of legs at
-    or worse than fair is just paying Kalshi's combo markup, so it sits out instead."""
+    `need` legs."""
     floor = min(min_edge, filler_edge, weak_edge)
     chosen = slip_legs(edges, limit=legs, min_edge=floor, exact_only=exact_only)
     if len(chosen) < (legs if need is None else need):
-        return None
-    if sum(e.score >= min_edge for e in chosen) < min_real:
         return None
     return Slip(chosen,
                 filler=frozenset(e.sm.market.ticker for e in chosen if filler_edge <= e.score < min_edge),
@@ -653,20 +649,23 @@ def shared_legs(slips: list[Slip], min_slips: int = 3) -> list[tuple[Edge, int]]
     return sorted(shared, key=lambda pair: pair[1], reverse=True)
 
 
-def build_best2(edges: list[Edge], *, picks: list[SportsPick] | None = None,
-                min_edge: float = SLIP_MIN_EDGE) -> Slip | None:
-    """BEST 2: the two strongest legs from different games, whenever there are two. SAFE
-    picks go first (strongest edge first), so on a day with two SAFE picks this is them
-    stacked (the old SAFE COMBO); the rest is filled with the best real slip legs."""
+def build_best2(edges: list[Edge], *, min_edge: float = SLIP_MIN_EDGE) -> Slip | None:
+    """BEST 2: the two strongest real legs from different games, whenever there are two.
+    Small enough to post on days the bigger slips can't fill up without filler."""
+    chosen = slip_legs(edges, limit=2, min_edge=min_edge)
+    return Slip(chosen) if len(chosen) == 2 else None
+
+
+def build_safe_combo(picks: list[SportsPick], *, max_legs: int = 3) -> Slip | None:
+    """The best SAFE picks from different games, 2 or 3 legs. Every leg has an edge on its
+    own, so the combo does too, if Kalshi prices it close to the legs multiplied."""
     chosen: list[Edge] = []
     games: set[tuple] = set()
-    pool = [p.edge for p in sorted(picks or [], key=lambda p: p.edge.edge, reverse=True)]
-    pool += slip_legs(edges, limit=len(edges), min_edge=min_edge)
-    for e in pool:
-        if len(chosen) < 2 and e.sm.game_id not in games:
-            chosen.append(e)
-            games.add(e.sm.game_id)
-    return Slip(chosen) if len(chosen) == 2 else None
+    for p in sorted(picks, key=lambda p: p.edge.edge, reverse=True):
+        if len(chosen) < max_legs and p.edge.sm.game_id not in games:
+            chosen.append(p.edge)
+            games.add(p.edge.sm.game_id)
+    return Slip(chosen) if len(chosen) >= 2 else None
 
 
 CHALK_MIN_PROB = 0.55  # a CHALK leg is a real favorite...

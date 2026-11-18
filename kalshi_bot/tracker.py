@@ -6,11 +6,7 @@ Two CSV files in output/ (open them in Excel, Numbers or VS Code):
 - paper_trades.csv: every pick, with a pretend stake and its profit or loss once settled.
 - sports_trades.csv: sports-mode SAFE picks (sportsbook fair price vs Kalshi), sized by Kelly,
   plus what the books and Kalshi said the last time each one was looked at again.
-- bold_slips.csv: the multi-leg slips (BEST 2, BOLD, CHALK; older rows also hold the
-  retired SAFE COMBO, SHARP, CRAZY and LUDICROUS).
-- slip_legs.csv: every leg of every logged slip, scored on its own. A slip needs every leg
-  to hit, so it takes hundreds of slips to judge them; legs settle one by one and say much
-  sooner whether Choppa's legs are any good.
+- bold_slips.csv: the multi-leg slips (SAFE COMBO, SHARP, BOLD, CRAZY).
 
 A row's `result` is empty while it's open, then "won", "lost" or "void" (Kalshi settled
 it with no winner, or never settled it).
@@ -43,19 +39,11 @@ SPORTS_FIELDS = ["logged_at", "ticker", "league", "game", "starts", "bet_type", 
 SPORTS_TIERS = ("safe", "lag")
 BOLD_FIELDS = ["logged_at", "tier", "legs", "bets", "fair_prob", "price", "stake", "result", "pnl", "settled_at",
                "warned"]  # "1" for a slip posted below the bar: scored on its own line, not with its tier
-LEG_FIELDS = ["logged_at", "tiers", "ticker", "side", "league", "game", "starts", "bet_type", "bet",
-              "price", "fair_prob", "edge", "leg_type",  # real, filler, weak (worse than fair) or favorite (CHALK)
-              "entry_mark", "last_fair", "last_mark", "last_checked", "result", "settled_at"]
-LEG_TYPES = ("real", "filler", "weak", "favorite")
 TRADE_FIELDS = ["logged_at", "ticker", "market", "side", "price", "contracts", "cost",
                 "bot_win_prob", "edge", "confidence", "result", "pnl"]
 
 WARNED_TIER = "below the bar"  # every slip posted with a warning, pooled, kept out of the main record
-SLIP_TIERS = ("best 2", "bold", "chalk", WARNED_TIER,
-              # Retired 2026-11-18 (still scored, from older rows): SAFE COMBO went into BEST 2;
-              # SHARP, CRAZY and LUDICROUS shared BOLD's legs, so they were the same bet again.
-              "safe combo", "sharp", "crazy", "ludicrous")
-RETIRED_TIERS = ("safe combo", "sharp", "crazy", "ludicrous")
+SLIP_TIERS = ("safe combo", "best 2", "sharp", "bold", "crazy", "ludicrous", "chalk", WARNED_TIER)
 DAILY_TIERS = ("best 2", "sharp", "bold", "crazy", "ludicrous", "chalk")  # fun slips: one of each per day is plenty
 STALE_AFTER = timedelta(days=10)  # no result this long after the game: treat it as void
 LATER_LOOK = timedelta(minutes=30)  # a re-check sooner than this says nothing about line movement
@@ -186,29 +174,25 @@ def record_sports_picks(picks, out_dir: Path, tier: str = "safe") -> int:
 def record_marks(edges, out_dir: Path, now: datetime | None = None) -> int:
     """The line check. For every open SAFE paper trade whose game is still ahead, note what
     the sportsbooks and Kalshi say right now (`edges` is this run's sports.find_edges list).
-    Open slip legs (slip_legs.csv) get the same check.
     Comparing the last look before the game with the entry price is the quickest honest
     test of the picks: a real edge is still there later and Kalshi's price drifts toward
     it, a fake one fades. Returns how many rows were updated."""
+    path = out_dir / "sports_trades.csv"
+    rows = _read(path)
     current = {(e.sm.market.ticker, e.side): e for e in edges}
     stamp = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
-    total = 0
-    for name, fields in (("sports_trades.csv", SPORTS_FIELDS), ("slip_legs.csv", LEG_FIELDS)):
-        path = out_dir / name
-        rows = _read(path)
-        updated = 0
-        for r in rows:
-            e = None if r["result"] else current.get((r["ticker"], r["side"]))
-            if e is None:
-                continue
-            r["last_fair"] = round(e.win_prob, 4)
-            r["last_mark"] = "" if e.mark is None else round(e.mark, 4)
-            r["last_checked"] = stamp
-            updated += 1
-        if updated:
-            _write(path, fields, rows)
-        total += updated
-    return total
+    updated = 0
+    for r in rows:
+        e = None if r["result"] else current.get((r["ticker"], r["side"]))
+        if e is None:
+            continue
+        r["last_fair"] = round(e.win_prob, 4)
+        r["last_mark"] = "" if e.mark is None else round(e.mark, 4)
+        r["last_checked"] = stamp
+        updated += 1
+    if updated:
+        _write(path, SPORTS_FIELDS, rows)
+    return updated
 
 
 def open_trades(out_dir: Path) -> dict:
@@ -253,40 +237,7 @@ def record_bold_slip(slip, stake: float, out_dir: Path, tier: str = "bold",
         "warned": "1" if warned else "",
     })
     _write(path, BOLD_FIELDS, rows)
-    record_slip_legs(slip, out_dir, tier=tier, now=now)
     return True
-
-
-def record_slip_legs(slip, out_dir: Path, tier: str, now: datetime | None = None) -> int:
-    """Log each leg of a slip to slip_legs.csv, to be scored one by one. A leg that's
-    already open (same ticker and side, from another slip) isn't logged twice: its row
-    just adds this tier to `tiers`. Returns how many legs were added."""
-    now = now or datetime.now(timezone.utc)
-    path = out_dir / "slip_legs.csv"
-    rows = _read(path)
-    open_rows = {(r["ticker"], r["side"]): r for r in rows if not r["result"]}
-    added = 0
-    for e in slip.legs:
-        ticker = e.sm.market.ticker
-        row = open_rows.get((ticker, e.side))
-        if row:
-            if tier not in row["tiers"].split(";"):
-                row["tiers"] = f"{row['tiers']};{tier}" if row["tiers"] else tier
-            continue
-        kind = ("filler" if ticker in slip.filler else "weak" if ticker in slip.weak
-                else "favorite" if tier == "chalk" else "real")
-        row = {
-            "logged_at": now.isoformat(timespec="seconds"), "tiers": tier, "ticker": ticker, "side": e.side,
-            "league": e.sm.league.name, "game": e.matchup, "starts": e.starts.isoformat() if e.starts else "",
-            "bet_type": e.sm.kind, "bet": e.bet, "price": e.price, "fair_prob": round(e.win_prob, 4),
-            "edge": round(e.edge, 4), "leg_type": kind,
-            "entry_mark": "" if e.mark is None else round(e.mark, 4), "result": "",
-        }
-        rows.append(row)
-        open_rows[(ticker, e.side)] = row
-        added += 1
-    _write(path, LEG_FIELDS, rows)
-    return added
 
 
 def _payout(result: str | None, side: str) -> float | None:
@@ -376,10 +327,8 @@ def settle(out_dir: Path, fetch=fetch_result, newly: list[dict] | None = None,
     sports_path, bold_path = out_dir / "sports_trades.csv", out_dir / "bold_slips.csv"
     est_rows, trade_rows, sports_rows = _read(est_path), _read(trade_path), _read(sports_path)
     bold_rows = _read(bold_path)
-    leg_path = out_dir / "slip_legs.csv"
-    leg_rows = _read(leg_path)
     results: dict[str, str | None] = {}
-    tickers = {r["ticker"] for r in est_rows + trade_rows + sports_rows + leg_rows if not r["result"]}
+    tickers = {r["ticker"] for r in est_rows + trade_rows + sports_rows if not r["result"]}
     tickers |= {leg.rsplit(":", 1)[0] for r in bold_rows if not r["result"] for leg in r["legs"].split(";")}
     for ticker in tickers:
         if _not_played_yet(ticker, now):
@@ -424,52 +373,7 @@ def settle(out_dir: Path, fetch=fetch_result, newly: list[dict] | None = None,
     if bold_rows:
         settled += _settle_slips(bold_rows, results, newly, now)
         _write(bold_path, BOLD_FIELDS, bold_rows)
-    if leg_rows and _settle_legs(leg_rows, results, now):
-        _write(leg_path, LEG_FIELDS, leg_rows)  # legs aren't counted in `settled`: they're not trades
     return settled
-
-
-def _settle_legs(rows: list[dict], results: dict[str, str | None], now: datetime) -> int:
-    """Score open slip legs: won or lost, or void for a cancelled or never-settled game."""
-    settled = 0
-    for r in rows:
-        if r["result"]:
-            continue
-        result = results.get(r["ticker"])
-        payout = _payout(result, r["side"])
-        if payout in (0.0, 1.0):
-            r["result"] = "won" if payout == 1.0 else "lost"
-        elif result or _game_long_over(r["ticker"], now):
-            r["result"] = "void"
-        else:
-            continue
-        r["settled_at"] = now.isoformat(timespec="seconds")
-        settled += 1
-    return settled
-
-
-def leg_summary(rows: list[dict]) -> dict | None:
-    """How slip legs did one by one: {"logged", "settled", "open", "wins", "expected_wins",
-    "by_type": {leg_type: {"settled", "wins", "expected_wins"}}, "line_check"}. Expected
-    wins come from the books' fair chance when the leg was picked: legs that beat it are
-    better than fair, legs that trail it are worse (with a small sample, mostly luck)."""
-    if not rows:
-        return None
-    done = _scored(rows)
-    by_type: dict[str, dict] = {}
-    for r in done:
-        g = by_type.setdefault(r.get("leg_type") or "real", {"settled": 0, "wins": 0, "expected_wins": 0.0})
-        g["settled"] += 1
-        g["wins"] += r["result"] == "won"
-        g["expected_wins"] += float(r["fair_prob"])
-    out = {"logged": len(rows), "settled": len(done), "open": sum(not r["result"] for r in rows),
-           "wins": sum(r["result"] == "won" for r in done),
-           "expected_wins": sum(float(r["fair_prob"]) for r in done),
-           "by_type": {t: by_type[t] for t in LEG_TYPES if t in by_type}}
-    check = _line_check(rows)
-    if check:
-        out["line_check"] = check
-    return out
 
 
 def _groups(rows: list[dict], key: str) -> dict[str, dict]:
@@ -562,9 +466,6 @@ def summary(out_dir: Path) -> dict:
             if tier != WARNED_TIER:  # kept apart: it doesn't move the overall record
                 total_pnl += out[tier]["pnl"]
                 at_risk += sum(_num(r.get("stake"), 0.0) for r in rows if not r["result"])
-    legs = leg_summary(_read(out_dir / "slip_legs.csv"))
-    if legs:
-        out["legs"] = legs
     if any(t in out for t in (*SPORTS_TIERS, *SLIP_TIERS)):
         out["overall"] = {"pnl": round(total_pnl, 2), "at_risk": round(at_risk, 2)}
     return out
@@ -634,24 +535,12 @@ def scoreboard(out_dir: Path) -> str:
         t = totals.get(tier)
         if not t:
             continue
-        apart = (" (warned slips, not in the overall P/L)" if tier == WARNED_TIER
-                 else " (retired, older slips only)" if tier in RETIRED_TIERS else "")
+        apart = " (warned slips, not in the overall P/L)" if tier == WARNED_TIER else ""
         lines += ["", f"{tier.upper()} slips{apart}: {t['logged']} logged, {t['settled']} settled"
                       + (f", {t['void']} void" if t["void"] else "")]
         if t["settled"]:
             lines.append(f"  Hit {t['wins']} of {t['settled']}; fair odds expected {t['expected_wins']:.1f} hits. "
                          f"P/L at legs-multiplied prices: ${t['pnl']:+.2f}")
-    legs = totals.get("legs")
-    if legs:
-        lines += ["", f"Slip legs, one by one: {legs['logged']} logged, {legs['settled']} settled, {legs['open']} open"]
-        if legs["settled"]:
-            lines.append(f"  Hit {legs['wins']} of {legs['settled']}; fair odds expected {legs['expected_wins']:.1f}")
-            for kind, g in legs["by_type"].items():
-                lines.append(f"  {kind}: hit {g['wins']} of {g['settled']} (expected {g['expected_wins']:.1f})")
-        check = legs.get("line_check")
-        if check and check["marked"]:
-            lines.append(f"  Kalshi's price moved our way on {check['moved_our_way']} of {check['marked']} legs "
-                         f"(average {check['avg_move'] * 100:+.1f}c)")
     overall = totals.get("overall")
     if overall:
         lines += ["", f"Sports paper P/L overall: ${overall['pnl']:+.2f}  |  "
