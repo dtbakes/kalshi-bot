@@ -1,82 +1,97 @@
-  NBA: 812 open Kalshi markets, 31 games in the next 3 days
-  NBA: 12 games with sportsbook odds (247 credits left this month)
-  NFL: 647 open Kalshi markets, 1 games in the next 3 days
-  NFL: 1 games with sportsbook odds (244 credits left this month)
-  NCAA basketball: 2363 open Kalshi markets, 185 games in the next 3 days
-  NCAA basketball: 76 games with sportsbook odds (241 credits left this month)
-  NCAA football: 4775 open Kalshi markets, 127 games in the next 3 days
-  NCAA football: 48 games with sportsbook odds (238 credits left this month)
-  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 224 Kalshi sides have injury news.
+  NBA: 316 open Kalshi markets, 26 games in the next 3 days
+  NBA: 4 games with sportsbook odds (230 credits left this month)
+  NFL: 735 open Kalshi markets, 12 games in the next 3 days
+  NFL: 11 games with sportsbook odds (227 credits left this month)
+  NCAA basketball: 1828 open Kalshi markets, 165 games in the next 3 days
+  NCAA basketball: 63 games with sportsbook odds (224 credits left this month)
+  NCAA football: 4899 open Kalshi markets, 125 games in the next 3 days
+  NCAA football: 65 games with sportsbook odds (221 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 222 Kalshi sides have injury news.
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-11-18 14:30  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-11-19 14:29  ·  bankroll $1,500
 ========================================================================
-Compared 642 Kalshi markets with sportsbook prices.
+Compared 717 Kalshi markets with sportsbook prices.
 
-SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
-That's normal: Kalshi's sports prices usually track the books closely.
+SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
+
+1. NCAA football  ·  Chattanooga Mocs at Alabama Crimson Tide  ·  Sat Nov 21, 11:00 AM PST
+   BET:    Over 59.5 total points
+   Kalshi: BUY YES on "Over 59.5 points" @ $0.41  (order book checked; still a pick up to $0.42)
+   Fair:   48.1% (median of 2 books, no sharp book, books have total 58.5, moved up to 1 pt to Kalshi's line)
+   Edge:   $+0.054 per contract after Kalshi's fee
+   Stake:  35 contracts = $14.35 + $0.60 fee = $14.95 (1.0% of bankroll; set by max stake, cap $15)
+   Payoff: win +$20.05  |  lose -$14.95  |  expected +$1.87 (+12.5%)
+   Kelly:  full Kelly 9.4% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxncaaftotal-26nov21chatala   [KXNCAAFTOTAL-26NOV21CHATALA-60]
+
+Total at risk on new SAFE picks: $14.95 (1.0% of bankroll)
 
 BEST 2  ·  the two strongest legs today  ·  2 legs from different games
-   - NCAA football Missouri State Bears at Jacksonville State Gamecocks: Over 52.5 total points  (Kalshi: YES on "Over 52.5 points" @ $0.49, fair 51%, edge +0.007)
-   - NCAA football Delaware Blue Hens at New Mexico State Aggies: Over 55.5 total points  (Kalshi: YES on "Over 55.5 points" @ $0.44, fair 48%, edge +0.021, line nudged 1 pt)
+   - NCAA football Chattanooga Mocs at Alabama Crimson Tide: Over 59.5 total points  (Kalshi: YES on "Over 59.5 points" @ $0.41, fair 48%, edge +0.054, line nudged 1 pt)
+   - NCAA football Georgia Bulldogs at South Carolina Gamecocks: South Carolina Gamecocks +13.5 (Georgia Bulldogs doesn't win by more than 13.5)  (Kalshi: NO on "Georgia wins by over 13.5 points" @ $0.43, fair 47%, edge +0.023, line nudged 1 pt)
    First game starts Sat Nov 21, 11:00 AM PST.
-   Hits 24.6% of the time (about 1 in 4). Fair payout: 4.1x, so $5.00 should pay about $20.30.
-   Legs multiplied at Kalshi prices: $0.216 per $1 (pays 4.6x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 4.1x,
+   Hits 22.6% of the time (about 1 in 4). Fair payout: 4.4x, so $5.00 should pay about $22.15.
+   Legs multiplied at Kalshi prices: $0.176 per $1 (pays 5.7x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 4.4x,
    the small edge is gone. Fun money only ($5.00).
 
 BOLD  ·  just for fun, a long shot  ·  4 legs from different games
-   - NCAA football Missouri State Bears at Jacksonville State Gamecocks: Over 52.5 total points  (Kalshi: YES on "Over 52.5 points" @ $0.49, fair 51%, edge +0.007)
-   - NCAA football Delaware Blue Hens at New Mexico State Aggies: Over 55.5 total points  (Kalshi: YES on "Over 55.5 points" @ $0.44, fair 48%, edge +0.021, line nudged 1 pt)
-   - NBA Philadelphia 76ers at Orlando Magic: Philadelphia 76ers -1.5 (must win by more than 1.5)  (Kalshi: YES on "Philadelphia wins by over 1.5 points" @ $0.46, fair 48%, edge +0.004, FILLER)
-       🩹 Your side, Philadelphia 76ers: Dominick Barlow (F) Out, Jaylen Brown (G) Out, Dean Wade (F) Day-To-Day 🆕
-       🩹 Opponent, Orlando Magic: Izaiyah Nelson (F) Out 🆕
-   - NCAA basketball Florida Gulf Coast Eagles at Florida Atlantic Owls: Florida Atlantic Owls -6.5 (must win by more than 6.5)  (Kalshi: YES on "Florida Atlantic wins by over 6.5 points" @ $0.47, fair 49%, edge +0.003, FILLER)
-   First game starts Wed Nov 18, 4:00 PM PST.
-   Hits 5.8% of the time (about 1 in 17). Fair payout: 17.2x, so $5.00 should pay about $85.96.
-   Legs multiplied at Kalshi prices: $0.047 per $1 (pays 21.5x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 17.2x,
+   - NCAA football Chattanooga Mocs at Alabama Crimson Tide: Over 59.5 total points  (Kalshi: YES on "Over 59.5 points" @ $0.41, fair 48%, edge +0.054, line nudged 1 pt)
+   - NCAA football Georgia Bulldogs at South Carolina Gamecocks: South Carolina Gamecocks +13.5 (Georgia Bulldogs doesn't win by more than 13.5)  (Kalshi: NO on "Georgia wins by over 13.5 points" @ $0.43, fair 47%, edge +0.023, line nudged 1 pt)
+   - NCAA football Northern Illinois Huskies at North Dakota State Bison: Under 43.5 total points  (Kalshi: NO on "Over 43.5 points" @ $0.47, fair 49%, edge +0.005)
+   - NCAA basketball UC Santa Barbara Gauchos at Pepperdine Waves: Over 148.5 total points  (Kalshi: YES on "Over 148.5 points" @ $0.48, fair 50%, edge +0.003, FILLER)
+   First game starts Thu Nov 19, 6:00 PM PST.
+   Hits 5.6% of the time (about 1 in 18). Fair payout: 18.0x, so $5.00 should pay about $89.88.
+   Legs multiplied at Kalshi prices: $0.040 per $1 (pays 25.1x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 18.0x,
    you're paying extra for the fun. Fun money only ($5.00).
 
 CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
-   - NCAA football Northern Illinois Huskies at North Dakota State Bison: North Dakota State Bison to win (NO on Northern Illinois Huskies)  (Kalshi: NO on "Northern Illinois" @ $0.96, fair 95%, edge -0.013, WEAK (worse than fair))
-   - NCAA football Rutgers Scarlet Knights at Penn State Nittany Lions: Penn State Nittany Lions to win (NO on Rutgers Scarlet Knights)  (Kalshi: NO on "Rutgers" @ $0.95, fair 94%, edge -0.010, WEAK (worse than fair))
-   - NCAA basketball Idaho Vandals at Nevada Wolf Pack: Nevada Wolf Pack to win  (Kalshi: YES on "Nevada" @ $0.96, fair 94%, edge -0.021, WEAK (worse than fair))
-   - NCAA basketball Florida A&M Rattlers at UTSA Roadrunners: UTSA Roadrunners to win  (Kalshi: YES on "UTSA" @ $0.94, fair 94%, edge -0.002, WEAK (worse than fair))
-   - NCAA football UTEP Miners at Air Force Falcons: Air Force Falcons to win (NO on UTEP Miners)  (Kalshi: NO on "UTEP" @ $0.94, fair 94%, edge -0.009, WEAK (worse than fair))
-   - NCAA football Charlotte 49ers at Tulsa Golden Hurricane: Tulsa Golden Hurricane to win  (Kalshi: YES on "Tulsa" @ $0.93, fair 93%, edge +0.000)
-   - NCAA basketball Morehead St Eagles at Ohio Bobcats: Ohio Bobcats to win  (Kalshi: YES on "Ohio" @ $0.93, fair 92%, edge -0.011, WEAK (worse than fair))
-   First game starts Wed Nov 18, 4:00 PM PST.
-   Hits 64.1% of the time (about 1 in 2). Fair payout: 1.6x, so $2.00 should pay about $3.12.
-   Legs multiplied at Kalshi prices: $0.669 per $1 (pays 1.5x).
+   - NCAA football Rutgers Scarlet Knights at Penn State Nittany Lions: Penn State Nittany Lions to win  (Kalshi: YES on "Penn St." @ $0.95, fair 95%, edge -0.006, WEAK (worse than fair))
+   - NCAA football Charlotte 49ers at Tulsa Golden Hurricane: Tulsa Golden Hurricane to win  (Kalshi: YES on "Tulsa" @ $0.93, fair 93%, edge -0.000, WEAK (worse than fair))
+   - NCAA football UTEP Miners at Air Force Falcons: Air Force Falcons to win (NO on UTEP Miners)  (Kalshi: NO on "UTEP" @ $0.94, fair 93%, edge -0.010, WEAK (worse than fair))
+   - NCAA basketball Utah Tech Trailblazers at Washington Huskies: Washington Huskies to win  (Kalshi: YES on "Washington" @ $0.94, fair 93%, edge -0.015, WEAK (worse than fair))
+   - NCAA basketball Northeastern Huskies at Butler Bulldogs: Butler Bulldogs to win (NO on Northeastern Huskies)  (Kalshi: NO on "Northeastern" @ $0.93, fair 93%, edge -0.007, WEAK (worse than fair))
+   - NCAA basketball Sacramento St Hornets at Stanford Cardinal: Stanford Cardinal to win (NO on Sacramento St Hornets)  (Kalshi: NO on "Sacramento St." @ $0.94, fair 93%, edge -0.017, WEAK (worse than fair))
+   - NCAA football Arkansas Razorbacks at Texas Longhorns: Texas Longhorns to win  (Kalshi: YES on "Texas" @ $0.92, fair 92%, edge -0.006, WEAK (worse than fair))
+   First game starts Thu Nov 19, 4:00 PM PST.
+   Hits 60.7% of the time (about 1 in 2). Fair payout: 1.6x, so $2.00 should pay about $3.29.
+   Legs multiplied at Kalshi prices: $0.628 per $1 (pays 1.6x).
    Build it as a combo on Kalshi and compare: if Kalshi pays less than 1.6x,
    you're paying extra for the chalk. Fun money only ($2.00).
 
 Closest calls (not recommended):
-  +0.007  NCAA football Missouri State Bears at Jacksonville State Gamecocks: Over 52.5 total points, Kalshi YES on "Over 52.5 points" @ $0.49 vs fair 51.5%
-  +0.021  NCAA football Delaware Blue Hens at New Mexico State Aggies: Over 55.5 total points, Kalshi YES on "Over 55.5 points" @ $0.44 vs fair 47.8% (line nudged 1 pt, so it needs more)
-  +0.005  NCAA basketball Idaho Vandals at Nevada Wolf Pack: Idaho Vandals to win, Kalshi YES on "Idaho" @ $0.05 vs fair 5.8%
-  +0.004  NBA Philadelphia 76ers at Orlando Magic: Philadelphia 76ers -1.5 (must win by more than 1.5), Kalshi YES on "Philadelphia wins by over 1.5 points" @ $0.46 vs fair 48.2%
-  +0.003  NCAA basketball Florida Gulf Coast Eagles at Florida Atlantic Owls: Florida Atlantic Owls -6.5 (must win by more than 6.5), Kalshi YES on "Florida Atlantic wins by over 6.5 points" @ $0.47 vs fair 49.0%
+  +0.018  NCAA football Chattanooga Mocs at Alabama Crimson Tide: Over 58.5 total points, Kalshi YES on "Over 58.5 points" @ $0.47 vs fair 50.6%
+  +0.015  NCAA football Tennessee Tech Golden Eagles at Mississippi State Bulldogs: Mississippi State Bulldogs to win, Kalshi YES on "Mississippi St." @ $0.96 vs fair 97.8%
+  +0.023  NCAA football Chattanooga Mocs at Alabama Crimson Tide: Over 57.5 total points, Kalshi YES on "Over 57.5 points" @ $0.49 vs fair 53.0% (line nudged 1 pt, so it needs more)
+  +0.023  NCAA football Georgia Bulldogs at South Carolina Gamecocks: South Carolina Gamecocks +13.5 (Georgia Bulldogs doesn't win by more than 13.5), Kalshi NO on "Georgia wins by over 13.5 points" @ $0.43 vs fair 47.0% (line nudged 1 pt, so it needs more)
+  +0.005  NCAA football Northern Illinois Huskies at North Dakota State Bison: Under 43.5 total points, Kalshi NO on "Over 43.5 points" @ $0.47 vs fair 49.3%
 
 Skipped:
-   4045  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-   2320  no sportsbook odds for this game (not posted yet, or team names didn't match)
-   1588  game more than 3 days out (--days)
+   4382  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   2155  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    482  game more than 3 days out (--days)
+     42  game already started
+      1  long shot or heavy favorite (fair chance outside 15%-85%); sportsbook odds are unreliable there
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Nov 22: New York wins  [KXNBAGAME-26NOV22INDNYK]
+  NBA Nov 22: Utah wins  [KXNBAGAME-26NOV22DALUTA]
+  NBA Nov 22: Washington wins  [KXNBAGAME-26NOV22ORLWAS]
+  NBA Nov 22: Denver wins  [KXNBAGAME-26NOV22DENCHI]
+  NBA Nov 22: Detroit wins  [KXNBAGAME-26NOV22DETATL]
+  NBA Nov 22: Golden State wins  [KXNBAGAME-26NOV22BOSGSW]
   NBA Nov 21: San Antonio wins  [KXNBAGAME-26NOV21NOPSAS]
   NBA Nov 21: Minnesota wins  [KXNBAGAME-26NOV21MEMMIN]
-  NBA Nov 21: Portland wins  [KXNBAGAME-26NOV21PORNYK]
-  NBA Nov 20: Sacramento wins  [KXNBAGAME-26NOV20SACLAL]
-  NBA Nov 21: Sacramento wins  [KXNBAGAME-26NOV21BOSSAC]
-  NBA Nov 20: Utah wins  [KXNBAGAME-26NOV20PHXUTA]
-  NBA Nov 21: Los Angeles C wins  [KXNBAGAME-26NOV21LACDAL]
-  NBA Nov 20: Oklahoma City wins  [KXNBAGAME-26NOV20NOPOKC]
-  ...and 200 more
+  ...and 189 more
 
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
-Paper-traded this run: BEST 2, BOLD, CHALK. Saved in output/ and scored automatically.
+Paper-traded this run: 1 SAFE pick, BEST 2, BOLD, CHALK. Saved in output/ and scored automatically.
+  LOST BEST 2: Charleston Southern Buccaneers +3.5 (Wofford Terriers doesn't win by more than 3.5) + Vermont Catamounts to win (-5.00)
+
+OPEN PAPER TRADES  ·  $38.95 at risk, slips included
+  Over 59.5 total points  (Chattanooga Mocs at Alabama Crimson Tide)  YES @ $0.41, $14.95 at risk
 Posted to Discord. (2 posts, Discord's size limit)
