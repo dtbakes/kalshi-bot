@@ -1,0 +1,105 @@
+  NBA: 684 open Kalshi markets, 22 games in the next 3 days
+  NBA: 10 games with sportsbook odds (147 credits left this month)
+  NFL: 752 open Kalshi markets, 5 games in the next 3 days
+  NFL: 4 games with sportsbook odds (144 credits left this month)
+  NCAA basketball: 1921 open Kalshi markets, 174 games in the next 3 days
+  NCAA basketball: 61 games with sportsbook odds (141 credits left this month)
+  NCAA football: 3484 open Kalshi markets, 3 games in the next 3 days
+  NCAA football: 2 games with sportsbook odds (138 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 232 Kalshi sides have injury news.
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-11-23 14:30  ·  bankroll $1,500
+========================================================================
+Compared 314 Kalshi markets with sportsbook prices.
+
+SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
+
+1. NCAA basketball  ·  DePaul Blue Demons at Purdue Boilermakers  ·  Tue Nov 24, 3:00 PM PST
+   BET:    Purdue Boilermakers -4.5 (must win by more than 4.5)
+   Kalshi: BUY YES on "Purdue wins by over 4.5 points" @ $0.46  (order book checked; still a pick up to $0.47)
+   Fair:   51.2% (sharp-book-weighted (BetOnline.ag, LowVig.ag), 6 books, exact line)
+   Edge:   $+0.034 per contract after Kalshi's fee
+   Stake:  9 contracts = $4.14 + $0.16 fee = $4.30 (0.3% of bankroll; set by top of book, cap $30)
+   Payoff: win +$4.70  |  lose -$4.30  |  expected +$0.30 (+7.0%)
+   Kelly:  full Kelly 6.5% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxncaambspread-26nov24deppur   [KXNCAAMBSPREAD-26NOV24DEPPUR-PUR5]
+
+2. NCAA basketball  ·  DePaul Blue Demons at Purdue Boilermakers  ·  Tue Nov 24, 3:00 PM PST
+   BET:    Over 135.5 total points
+   Kalshi: BUY YES on "Over 135.5 points" @ $0.46  (order book checked; still a pick up to $0.47)
+   Fair:   51.1% (median of 3 books, no sharp book, exact line)
+   Edge:   $+0.034 per contract after Kalshi's fee
+   Stake:  51 contracts = $23.46 + $0.89 fee = $24.35 (1.6% of bankroll; set by kelly, cap $30)
+   Payoff: win +$26.65  |  lose -$24.35  |  expected +$1.73 (+7.1%)
+   Kelly:  full Kelly 6.5% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxncaambtotal-26nov24deppur   [KXNCAAMBTOTAL-26NOV24DEPPUR-136]
+
+Total at risk on new SAFE picks: $28.65 (1.9% of bankroll)
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games  ·  BELOW THE BAR (1 real, 3 filler, 0 weak)
+   - NCAA basketball DePaul Blue Demons at Purdue Boilermakers: Purdue Boilermakers -4.5 (must win by more than 4.5)  (Kalshi: YES on "Purdue wins by over 4.5 points" @ $0.46, fair 51%, edge +0.034)
+   - NFL Philadelphia Eagles at Dallas Cowboys: Under 47.5 total points  (Kalshi: NO on "Over 47.5 points" @ $0.48, fair 50%, edge +0.002, FILLER)
+       🩹 Philadelphia Eagles: 🔑 Tanner McKee (QB) Questionable 🆕, Smael Mondon Jr. (LB) Out 🆕, Arnold Ebiketie (LB) Questionable 🆕, +5 more
+       🩹 Dallas Cowboys: Jaishawn Barham (LB) Out, Jake Ferguson (TE) Out 🆕, Jonathan Mingo (WR) Out 🆕, +3 more
+   - NCAA basketball UNC Greensboro Spartans at Pepperdine Waves: UNC Greensboro Spartans +10.5 (Pepperdine Waves doesn't win by more than 10.5)  (Kalshi: NO on "Pepperdine wins by over 10.5 points" @ $0.47, fair 49%, edge +0.001, FILLER)
+   - NCAA basketball Pittsburgh Panthers at Oklahoma Sooners: Pittsburgh Panthers to win  (Kalshi: YES on "Pittsburgh" @ $0.56, fair 58%, edge +0.000, FILLER)
+   First game starts Mon Nov 23, 6:30 PM PST.
+   Hits 7.2% of the time (about 1 in 14). Fair payout: 13.9x, so $5.00 should pay about $69.35.
+   Legs multiplied at Kalshi prices: $0.058 per $1 (pays 17.2x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 13.9x,
+   this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
+
+CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
+   - NCAA basketball Colorado St Rams at Arizona Wildcats: Arizona Wildcats to win  (Kalshi: YES on "Arizona" @ $0.94, fair 93%, edge -0.009, WEAK (worse than fair))
+   - NCAA basketball Maryland-Eastern Shore Hawks at Youngstown St Penguins: Youngstown St Penguins to win (NO on Maryland-Eastern Shore Hawks)  (Kalshi: NO on "Maryland-Eastern Shore" @ $0.90, fair 90%, edge -0.006, WEAK (worse than fair))
+   - NBA Utah Jazz at Los Angeles Lakers: Los Angeles Lakers to win (NO on Utah Jazz)  (Kalshi: NO on "Utah" @ $0.87, fair 87%, edge -0.010, WEAK (worse than fair))
+       🩹 Your side, Los Angeles Lakers: Austin Reaves (G) Out 🆕
+       🩹 Opponent, Utah Jazz: Jaxson Hayes (C) Out 🆕, Jusuf Nurkic (C) Out
+   - NBA Los Angeles Clippers at Houston Rockets: Houston Rockets to win (NO on Los Angeles Clippers)  (Kalshi: NO on "Los Angeles C" @ $0.85, fair 84%, edge -0.015, WEAK (worse than fair))
+   - NCAA basketball UNC Greensboro Spartans at Pepperdine Waves: Pepperdine Waves to win  (Kalshi: YES on "Pepperdine" @ $0.84, fair 84%, edge -0.007, WEAK (worse than fair))
+   - NBA San Antonio Spurs at Sacramento Kings: San Antonio Spurs to win (NO on Sacramento Kings)  (Kalshi: NO on "Sacramento" @ $0.84, fair 84%, edge -0.010, WEAK (worse than fair))
+       🩹 Your side, San Antonio Spurs: De'Aaron Fox (G) Day-To-Day 🆕, Jordan McLaughlin (G) Day-To-Day 🆕, Victor Wembanyama (F) Day-To-Day 🆕
+   - NBA Brooklyn Nets at Minnesota Timberwolves: Minnesota Timberwolves to win  (Kalshi: YES on "Minnesota" @ $0.83, fair 82%, edge -0.018, WEAK (worse than fair))
+       🩹 Opponent, Brooklyn Nets: Nolan Traore (G) Out 🆕
+   First game starts Mon Nov 23, 3:30 PM PST.
+   Hits 35.8% of the time (about 1 in 3). Fair payout: 2.8x, so $2.00 should pay about $5.59.
+   Legs multiplied at Kalshi prices: $0.366 per $1 (pays 2.7x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 2.8x,
+   you're paying extra for the chalk. Fun money only ($2.00).
+
+Closest calls (not recommended):
+  +0.015  NCAA basketball Oregon Ducks at St. John's Red Storm: Oregon Ducks to win (NO on St. John's Red Storm), Kalshi NO on "St. John's" @ $0.19 vs fair 21.6%
+  +0.015  NCAA basketball Gonzaga Bulldogs at Kansas St Wildcats: Kansas St Wildcats to win, Kalshi YES on "Kansas St." @ $0.08 vs fair 10.0%
+  +0.002  NFL Philadelphia Eagles at Dallas Cowboys: Under 47.5 total points, Kalshi NO on "Over 47.5 points" @ $0.48 vs fair 49.9%
+  +0.001  NCAA basketball UNC Greensboro Spartans at Pepperdine Waves: UNC Greensboro Spartans +10.5 (Pepperdine Waves doesn't win by more than 10.5), Kalshi NO on "Pepperdine wins by over 10.5 points" @ $0.47 vs fair 48.8%
+  +0.000  NCAA basketball Pittsburgh Panthers at Oklahoma Sooners: Pittsburgh Panthers to win, Kalshi YES on "Pittsburgh" @ $0.56 vs fair 57.8%
+
+Skipped:
+   4013  game more than 3 days out (--days)
+   1686  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+    621  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    207  game already started
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Nov 25: Phoenix wins  [KXNBAGAME-26NOV25PHXHOU]
+  NBA Nov 25: Milwaukee wins  [KXNBAGAME-26NOV25BKNMIL]
+  NBA Nov 25: Oklahoma City wins  [KXNBAGAME-26NOV25MINOKC]
+  NBA Nov 25: San Antonio wins  [KXNBAGAME-26NOV25SASPOR]
+  NBA Nov 25: Memphis wins  [KXNBAGAME-26NOV25LACMEM]
+  NBA Nov 25: Chicago wins  [KXNBAGAME-26NOV25CHICHA]
+  NBA Nov 25: Sacramento wins  [KXNBAGAME-26NOV25SACGSW]
+  NBA Nov 25: New York wins  [KXNBAGAME-26NOV25CLENYK]
+  ...and 121 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Paper-traded this run: 2 SAFE picks, CHALK. Tracked apart as below the bar: BOLD. Saved in output/ and scored automatically.
+  WON  BEST 2: Under 153.5 total points + Oklahoma St Cowboys to win (+17.64)
+  WON  CHALK: Buffalo Bills to win (NO on Miami Dolphins) + Kansas City Chiefs to win + Chicago Bears to win (NO on New Orleans Saints) + Denver Broncos to win + Samford Bulldogs to win (NO on UNC Asheville Bulldogs) + Minnesota Golden Gophers to win (NO on Utah Utes) + Denver Nuggets to win (NO on Chicago Bulls) (+4.16)
+
+OPEN PAPER TRADES  ·  $30.65 at risk, slips included
+  Purdue Boilermakers -4.5 (must win by more than 4.5)  (DePaul Blue Demons at Purdue Boilermakers)  YES @ $0.46, $4.30 at risk
+  Over 135.5 total points  (DePaul Blue Demons at Purdue Boilermakers)  YES @ $0.46, $24.35 at risk
+Posted to Discord. (2 posts, Discord's size limit)
