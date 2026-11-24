@@ -1978,5 +1978,29 @@
 "mid": 0.485,
 "books": 3,
 "at": "2026-11-23T22:30:25+00:00"
+},
+"KXNCAAMBGAME-26NOV24NMSUOHIO-NMSU": {
+"fair": 0.3362,
+"mid": 0.325,
+"books": 9,
+"at": "2026-11-24T15:15:33+00:00"
+},
+"KXNCAAMBGAME-26NOV24NMSUOHIO-OHIO": {
+"fair": 0.6638,
+"mid": 0.665,
+"books": 9,
+"at": "2026-11-24T15:15:33+00:00"
+},
+"KXNCAAMBGAME-26NOV24BELAKR-BEL": {
+"fair": 0.434,
+"mid": 0.435,
+"books": 9,
+"at": "2026-11-24T15:15:33+00:00"
+},
+"KXNCAAMBGAME-26NOV24BELAKR-AKR": {
+"fair": 0.566,
+"mid": 0.565,
+"books": 9,
+"at": "2026-11-24T15:15:33+00:00"
 }
 }
