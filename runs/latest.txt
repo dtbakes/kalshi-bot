@@ -1,85 +1,88 @@
-  NBA: 754 open Kalshi markets, 33 games in the next 3 days
-  NBA: 11 games with sportsbook odds (75 credits left this month)
+  NBA: 760 open Kalshi markets, 33 games in the next 3 days
+  NBA: 11 games with sportsbook odds (63 credits left this month)
   NFL: 632 open Kalshi markets, 12 games in the next 3 days
-  NFL: 11 games with sportsbook odds (72 credits left this month)
-  NCAA basketball: 2147 open Kalshi markets, 169 games in the next 3 days
-  NCAA basketball: 43 games with sportsbook odds (69 credits left this month)
-  NCAA football: 3552 open Kalshi markets, 75 games in the next 3 days
-  NCAA football: 61 games with sportsbook odds (66 credits left this month)
-  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 376 Kalshi sides have injury news.
+  NFL: 10 games with sportsbook odds (60 credits left this month)
+  NCAA basketball: 2646 open Kalshi markets, 151 games in the next 3 days
+  NCAA basketball: 57 games with sportsbook odds (57 credits left this month)
+  NCAA football: 3304 open Kalshi markets, 70 games in the next 3 days
+  NCAA football: 56 games with sportsbook odds (54 credits left this month)
+  Heads up: Only 54 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 362 Kalshi sides have injury news.
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-11-27 10:39  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-11-27 14:30  ·  bankroll $1,500
 ========================================================================
-Compared 810 Kalshi markets with sportsbook prices.
+Compared 716 Kalshi markets with sportsbook prices.
 
 SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
 
-1. NBA  ·  Golden State Warriors at Portland Trail Blazers  ·  Fri Nov 27, 6:40 PM PST
-   BET:    Portland Trail Blazers -11.5 (must win by more than 11.5)
-   Kalshi: BUY YES on "Portland wins by over 11.5 points" @ $0.36  (order book checked; still a pick up to $0.37)
-   Fair:   44.3% (sharp-book-weighted (BetOnline.ag, LowVig.ag), 3 books, books have Portland Trail Blazers -9.5 / -10, moved up to 2 pt to Kalshi's line)
-   Edge:   $+0.067 per contract after Kalshi's fee
-   Injury: Your side, Portland Trail Blazers: Chris Youngblood (G) Out 🆕
-   Injury: Opponent, Golden State Warriors: Stephen Curry (G) Out
-   Stake:  39 contracts = $14.04 + $0.63 fee = $14.67 (1.0% of bankroll; set by max stake, cap $15)
-   Payoff: win +$24.33  |  lose -$14.67  |  expected +$2.61 (+17.8%)
-   Kelly:  full Kelly 10.7% of bankroll, you bet 0.25x of that
-   https://kalshi.com/markets/kxnbaspread-26nov27gswpor   [KXNBASPREAD-26NOV27GSWPOR-POR12]
+1. NFL  ·  Seattle Seahawks at San Francisco 49ers  ·  Sun Nov 29, 1:25 PM PST
+   BET:    San Francisco 49ers -1.5 (must win by more than 1.5)
+   Kalshi: BUY YES on "San Francisco wins by over 1.5 points" @ $0.46  (order book checked; only at this price or lower)
+   Fair:   51.3% (Pinnacle-weighted, 5 books, books have San Francisco 49ers -0.5 / -1.5 / -2 / -2.5, moved up to 1 pt to Kalshi's line)
+   Edge:   $+0.036 per contract after Kalshi's fee
+   Injury: Your side, San Francisco 49ers: 🔑 Brock Purdy (QB) Out 🆕, Carver Willis (OT) Questionable, Deommodore Lenoir (CB) Questionable, +5 more
+   Injury: Opponent, Seattle Seahawks: 🔑 Drew Lock (QB) Questionable 🆕, 🔑 Jalen Milroe (QB) Questionable, Abraham Lucas (OT) Out, +8 more
+   Stake:  31 contracts = $14.26 + $0.54 fee = $14.80 (1.0% of bankroll; set by max stake, cap $15)
+   Payoff: win +$16.20  |  lose -$14.80  |  expected +$1.11 (+7.5%)
+   Kelly:  full Kelly 6.8% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxnflspread-26nov29seasf   [KXNFLSPREAD-26NOV29SEASF-SF2]
 
-Total at risk on new SAFE picks: $14.67 (1.0% of bankroll)
+Total at risk on new SAFE picks: $14.80 (1.0% of bankroll)
 
 BEST 2  ·  the two strongest legs today  ·  2 legs from different games
-   - NBA Golden State Warriors at Portland Trail Blazers: Portland Trail Blazers -11.5 (must win by more than 11.5)  (Kalshi: YES on "Portland wins by over 11.5 points" @ $0.36, fair 44%, edge +0.067, line nudged 2 pt)
-       🩹 Your side, Portland Trail Blazers: Chris Youngblood (G) Out 🆕
-       🩹 Opponent, Golden State Warriors: Stephen Curry (G) Out
-   - NCAA football Air Force Falcons at New Mexico Lobos: Air Force Falcons +6.5 (New Mexico Lobos doesn't win by more than 6.5)  (Kalshi: NO on "New Mexico wins by over 6.5 points" @ $0.45, fair 48%, edge +0.014)
-   First game starts Fri Nov 27, 1:30 PM PST.
-   Hits 21.3% of the time (about 1 in 5). Fair payout: 4.7x, so $5.00 should pay about $23.44.
-   Legs multiplied at Kalshi prices: $0.162 per $1 (pays 6.2x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 4.7x,
+   - NFL Seattle Seahawks at San Francisco 49ers: San Francisco 49ers -1.5 (must win by more than 1.5)  (Kalshi: YES on "San Francisco wins by over 1.5 points" @ $0.46, fair 51%, edge +0.036, line nudged 1 pt)
+       🩹 Your side, San Francisco 49ers: 🔑 Brock Purdy (QB) Out 🆕, Carver Willis (OT) Questionable, Deommodore Lenoir (CB) Questionable, +5 more
+       🩹 Opponent, Seattle Seahawks: 🔑 Drew Lock (QB) Questionable 🆕, 🔑 Jalen Milroe (QB) Questionable, Abraham Lucas (OT) Out, +8 more
+   - NCAA basketball California Golden Bears at Minnesota Golden Gophers: Minnesota Golden Gophers -8.5 (must win by more than 8.5)  (Kalshi: YES on "Minnesota wins by over 8.5 points" @ $0.46, fair 50%, edge +0.025, line nudged 1 pt)
+   First game starts Sat Nov 28, 5:00 PM PST.
+   Hits 25.8% of the time (about 1 in 4). Fair payout: 3.9x, so $5.00 should pay about $19.40.
+   Legs multiplied at Kalshi prices: $0.212 per $1 (pays 4.7x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 3.9x,
    the small edge is gone. Fun money only ($5.00).
 
 BOLD  ·  just for fun, a long shot  ·  4 legs from different games
-   - NBA Golden State Warriors at Portland Trail Blazers: Portland Trail Blazers -11.5 (must win by more than 11.5)  (Kalshi: YES on "Portland wins by over 11.5 points" @ $0.36, fair 44%, edge +0.067, line nudged 2 pt)
-       🩹 Your side, Portland Trail Blazers: Chris Youngblood (G) Out 🆕
-       🩹 Opponent, Golden State Warriors: Stephen Curry (G) Out
-   - NCAA football Air Force Falcons at New Mexico Lobos: Air Force Falcons +6.5 (New Mexico Lobos doesn't win by more than 6.5)  (Kalshi: NO on "New Mexico wins by over 6.5 points" @ $0.45, fair 48%, edge +0.014)
-   - NCAA football UConn Huskies at Wyoming Cowboys: Under 44.5 total points  (Kalshi: NO on "Over 44.5 points" @ $0.47, fair 50%, edge +0.010)
-   - NCAA basketball Tennessee Volunteers at Louisville Cardinals: Tennessee Volunteers +2.5 (Louisville Cardinals doesn't win by more than 2.5)  (Kalshi: NO on "Louisville wins by over 2.5 points" @ $0.46, fair 49%, edge +0.009)
-   First game starts Fri Nov 27, 1:30 PM PST.
-   Hits 5.2% of the time (about 1 in 19). Fair payout: 19.4x, so $5.00 should pay about $96.87.
-   Legs multiplied at Kalshi prices: $0.035 per $1 (pays 28.6x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 19.4x,
+   - NFL Seattle Seahawks at San Francisco 49ers: San Francisco 49ers -1.5 (must win by more than 1.5)  (Kalshi: YES on "San Francisco wins by over 1.5 points" @ $0.46, fair 51%, edge +0.036, line nudged 1 pt)
+       🩹 Your side, San Francisco 49ers: 🔑 Brock Purdy (QB) Out 🆕, Carver Willis (OT) Questionable, Deommodore Lenoir (CB) Questionable, +5 more
+       🩹 Opponent, Seattle Seahawks: 🔑 Drew Lock (QB) Questionable 🆕, 🔑 Jalen Milroe (QB) Questionable, Abraham Lucas (OT) Out, +8 more
+   - NCAA basketball California Golden Bears at Minnesota Golden Gophers: Minnesota Golden Gophers -8.5 (must win by more than 8.5)  (Kalshi: YES on "Minnesota wins by over 8.5 points" @ $0.46, fair 50%, edge +0.025, line nudged 1 pt)
+   - NCAA football Arizona State Sun Devils at Arizona Wildcats: Arizona Wildcats to win (NO on Arizona State Sun Devils)  (Kalshi: NO on "Arizona St." @ $0.73, fair 75%, edge +0.005, FILLER)
+   - NCAA football Louisiana Tech Bulldogs at Georgia Southern Eagles: Georgia Southern Eagles to win (NO on Louisiana Tech Bulldogs)  (Kalshi: NO on "Louisiana Tech" @ $0.53, fair 55%, edge +0.004, FILLER)
+   First game starts Sat Nov 28, 9:00 AM PST.
+   Hits 10.6% of the time (about 1 in 9). Fair payout: 9.4x, so $5.00 should pay about $47.00.
+   Legs multiplied at Kalshi prices: $0.082 per $1 (pays 12.2x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 9.4x,
    you're paying extra for the fun. Fun money only ($5.00).
 
 CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
-   - NCAA basketball Bellarmine Knights at Butler Bulldogs: Butler Bulldogs to win  (Kalshi: YES on "Butler" @ $0.96, fair 95%, edge -0.013, WEAK (worse than fair))
-   - NCAA basketball Old Dominion Monarchs at Virginia Tech Hokies: Virginia Tech Hokies to win (NO on Old Dominion Monarchs)  (Kalshi: NO on "Old Dominion" @ $0.94, fair 95%, edge +0.006)
    - NCAA football Notre Dame Fighting Irish at Syracuse Orange: Notre Dame Fighting Irish to win  (Kalshi: YES on "Notre Dame" @ $0.96, fair 95%, edge -0.015, WEAK (worse than fair))
-   - NCAA football West Virginia Mountaineers at Utah Utes: Utah Utes to win (NO on West Virginia Mountaineers)  (Kalshi: NO on "West Virginia" @ $0.95, fair 94%, edge -0.011, WEAK (worse than fair))
+   - NCAA football West Virginia Mountaineers at Utah Utes: Utah Utes to win  (Kalshi: YES on "Utah" @ $0.95, fair 94%, edge -0.013, WEAK (worse than fair))
    - NCAA football Purdue Boilermakers at Indiana Hoosiers: Indiana Hoosiers to win (NO on Purdue Boilermakers)  (Kalshi: NO on "Purdue" @ $0.95, fair 94%, edge -0.015, WEAK (worse than fair))
    - NCAA football Boise State Broncos at Colorado State Rams: Boise State Broncos to win (NO on Colorado State Rams)  (Kalshi: NO on "Colorado St." @ $0.93, fair 92%, edge -0.011, WEAK (worse than fair))
-   - NCAA basketball Lehigh Mountain Hawks at UC Santa Barbara Gauchos: UC Santa Barbara Gauchos to win (NO on Lehigh Mountain Hawks)  (Kalshi: NO on "Lehigh" @ $0.91, fair 90%, edge -0.012, WEAK (worse than fair))
-   First game starts Fri Nov 27, 12:00 PM PST.
-   Hits 63.1% of the time (about 1 in 2). Fair payout: 1.6x, so $2.00 should pay about $3.17.
-   Legs multiplied at Kalshi prices: $0.662 per $1 (pays 1.5x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 1.6x,
+   - NCAA basketball Lehigh Mountain Hawks at UC Santa Barbara Gauchos: UC Santa Barbara Gauchos to win  (Kalshi: YES on "UC Santa Barbara" @ $0.91, fair 90%, edge -0.014, WEAK (worse than fair))
+   - NFL Tennessee Titans at Jacksonville Jaguars: Jacksonville Jaguars to win (NO on Tennessee Titans)  (Kalshi: NO on "Tennessee" @ $0.90, fair 89%, edge -0.015, WEAK (worse than fair))
+       🩹 Your side, Jacksonville Jaguars: Bhayshul Tuten (RB) Out 🆕, Parker Washington (WR) Out 🆕, Robert Hainsey (C) Questionable
+       🩹 Opponent, Tennessee Titans: Cor'Dale Flott (CB) Out 🆕, Terrell Burgess (S) Out 🆕
+   - NCAA football Liberty Flames at Missouri State Bears: Liberty Flames to win (NO on Missouri State Bears)  (Kalshi: NO on "Missouri St." @ $0.90, fair 89%, edge -0.020, WEAK (worse than fair))
+   First game starts Fri Nov 27, 4:00 PM PST.
+   Hits 55.0% of the time (about 1 in 2). Fair payout: 1.8x, so $2.00 should pay about $3.63.
+   Legs multiplied at Kalshi prices: $0.594 per $1 (pays 1.7x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 1.8x,
    you're paying extra for the chalk. Fun money only ($2.00).
 
 Closest calls (not recommended):
-  +0.014  NCAA football Air Force Falcons at New Mexico Lobos: Air Force Falcons +6.5 (New Mexico Lobos doesn't win by more than 6.5), Kalshi NO on "New Mexico wins by over 6.5 points" @ $0.45 vs fair 48.2%
-  +0.010  NCAA football UConn Huskies at Wyoming Cowboys: Under 44.5 total points, Kalshi NO on "Over 44.5 points" @ $0.47 vs fair 49.7%
-  +0.009  NCAA basketball Tennessee Volunteers at Louisville Cardinals: Tennessee Volunteers +2.5 (Louisville Cardinals doesn't win by more than 2.5), Kalshi NO on "Louisville wins by over 2.5 points" @ $0.46 vs fair 48.7%
-  +0.039  NBA Golden State Warriors at Portland Trail Blazers: Over 221.5 total points, Kalshi YES on "Over 221.5 points" @ $0.41 vs fair 46.6% (line nudged 2 pt, so it needs more)
-  +0.007  NCAA basketball Fresno St Bulldogs at South Alabama Jaguars: Fresno St Bulldogs +1.5 (South Alabama Jaguars doesn't win by more than 1.5), Kalshi NO on "South Alabama wins by over 1.5 points" @ $0.47 vs fair 49.4%
+  +0.025  NCAA basketball California Golden Bears at Minnesota Golden Gophers: Minnesota Golden Gophers -8.5 (must win by more than 8.5), Kalshi YES on "Minnesota wins by over 8.5 points" @ $0.46 vs fair 50.2% (line nudged 1 pt, so it needs more)
+  +0.009  NCAA basketball California Golden Bears at Minnesota Golden Gophers: Under 141.5 total points, Kalshi NO on "Over 141.5 points" @ $0.47 vs fair 49.7%
+  +0.022  NFL Seattle Seahawks at San Francisco 49ers: San Francisco 49ers -2.5 (must win by more than 2.5), Kalshi YES on "San Francisco wins by over 2.5 points" @ $0.45 vs fair 48.9% (line nudged 1 pt, so it needs more)
+  +0.005  NCAA football Arizona State Sun Devils at Arizona Wildcats: Arizona Wildcats to win (NO on Arizona State Sun Devils), Kalshi NO on "Arizona St." @ $0.73 vs fair 74.9%
+  +0.004  NFL Seattle Seahawks at San Francisco 49ers: San Francisco 49ers to win, Kalshi YES on "San Francisco" @ $0.50 vs fair 52.2%
 
 Skipped:
-   4576  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-   1110  no sportsbook odds for this game (not posted yet, or team names didn't match)
-    454  game already started
-    135  game more than 3 days out (--days)
-      1  already have a pick of this type on this game
+   4349  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1330  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    755  game already started
+    145  game more than 3 days out (--days)
+     47  game starts in under 5 minutes
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
   NBA Nov 30: Sacramento wins  [KXNBAGAME-26NOV30NOPSAC]
@@ -90,13 +93,18 @@ Games on Kalshi with no sportsbook match (send these to Claude if a real game is
   NBA Nov 30: Washington wins  [KXNBAGAME-26NOV30WASCHA]
   NBA Nov 30: Dallas wins  [KXNBAGAME-26NOV30BOSDAL]
   NBA Nov 29: Los Angeles C wins  [KXNBAGAME-26NOV29LACGSW]
-  ...and 153 more
+  ...and 120 more
 
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
-Paper-traded this run: 1 SAFE pick, BEST 2, BOLD, CHALK. Saved in output/ and scored automatically.
+Paper-traded this run: 1 SAFE pick. Saved in output/ and scored automatically.
+Not logged again (BEST 2, BOLD, CHALK): one slip per tier per day is paper-traded.
 
-OPEN PAPER TRADES  ·  $45.67 at risk, slips included
+OPEN PAPER TRADES  ·  $60.47 at risk, slips included
   Portland Trail Blazers -11.5 (must win by more than 11.5)  (Golden State Warriors at Portland Trail Blazers)  YES @ $0.36, $14.67 at risk
+  San Francisco 49ers -1.5 (must win by more than 1.5)  (Seattle Seahawks at San Francisco 49ers)  YES @ $0.46, $14.80 at risk
+
+Problems this run:
+  - Only 54 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
 Posted to Discord. (2 posts, Discord's size limit)
