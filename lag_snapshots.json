@@ -5,24 +5,6 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFSPREAD-26NOV28UTEPNIU-NIU5": {
-"fair": 0.4919,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28MICHOSU-OSU11": {
-"fair": 0.4976,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TLSAUTSA-UTSA": {
-"fair": 0.4831,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
 "KXNCAAFGAME-26NOV28NDSYR-SYR": {
 "fair": 0.051,
 "mid": 0.045,
@@ -34,96 +16,6 @@
 "mid": 0.955,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KSUISU-ISU4": {
-"fair": 0.516,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LSUARK-LSU14": {
-"fair": 0.5162,
-"mid": 0.545,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ARMYRICE-ARMY6": {
-"fair": 0.4989,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UTEPNIU-NIU": {
-"fair": 0.633,
-"mid": 0.635,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28CCARJMU-CCAR": {
-"fair": 0.1199,
-"mid": 0.115,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KSUISU-54": {
-"fair": 0.4831,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NMSUMTU-MTU4": {
-"fair": 0.4773,
-"mid": 0.485,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UVAVT-VT": {
-"fair": 0.5802,
-"mid": 0.565,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UVAVT-UVA": {
-"fair": 0.4198,
-"mid": 0.435,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UCFCOLO-COLO3": {
-"fair": 0.4991,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28DUKEWAKE-DUKE": {
-"fair": 0.1519,
-"mid": 0.155,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28DUKEWAKE-WAKE": {
-"fair": 0.8481,
-"mid": 0.85,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27WVUUTAH-66": {
-"fair": 0.4902,
-"mid": 0.495,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UABUNT-UNT": {
-"fair": 0.5668,
-"mid": 0.565,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28DUKEWAKE-WAKE14": {
-"fair": 0.5249,
-"mid": 0.555,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAFGAME-26NOV28NAVYCHAR-NAVY": {
 "fair": 0.8688,
@@ -137,95 +29,17 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFGAME-26NOV27BUFFAKR-BUFF": {
-"fair": 0.7307,
-"mid": 0.735,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28USCUCLA-USC7": {
-"fair": 0.4697,
-"mid": 0.445,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TROYARST-TROY": {
-"fair": 0.3768,
-"mid": 0.385,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TROYARST-ARST": {
-"fair": 0.6232,
-"mid": 0.605,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28MICHOSU-OSU": {
 "fair": 0.7843,
 "mid": 0.775,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFGAME-26NOV28ULLGAST-ULL": {
-"fair": 0.642,
-"mid": 0.635,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ULLGAST-GAST": {
-"fair": 0.358,
-"mid": 0.36,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28USCUCLA-USC6": {
-"fair": 0.4954,
-"mid": 0.485,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28MSURUTG-MSU": {
-"fair": 0.5621,
-"mid": 0.555,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28SMUSTAN-SMU": {
-"fair": 0.7249,
-"mid": 0.715,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28LTGASO-GASO": {
 "fair": 0.5236,
 "mid": 0.525,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ULLGAST-ULL6": {
-"fair": 0.4877,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CONNWYO-45": {
-"fair": 0.5097,
-"mid": 0.535,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ARMYRICE-RICE": {
-"fair": 0.3526,
-"mid": 0.355,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ARMYRICE-ARMY": {
-"fair": 0.6474,
-"mid": 0.645,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAFGAME-26NOV28CONNWYO-WYO": {
 "fair": 0.3993,
@@ -239,198 +53,6 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFSPREAD-26NOV28SCARCLEM-SCAR6": {
-"fair": 0.5349,
-"mid": 0.545,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SCARCLEM-SCAR7": {
-"fair": 0.5093,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27MSSTMISS-MISS": {
-"fair": 0.888,
-"mid": 0.885,
-"books": 9,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFGAME-26NOV27MSSTMISS-MSST": {
-"fair": 0.112,
-"mid": 0.115,
-"books": 9,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFGAME-26NOV28LIBMOSU-MOSU": {
-"fair": 0.1137,
-"mid": 0.105,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28LIBMOSU-LIB": {
-"fair": 0.8863,
-"mid": 0.895,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UTEPNIU-51": {
-"fair": 0.5008,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UCFCOLO-50": {
-"fair": 0.4608,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28DUKEWAKE-56": {
-"fair": 0.5006,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LSUARK-50": {
-"fair": 0.5,
-"mid": 0.515,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ULLGAST-57": {
-"fair": 0.4658,
-"mid": 0.46,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28MICHOSU-38": {
-"fair": 0.4952,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NAVYCHAR-NAVY18": {
-"fair": 0.4749,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27WVUUTAH-WVU": {
-"fair": 0.06,
-"mid": 0.055,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27WVUUTAH-UTAH": {
-"fair": 0.94,
-"mid": 0.945,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27AFAUNM-UNM7": {
-"fair": 0.5185,
-"mid": 0.555,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28OKLAMIZZ-41": {
-"fair": 0.537,
-"mid": 0.555,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27MINNWIS-WIS": {
-"fair": 0.7539,
-"mid": 0.755,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27MINNWIS-MINN": {
-"fair": 0.2461,
-"mid": 0.245,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27AFAUNM-42": {
-"fair": 0.5242,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28FAUECU-ECU2": {
-"fair": 0.4966,
-"mid": 0.495,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28GTUGA-UGA": {
-"fair": 0.9813,
-"mid": 0.985,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28GTUGA-GT": {
-"fair": 0.0187,
-"mid": 0.015,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NAVYCHAR-NAVY16": {
-"fair": 0.526,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NAVYCHAR-56": {
-"fair": 0.4611,
-"mid": 0.455,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27APPUSA-USA4": {
-"fair": 0.4852,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KSUISU-53": {
-"fair": 0.5045,
-"mid": 0.495,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TEMMEM-MEM": {
-"fair": 0.8941,
-"mid": 0.895,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV27TEMMEM-TEM": {
-"fair": 0.1059,
-"mid": 0.105,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28PSUMD-PSU8": {
-"fair": 0.4949,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27FLAFSU-FLA7": {
-"fair": 0.4995,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LOUUK-LOU3": {
-"fair": 0.5227,
-"mid": 0.525,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28CMUBALL-CMU": {
 "fair": 0.5954,
 "mid": 0.605,
@@ -443,191 +65,11 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFGAME-26NOV28UCFCOLO-COLO": {
-"fair": 0.5423,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UCFCOLO-UCF": {
-"fair": 0.4577,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28OKLAMIZZ-42": {
-"fair": 0.5121,
-"mid": 0.52,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ARMYRICE-ARMY5": {
-"fair": 0.5155,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28SCARCLEM-CLEM": {
-"fair": 0.3071,
-"mid": 0.315,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TLSAUTSA-TLSA": {
-"fair": 0.5169,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TROYARST-47": {
-"fair": 0.5035,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEMMEM-67": {
-"fair": 0.4884,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LOUUK-55": {
-"fair": 0.4731,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UTEPNIU-UTEP": {
-"fair": 0.367,
-"mid": 0.365,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28KSUISU-ISU": {
-"fair": 0.6326,
-"mid": 0.635,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28KSUISU-KSU": {
-"fair": 0.3674,
-"mid": 0.365,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27WVUUTAH-UTAH28": {
-"fair": 0.4743,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LIBMOSU-LIB18": {
-"fair": 0.5157,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28NMSUMTU-NMSU": {
-"fair": 0.4028,
-"mid": 0.395,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28NMSUMTU-MTU": {
-"fair": 0.5972,
-"mid": 0.605,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27AFAUNM-43": {
-"fair": 0.501,
-"mid": 0.515,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28GTUGA-UGA36": {
-"fair": 0.5066,
-"mid": 0.515,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28USCUCLA-46": {
-"fair": 0.5157,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28CCARJMU-JMU": {
-"fair": 0.8801,
-"mid": 0.885,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28CINBYU-BYU": {
-"fair": 0.8574,
-"mid": 0.86,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28CINBYU-CIN": {
-"fair": 0.1426,
-"mid": 0.145,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28LSUARK-ARK": {
 "fair": 0.1529,
 "mid": 0.155,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFGAME-26NOV27AFAUNM-AFA": {
-"fair": 0.2816,
-"mid": 0.295,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV27AFAUNM-UNM": {
-"fair": 0.7184,
-"mid": 0.705,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LIBMOSU-LIB17": {
-"fair": 0.5414,
-"mid": 0.565,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TEXTXAM-TEX": {
-"fair": 0.7988,
-"mid": 0.805,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TULNUSF-TULN": {
-"fair": 0.3073,
-"mid": 0.305,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28UABUNT-UAB": {
-"fair": 0.4332,
-"mid": 0.435,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27MINNWIS-38": {
-"fair": 0.4986,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEXTXAM-41": {
-"fair": 0.5228,
-"mid": 0.535,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAFGAME-26NOV28KENNWKU-WKU": {
 "fair": 0.3959,
@@ -641,65 +83,11 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFGAME-26NOV28PSUMD-MD": {
-"fair": 0.2733,
-"mid": 0.275,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27BUFFAKR-AKR": {
-"fair": 0.2693,
-"mid": 0.27,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
 "KXNCAAFGAME-26NOV28NCSTUNC-NCST": {
 "fair": 0.3373,
 "mid": 0.335,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFGAME-26NOV28USCUCLA-USC": {
-"fair": 0.651,
-"mid": 0.645,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28PSUMD-PSU": {
-"fair": 0.7267,
-"mid": 0.715,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28JVSTDEL-JVST": {
-"fair": 0.439,
-"mid": 0.435,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28JVSTDEL-DEL": {
-"fair": 0.561,
-"mid": 0.565,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CINBYU-55": {
-"fair": 0.5211,
-"mid": 0.535,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28SMUSTAN-STAN": {
-"fair": 0.2751,
-"mid": 0.285,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28MSURUTG-RUTG": {
-"fair": 0.4379,
-"mid": 0.435,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAFGAME-26NOV28LSUARK-LSU": {
 "fair": 0.8471,
@@ -707,83 +95,11 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFSPREAD-26NOV28ARMYRICE-ARMY7": {
-"fair": 0.4743,
-"mid": 0.455,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CINBYU-56": {
-"fair": 0.5023,
-"mid": 0.495,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28LTGASO-LT": {
 "fair": 0.4764,
 "mid": 0.475,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TULNUSF-USF7": {
-"fair": 0.5018,
-"mid": 0.51,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27FLAFSU-FSU": {
-"fair": 0.3127,
-"mid": 0.315,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV27FLAFSU-FLA": {
-"fair": 0.6873,
-"mid": 0.685,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV27TOLOHIO-TOL": {
-"fair": 0.6053,
-"mid": 0.595,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TOLOHIO-OHIO": {
-"fair": 0.3947,
-"mid": 0.405,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28JVSTDEL-59": {
-"fair": 0.4878,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CONNWYO-CONN4": {
-"fair": 0.491,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27TEXTXAM-TEX11": {
-"fair": 0.5056,
-"mid": 0.515,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UTEPNIU-52": {
-"fair": 0.4762,
-"mid": 0.46,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27NDSUSJSU-SJSU": {
-"fair": 0.231,
-"mid": 0.245,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
 },
 "KXNCAAFGAME-26NOV28ILLNW-NW": {
 "fair": 0.6378,
@@ -797,168 +113,6 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFSPREAD-26NOV28JVSTDEL-DEL3": {
-"fair": 0.5141,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28OKLAMIZZ-MIZZ": {
-"fair": 0.5399,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ULLGAST-ULL7": {
-"fair": 0.462,
-"mid": 0.455,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TULNUSF-USF": {
-"fair": 0.6927,
-"mid": 0.685,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27APPUSA-USA": {
-"fair": 0.5912,
-"mid": 0.585,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KENNWKU-KENN4": {
-"fair": 0.4917,
-"mid": 0.47,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KSUISU-55": {
-"fair": 0.4651,
-"mid": 0.445,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV27DENPIT-PIT": {
-"fair": 0.3076,
-"mid": 0.315,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLGAME-26NOV27DENPIT-DEN": {
-"fair": 0.6924,
-"mid": 0.685,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UCFCOLO-49": {
-"fair": 0.4857,
-"mid": 0.485,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27APPUSA-APP": {
-"fair": 0.4088,
-"mid": 0.415,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TROYARST-ARST4": {
-"fair": 0.5004,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KENNWKU-KENN5": {
-"fair": 0.466,
-"mid": 0.44,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LTGASO-56": {
-"fair": 0.4678,
-"mid": 0.43,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28MSURUTG-47": {
-"fair": 0.4929,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27NEBIOWA-NEB": {
-"fair": 0.3674,
-"mid": 0.365,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFGAME-26NOV27NEBIOWA-IOWA": {
-"fair": 0.6326,
-"mid": 0.635,
-"books": 10,
-"at": "2026-11-27T16:15:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NCSTUNC-UNC6": {
-"fair": 0.5029,
-"mid": 0.525,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KENNWKU-54": {
-"fair": 0.5172,
-"mid": 0.53,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LTGASO-55": {
-"fair": 0.4729,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28OKLAMIZZ-MIZZ3": {
-"fair": 0.5,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27TEXTXAM-TEX12": {
-"fair": 0.4839,
-"mid": 0.485,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LTGASO-54": {
-"fair": 0.4954,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CCARJMU-JMU17": {
-"fair": 0.5242,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27APPUSA-57": {
-"fair": 0.5091,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV27APPUSA-58": {
-"fair": 0.4842,
-"mid": 0.485,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ILLNW-51": {
-"fair": 0.4955,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28FAUECU-ECU": {
 "fair": 0.5456,
 "mid": 0.545,
@@ -970,174 +124,6 @@
 "mid": 0.455,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NCSTUNC-UNC7": {
-"fair": 0.4774,
-"mid": 0.475,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TROYARST-ARST5": {
-"fair": 0.4743,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28FAUECU-58": {
-"fair": 0.5098,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UTEPNIU-50": {
-"fair": 0.5244,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28OKLAMIZZ-OKLA": {
-"fair": 0.4601,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ARMYRICE-49": {
-"fair": 0.4601,
-"mid": 0.435,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UTEPNIU-NIU6": {
-"fair": 0.4662,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SMUSTAN-SMU8": {
-"fair": 0.4849,
-"mid": 0.475,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ARMYRICE-48": {
-"fair": 0.485,
-"mid": 0.48,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27MINNWIS-WIS8": {
-"fair": 0.5176,
-"mid": 0.535,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27TEXTXAM-TXAM": {
-"fair": 0.2012,
-"mid": 0.195,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TULNUSF-44": {
-"fair": 0.5204,
-"mid": 0.54,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ULLGAST-ULL5": {
-"fair": 0.5064,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CMUBALL-CMU4": {
-"fair": 0.5104,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27NDSUSJSU-40": {
-"fair": 0.5162,
-"mid": 0.545,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LSUARK-LSU15": {
-"fair": 0.4872,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28FAUECU-ECU3": {
-"fair": 0.4709,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PSUMD-49": {
-"fair": 0.5009,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NAVYCHAR-NAVY17": {
-"fair": 0.5003,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV27NDSUSJSU-NDSU": {
-"fair": 0.769,
-"mid": 0.755,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV28SCARCLEM-SCAR": {
-"fair": 0.6929,
-"mid": 0.675,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NMSUMTU-52": {
-"fair": 0.4943,
-"mid": 0.49,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28GTUGA-56": {
-"fair": 0.4972,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CINBYU-57": {
-"fair": 0.479,
-"mid": 0.475,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28MICHOSU-OSU12": {
-"fair": 0.4719,
-"mid": 0.465,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LTGASO-GASO3": {
-"fair": 0.5026,
-"mid": 0.485,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SMUSTAN-62": {
-"fair": 0.4829,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UVAVT-VT3": {
-"fair": 0.523,
-"mid": 0.515,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAFGAME-26NOV28LOUUK-UK": {
 "fair": 0.423,
@@ -1151,4391 +137,11 @@
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
 },
-"KXNCAAFSPREAD-26NOV28CINBYU-BYU15": {
-"fair": 0.5276,
-"mid": 0.525,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CCARJMU-55": {
-"fair": 0.5035,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27FLAFSU-54": {
-"fair": 0.5194,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KSUISU-52": {
-"fair": 0.5294,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV27DENPIT-DEN4": {
-"fair": 0.5378,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28OKLAMIZZ-43": {
-"fair": 0.4991,
-"mid": 0.485,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KSUISU-ISU5": {
-"fair": 0.4903,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LIBMOSU-54": {
-"fair": 0.4966,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28DUKEWAKE-WAKE15": {
-"fair": 0.4991,
-"mid": 0.5,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NCSTUNC-54": {
-"fair": 0.5,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27NDSUSJSU-42": {
-"fair": 0.4887,
-"mid": 0.465,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LOUUK-54": {
-"fair": 0.498,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27NDSUSJSU-41": {
-"fair": 0.5184,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NMSUMTU-MTU5": {
-"fair": 0.4516,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27MINNWIS-39": {
-"fair": 0.4737,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PSUMD-50": {
-"fair": 0.476,
-"mid": 0.47,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CINBYU-BYU17": {
-"fair": 0.4876,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NAVYCHAR-55": {
-"fair": 0.4859,
-"mid": 0.47,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28USCUCLA-UCLA": {
-"fair": 0.349,
-"mid": 0.365,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LSUARK-51": {
-"fair": 0.4754,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
 "KXNCAAFGAME-26NOV28NCSTUNC-UNC": {
 "fair": 0.6627,
 "mid": 0.665,
 "books": 10,
 "at": "2026-11-28T15:45:27+00:00"
-},
-"KXNCAAFTOTAL-26NOV28MICHOSU-39": {
-"fair": 0.4703,
-"mid": 0.445,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28JVSTDEL-58": {
-"fair": 0.5127,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UCFCOLO-COLO2": {
-"fair": 0.5248,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SCARCLEM-42": {
-"fair": 0.5349,
-"mid": 0.535,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28MICHOSU-OSU10": {
-"fair": 0.5208,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CCARJMU-JMU18": {
-"fair": 0.4937,
-"mid": 0.495,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28DUKEWAKE-57": {
-"fair": 0.4757,
-"mid": 0.46,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KENNWKU-53": {
-"fair": 0.5306,
-"mid": 0.555,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27APPUSA-56": {
-"fair": 0.534,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NCSTUNC-55": {
-"fair": 0.4723,
-"mid": 0.475,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LTGASO-53": {
-"fair": 0.5197,
-"mid": 0.505,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CMUBALL-CMU5": {
-"fair": 0.4859,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28FAUECU-57": {
-"fair": 0.5347,
-"mid": 0.55,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TROYARST-46": {
-"fair": 0.5275,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SMUSTAN-61": {
-"fair": 0.5078,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LSUARK-49": {
-"fair": 0.5267,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TULNUSF-45": {
-"fair": 0.4955,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SCARCLEM-44": {
-"fair": 0.4879,
-"mid": 0.48,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27AFAUNM-UNM6": {
-"fair": 0.5441,
-"mid": 0.575,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UABUNT-47": {
-"fair": 0.4668,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27APPUSA-USA5": {
-"fair": 0.4596,
-"mid": 0.435,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UVAVT-VT2": {
-"fair": 0.5486,
-"mid": 0.535,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NMSUMTU-51": {
-"fair": 0.5168,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UVAVT-53": {
-"fair": 0.4611,
-"mid": 0.455,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SMUSTAN-63": {
-"fair": 0.4654,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CMUBALL-51": {
-"fair": 0.5076,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEMMEM-68": {
-"fair": 0.4635,
-"mid": 0.465,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28GTUGA-55": {
-"fair": 0.5265,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TROYARST-48": {
-"fair": 0.48,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LOUUK-LOU2": {
-"fair": 0.5484,
-"mid": 0.545,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV27DENPIT-38": {
-"fair": 0.4863,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV27MINNWIS-37": {
-"fair": 0.5234,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28GTUGA-UGA37": {
-"fair": 0.4861,
-"mid": 0.48,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEXTXAM-42": {
-"fair": 0.5035,
-"mid": 0.5,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NCSTUNC-53": {
-"fair": 0.5156,
-"mid": 0.52,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ILLNW-50": {
-"fair": 0.5222,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28USCUCLA-47": {
-"fair": 0.4966,
-"mid": 0.495,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEMMEM-66": {
-"fair": 0.5132,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CCARJMU-56": {
-"fair": 0.4786,
-"mid": 0.47,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28LTGASO-GASO2": {
-"fair": 0.5289,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27FLAFSU-FLA6": {
-"fair": 0.5246,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ILLNW-52": {
-"fair": 0.4706,
-"mid": 0.46,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UTEPNIU-NIU4": {
-"fair": 0.5177,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV27DENPIT-DEN5": {
-"fair": 0.5083,
-"mid": 0.505,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SCARCLEM-43": {
-"fair": 0.51,
-"mid": 0.515,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CMUBALL-50": {
-"fair": 0.5325,
-"mid": 0.525,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27NDSUSJSU-NDSU10": {
-"fair": 0.5033,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28MSURUTG-48": {
-"fair": 0.468,
-"mid": 0.46,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28UVAVT-52": {
-"fair": 0.4822,
-"mid": 0.485,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CONNWYO-CONN5": {
-"fair": 0.4653,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KENNWKU-55": {
-"fair": 0.4955,
-"mid": 0.505,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NDSYR-ND25": {
-"fair": 0.527,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28JVSTDEL-60": {
-"fair": 0.4672,
-"mid": 0.46,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28OKLAMIZZ-MIZZ2": {
-"fair": 0.5173,
-"mid": 0.51,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LIBMOSU-53": {
-"fair": 0.4971,
-"mid": 0.5,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NCSTUNC-UNC5": {
-"fair": 0.5241,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28DUKEWAKE-55": {
-"fair": 0.5057,
-"mid": 0.52,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ULLGAST-ULL4": {
-"fair": 0.5321,
-"mid": 0.535,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28JVSTDEL-DEL2": {
-"fair": 0.5398,
-"mid": 0.54,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28MICHOSU-37": {
-"fair": 0.5176,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ULLGAST-55": {
-"fair": 0.5182,
-"mid": 0.53,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28FAUECU-59": {
-"fair": 0.4856,
-"mid": 0.485,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28CCARJMU-54": {
-"fair": 0.5284,
-"mid": 0.53,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NMSUMTU-53": {
-"fair": 0.4694,
-"mid": 0.46,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28GTUGA-57": {
-"fair": 0.4723,
-"mid": 0.465,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LIBMOSU-55": {
-"fair": 0.4717,
-"mid": 0.455,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27FLAFSU-55": {
-"fair": 0.4983,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ULLGAST-56": {
-"fair": 0.4933,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV27AFAUNM-44": {
-"fair": 0.4761,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TULNUSF-USF6": {
-"fair": 0.5275,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WICHUK-UK4": {
-"fair": 0.5472,
-"mid": 0.555,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MILDET-MIL": {
-"fair": 0.2109,
-"mid": 0.215,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MILDET-DET": {
-"fair": 0.7891,
-"mid": 0.785,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28AUBALA-AUB": {
-"fair": 0.1396,
-"mid": 0.155,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28AUBALA-ALA": {
-"fair": 0.8604,
-"mid": 0.855,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28AUBALA-50": {
-"fair": 0.5009,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TENNVAN-44": {
-"fair": 0.4898,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28WASHORE-ORE14": {
-"fair": 0.5006,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WICHUK-160": {
-"fair": 0.4636,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27TEXTXAM-TEX10": {
-"fair": 0.5313,
-"mid": 0.555,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27USTLIB-UST": {
-"fair": 0.5159,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAFGAME-26NOV28PURIND-PUR": {
-"fair": 0.0617,
-"mid": 0.055,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27ATLBOS-BOS": {
-"fair": 0.7691,
-"mid": 0.765,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27DALPHX-PHX": {
-"fair": 0.5761,
-"mid": 0.575,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27DALPHX-DAL": {
-"fair": 0.4239,
-"mid": 0.425,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU4": {
-"fair": 0.475,
-"mid": 0.455,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLGAME-26NOV29NELAC-NE": {
-"fair": 0.5811,
-"mid": 0.575,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NELAC-LAC": {
-"fair": 0.4189,
-"mid": 0.425,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ASUARIZ-56": {
-"fair": 0.4722,
-"mid": 0.435,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UVAXAV-UVA": {
-"fair": 0.7237,
-"mid": 0.735,
-"books": 9,
-"at": "2026-11-27T15:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27WVUUNC-WVU": {
-"fair": 0.5937,
-"mid": 0.575,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27WVUUNC-UNC": {
-"fair": 0.4063,
-"mid": 0.415,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ASUARIZ-55": {
-"fair": 0.4797,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TENNVAN-TENN15": {
-"fair": 0.4778,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27NOPLAC-NOP": {
-"fair": 0.448,
-"mid": 0.45,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27BKNTOR-TOR": {
-"fair": 0.7601,
-"mid": 0.765,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27BKNTOR-BKN": {
-"fair": 0.2399,
-"mid": 0.235,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27DENUTA-UTA": {
-"fair": 0.2173,
-"mid": 0.215,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27DENUTA-DEN": {
-"fair": 0.7827,
-"mid": 0.785,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28WASHORE-WASH": {
-"fair": 0.1655,
-"mid": 0.165,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29WASARI-42": {
-"fair": 0.498,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TENNVAN-VAN": {
-"fair": 0.1743,
-"mid": 0.175,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TENNVAN-TENN": {
-"fair": 0.8257,
-"mid": 0.825,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27GSWPOR-GSW": {
-"fair": 0.2614,
-"mid": 0.265,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TXSTLT-138": {
-"fair": 0.4858,
-"mid": 0.485,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFGAME-26NOV28ASUARIZ-ASU": {
-"fair": 0.2515,
-"mid": 0.275,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ASUARIZ-ARIZ": {
-"fair": 0.7485,
-"mid": 0.725,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27LALSAS-SAS": {
-"fair": 0.66,
-"mid": 0.655,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27LALSAS-LAL": {
-"fair": 0.34,
-"mid": 0.355,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ORSTFRES-ORST": {
-"fair": 0.4258,
-"mid": 0.43,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28ORSTFRES-FRES": {
-"fair": 0.5742,
-"mid": 0.565,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KUOKST-OKST7": {
-"fair": 0.4852,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28NEVUNLV-UNLV": {
-"fair": 0.6587,
-"mid": 0.645,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28NEVUNLV-NEV": {
-"fair": 0.3413,
-"mid": 0.35,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27NENW-NW13": {
-"fair": 0.5125,
-"mid": 0.505,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TENNVAN-45": {
-"fair": 0.4649,
-"mid": 0.435,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27ATLBOS-223": {
-"fair": 0.5364,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28PITTCAL-PITT10": {
-"fair": 0.5018,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV6": {
-"fair": 0.4936,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27DRKEBSU-DRKE": {
-"fair": 0.3189,
-"mid": 0.315,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLGAME-26NOV29TENJAC-TEN": {
-"fair": 0.1086,
-"mid": 0.105,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29TENJAC-JAC": {
-"fair": 0.8914,
-"mid": 0.895,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27BKNTOR-221": {
-"fair": 0.4685,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27BKNTOR-TOR8": {
-"fair": 0.5556,
-"mid": 0.575,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29ATLMIN-MIN": {
-"fair": 0.7442,
-"mid": 0.755,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28BSUCSU-BSU": {
-"fair": 0.9236,
-"mid": 0.925,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28BSUCSU-CSU": {
-"fair": 0.0764,
-"mid": 0.075,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WKUILL-176": {
-"fair": 0.5113,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27PHIIND-PHI": {
-"fair": 0.6036,
-"mid": 0.605,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SDSUWSU-47": {
-"fair": 0.5026,
-"mid": 0.515,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27USTLIB-LIB": {
-"fair": 0.4841,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNBAGAME-26NOV27ATLBOS-ATL": {
-"fair": 0.2309,
-"mid": 0.235,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PITTCAL-48": {
-"fair": 0.4974,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NYGIND-NYG": {
-"fair": 0.7085,
-"mid": 0.715,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NYGIND-IND": {
-"fair": 0.2915,
-"mid": 0.295,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28PURIND-IND": {
-"fair": 0.9383,
-"mid": 0.945,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NOCIN-NO": {
-"fair": 0.1716,
-"mid": 0.175,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NOCIN-CIN": {
-"fair": 0.8284,
-"mid": 0.835,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NOCIN-50": {
-"fair": 0.465,
-"mid": 0.465,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MIANYK-MIA": {
-"fair": 0.4143,
-"mid": 0.42,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TXSTUSU-USU": {
-"fair": 0.275,
-"mid": 0.275,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28TXSTUSU-TXST": {
-"fair": 0.725,
-"mid": 0.735,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NELAC-NE2": {
-"fair": 0.5448,
-"mid": 0.545,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28PURIND-IND24": {
-"fair": 0.5026,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UVAXAV-XAV": {
-"fair": 0.2763,
-"mid": 0.265,
-"books": 9,
-"at": "2026-11-27T15:45:28+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ILLNW-NW3": {
-"fair": 0.5126,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28BAYHOU-BAY": {
-"fair": 0.3871,
-"mid": 0.395,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LIBMOSU-52": {
-"fair": 0.5221,
-"mid": 0.545,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27NOPLAC-LAC": {
-"fair": 0.552,
-"mid": 0.555,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28PITTCAL-PITT": {
-"fair": 0.7623,
-"mid": 0.77,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28PITTCAL-CAL": {
-"fair": 0.2377,
-"mid": 0.235,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28WASHORE-ORE": {
-"fair": 0.8345,
-"mid": 0.835,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29ATLMIN-42": {
-"fair": 0.497,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ORSTFRES-FRES3": {
-"fair": 0.5272,
-"mid": 0.525,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28WASHORE-51": {
-"fair": 0.5132,
-"mid": 0.505,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27IDHOWSU-WSU13": {
-"fair": 0.4871,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27MOSUORU-ORU": {
-"fair": 0.6317,
-"mid": 0.635,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27MOSUORU-MOSU": {
-"fair": 0.3683,
-"mid": 0.355,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27ODUVT-VT18": {
-"fair": 0.507,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28WASHORE-52": {
-"fair": 0.4868,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28KUOKST-OKST": {
-"fair": 0.6679,
-"mid": 0.665,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28KUOKST-KU": {
-"fair": 0.3321,
-"mid": 0.335,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27GSWPOR-POR": {
-"fair": 0.7386,
-"mid": 0.735,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ORSTFRES-59": {
-"fair": 0.5035,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ASUARIZ-54": {
-"fair": 0.5011,
-"mid": 0.505,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29WASARI-WAS": {
-"fair": 0.747,
-"mid": 0.745,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29WASARI-ARI": {
-"fair": 0.253,
-"mid": 0.255,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MIANYK-224": {
-"fair": 0.4711,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BSUCSU-77": {
-"fair": 0.5023,
-"mid": 0.515,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29ATLMIN-ATL": {
-"fair": 0.2558,
-"mid": 0.255,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28SDSUWSU-WSU": {
-"fair": 0.5753,
-"mid": 0.575,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28SDSUWSU-SDSU": {
-"fair": 0.4247,
-"mid": 0.425,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28KUOKST-OKST6": {
-"fair": 0.511,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28AUBALA-49": {
-"fair": 0.5258,
-"mid": 0.545,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TXSTUSU-53": {
-"fair": 0.5007,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PURIND-53": {
-"fair": 0.5017,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29TENJAC-50": {
-"fair": 0.4572,
-"mid": 0.455,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NYJMIA-NYJ6": {
-"fair": 0.5,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29BALHOU-HOU": {
-"fair": 0.7344,
-"mid": 0.735,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29BALHOU-BAL": {
-"fair": 0.2656,
-"mid": 0.265,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28AUBALA-51": {
-"fair": 0.4759,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ASUARIZ-ARIZ8": {
-"fair": 0.5144,
-"mid": 0.525,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV5": {
-"fair": 0.5193,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27TXAMMARQ-TXAM": {
-"fair": 0.4725,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28BAYHOU-HOU5": {
-"fair": 0.4691,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27DRKEBSU-BSU7": {
-"fair": 0.4638,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27DRKEBSU-BSU": {
-"fair": 0.6811,
-"mid": 0.685,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29TENJAC-JAC14": {
-"fair": 0.4997,
-"mid": 0.525,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NYGIND-NYG6": {
-"fair": 0.4944,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29SEASF-45": {
-"fair": 0.456,
-"mid": 0.435,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU3": {
-"fair": 0.5309,
-"mid": 0.535,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29SEASF-44": {
-"fair": 0.4803,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27MEMWAKE-MEM": {
-"fair": 0.5039,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KUOKST-64": {
-"fair": 0.5277,
-"mid": 0.545,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NYJMIA-NYJ": {
-"fair": 0.6901,
-"mid": 0.685,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29NYJMIA-MIA": {
-"fair": 0.3099,
-"mid": 0.315,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NEVUNLV-45": {
-"fair": 0.4974,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27PHIIND-IND": {
-"fair": 0.3964,
-"mid": 0.4,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27JVSTNEOM-NEOM": {
-"fair": 0.3333,
-"mid": 0.335,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27JVSTNEOM-JVST": {
-"fair": 0.6667,
-"mid": 0.665,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29SEASF-SEA": {
-"fair": 0.4784,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29SEASF-SF": {
-"fair": 0.5216,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UGAUCF-UGA": {
-"fair": 0.6825,
-"mid": 0.675,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29TENJAC-JAC15": {
-"fair": 0.4661,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28BSUCSU-BSU22": {
-"fair": 0.4972,
-"mid": 0.495,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27PHIIND-PHI4": {
-"fair": 0.5,
-"mid": 0.485,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PITTCAL-49": {
-"fair": 0.4725,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29WASARI-WAS7": {
-"fair": 0.508,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NYGIND-NYG7": {
-"fair": 0.4696,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28WASHORE-ORE15": {
-"fair": 0.4711,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TENNVAN-43": {
-"fair": 0.5112,
-"mid": 0.5,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29BALHOU-48": {
-"fair": 0.4967,
-"mid": 0.49,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29TENJAC-49": {
-"fair": 0.4867,
-"mid": 0.495,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYJMIA-42": {
-"fair": 0.4519,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SDSUWSU-48": {
-"fair": 0.4965,
-"mid": 0.48,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29BALHOU-HOU7": {
-"fair": 0.5075,
-"mid": 0.505,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27PSUMSST-MSST6": {
-"fair": 0.5544,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29SEASF-SF3": {
-"fair": 0.4889,
-"mid": 0.445,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MIANYK-NYK": {
-"fair": 0.5857,
-"mid": 0.585,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS6": {
-"fair": 0.515,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TENNVAN-TENN14": {
-"fair": 0.5032,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NOCIN-51": {
-"fair": 0.4575,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29NOCIN-CIN11": {
-"fair": 0.4717,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NELAC-NE3": {
-"fair": 0.5153,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27WICHUK-WICH": {
-"fair": 0.3463,
-"mid": 0.345,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU5": {
-"fair": 0.4494,
-"mid": 0.43,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28DUKEWAKE-54": {
-"fair": 0.5306,
-"mid": 0.545,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SDSUWSU-46": {
-"fair": 0.5317,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFGAME-26NOV28BAYHOU-HOU": {
-"fair": 0.6129,
-"mid": 0.605,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29WASARI-43": {
-"fair": 0.4684,
-"mid": 0.46,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27MINNWIS-WIS10": {
-"fair": 0.4953,
-"mid": 0.495,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28AUBALA-ALA15": {
-"fair": 0.5023,
-"mid": 0.495,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27PACUCD-UCD": {
-"fair": 0.2837,
-"mid": 0.275,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27PACUCD-PAC": {
-"fair": 0.7163,
-"mid": 0.725,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28MSURUTG-MSU3": {
-"fair": 0.5092,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BAYHOU-58": {
-"fair": 0.4675,
-"mid": 0.45,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28WASHORE-50": {
-"fair": 0.5381,
-"mid": 0.535,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MEMMIN-MIN": {
-"fair": 0.5863,
-"mid": 0.585,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBAGAME-26NOV27MEMMIN-MEM": {
-"fair": 0.4137,
-"mid": 0.415,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28BSUCSU-BSU21": {
-"fair": 0.5224,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BAYHOU-56": {
-"fair": 0.5045,
-"mid": 0.515,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29BALHOU-47": {
-"fair": 0.523,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27TXAMMARQ-MARQ": {
-"fair": 0.5275,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27MIANYK-NYK4": {
-"fair": 0.4777,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DALPHX-PHX3": {
-"fair": 0.5166,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27PHIIND-PHI3": {
-"fair": 0.526,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ORSTFRES-60": {
-"fair": 0.4845,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27NOPLAC-LAC4": {
-"fair": 0.4627,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28LOUUK-53": {
-"fair": 0.5226,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYGIND-42": {
-"fair": 0.4989,
-"mid": 0.505,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28KENNWKU-56": {
-"fair": 0.4706,
-"mid": 0.47,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27LALSAS-227": {
-"fair": 0.5,
-"mid": 0.495,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27NOPLAC-232": {
-"fair": 0.4721,
-"mid": 0.47,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS10": {
-"fair": 0.4887,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PACUCD-139": {
-"fair": 0.5,
-"mid": 0.495,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27DRKEBSU-157": {
-"fair": 0.5327,
-"mid": 0.53,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PRINUNCW-152": {
-"fair": 0.4799,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29NYJMIA-NYJ5": {
-"fair": 0.5298,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27DENUTA-231": {
-"fair": 0.5284,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28PITTCAL-PITT11": {
-"fair": 0.4763,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BSUCSU-76": {
-"fair": 0.5272,
-"mid": 0.545,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BSUCSU-78": {
-"fair": 0.4831,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29BALHOU-HOU6": {
-"fair": 0.537,
-"mid": 0.55,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27PSUMSST-MSST7": {
-"fair": 0.5039,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29SEASF-SF2": {
-"fair": 0.5132,
-"mid": 0.455,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29WASARI-WAS6": {
-"fair": 0.5375,
-"mid": 0.555,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29ATLMIN-41": {
-"fair": 0.5265,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28BAYHOU-HOU4": {
-"fair": 0.4914,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV7": {
-"fair": 0.4679,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28AUBALA-ALA17": {
-"fair": 0.4671,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28WASHORE-ORE13": {
-"fair": 0.5256,
-"mid": 0.525,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NEVUNLV-46": {
-"fair": 0.4725,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27MEMWAKE-WAKE": {
-"fair": 0.4961,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNFLTOTAL-26NOV29NYJMIA-41": {
-"fair": 0.4863,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29WASARI-41": {
-"fair": 0.5275,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR9": {
-"fair": 0.4821,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UGAUCF-UCF": {
-"fair": 0.3175,
-"mid": 0.325,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29NYJMIA-NYJ7": {
-"fair": 0.471,
-"mid": 0.465,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYGIND-41": {
-"fair": 0.5284,
-"mid": 0.54,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ORSTFRES-58": {
-"fair": 0.5252,
-"mid": 0.535,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SDSUWSU-49": {
-"fair": 0.4716,
-"mid": 0.46,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27WICHUK-UK": {
-"fair": 0.6537,
-"mid": 0.655,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PURIND-52": {
-"fair": 0.5241,
-"mid": 0.53,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27DENUTA-229": {
-"fair": 0.518,
-"mid": 0.565,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27UNTNDSU-NDSU": {
-"fair": 0.3087,
-"mid": 0.305,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UNTNDSU-UNT": {
-"fair": 0.6913,
-"mid": 0.695,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PITTCAL-47": {
-"fair": 0.5212,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV27DENPIT-DEN6": {
-"fair": 0.4804,
-"mid": 0.485,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29NOCIN-CIN10": {
-"fair": 0.5079,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NELAC-37": {
-"fair": 0.4557,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NDSYR-55": {
-"fair": 0.4811,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR10": {
-"fair": 0.449,
-"mid": 0.425,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NOCIN-49": {
-"fair": 0.5,
-"mid": 0.495,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS7": {
-"fair": 0.4887,
-"mid": 0.48,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28MSURUTG-MSU2": {
-"fair": 0.5348,
-"mid": 0.535,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BAYHOU-57": {
-"fair": 0.4924,
-"mid": 0.48,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYJMIA-40": {
-"fair": 0.5158,
-"mid": 0.52,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29ATLMIN-43": {
-"fair": 0.4675,
-"mid": 0.455,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27PSUMSST-MSST": {
-"fair": 0.7316,
-"mid": 0.725,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ORSTFRES-FRES2": {
-"fair": 0.5528,
-"mid": 0.55,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ASUARIZ-ARIZ10": {
-"fair": 0.4837,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28NEVUNLV-44": {
-"fair": 0.5223,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WKUILL-ILL27": {
-"fair": 0.5155,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29BALHOU-49": {
-"fair": 0.4672,
-"mid": 0.46,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28BAYHOU-55": {
-"fair": 0.5294,
-"mid": 0.54,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYJMIA-39": {
-"fair": 0.5457,
-"mid": 0.545,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN10": {
-"fair": 0.5006,
-"mid": 0.505,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28ASUARIZ-53": {
-"fair": 0.5261,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29NYGIND-43": {
-"fair": 0.4741,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27PHIIND-PHI2": {
-"fair": 0.559,
-"mid": 0.565,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MIANYK-NYK3": {
-"fair": 0.5056,
-"mid": 0.505,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28PURIND-54": {
-"fair": 0.4768,
-"mid": 0.475,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MEMMIN-MIN4": {
-"fair": 0.4831,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PSUMSST-157": {
-"fair": 0.5003,
-"mid": 0.485,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TXSTUSU-52": {
-"fair": 0.5256,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TXSTUSU-54": {
-"fair": 0.4761,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27DALPHX-229": {
-"fair": 0.4701,
-"mid": 0.435,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CINBC-142": {
-"fair": 0.4627,
-"mid": 0.475,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU2": {
-"fair": 0.5565,
-"mid": 0.555,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MILDET-221": {
-"fair": 0.4765,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ILLNW-NW2": {
-"fair": 0.5383,
-"mid": 0.54,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27BKNTOR-TOR11": {
-"fair": 0.4616,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27ATLBOS-225": {
-"fair": 0.4989,
-"mid": 0.51,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DALPHX-PHX2": {
-"fair": 0.5497,
-"mid": 0.555,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28PURIND-IND25": {
-"fair": 0.4771,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MIANYK-NYK5": {
-"fair": 0.4446,
-"mid": 0.435,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27PSUMSST-PSU": {
-"fair": 0.2684,
-"mid": 0.275,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS5": {
-"fair": 0.548,
-"mid": 0.555,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET8": {
-"fair": 0.5493,
-"mid": 0.595,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27NOPLAC-LAC3": {
-"fair": 0.4902,
-"mid": 0.495,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS11": {
-"fair": 0.45,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MEMMIN-222": {
-"fair": 0.4746,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MEMMIN-MIN3": {
-"fair": 0.5119,
-"mid": 0.52,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DALPHX-PHX5": {
-"fair": 0.4548,
-"mid": 0.445,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN9": {
-"fair": 0.5372,
-"mid": 0.53,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27PRINUNCW-UNCW8": {
-"fair": 0.4977,
-"mid": 0.495,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27DALPHX-PHX4": {
-"fair": 0.4933,
-"mid": 0.475,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS9": {
-"fair": 0.5164,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27BKNTOR-TOR10": {
-"fair": 0.4948,
-"mid": 0.495,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27VILLKU-159": {
-"fair": 0.5011,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UGAUCF-UGA6": {
-"fair": 0.5015,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27BKNTOR-TOR9": {
-"fair": 0.5226,
-"mid": 0.545,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MILDET-219": {
-"fair": 0.5208,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27FRESUSA-USA2": {
-"fair": 0.5057,
-"mid": 0.535,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27PHIIND-PHI5": {
-"fair": 0.4596,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS8": {
-"fair": 0.5495,
-"mid": 0.565,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CINBC-CIN10": {
-"fair": 0.4566,
-"mid": 0.445,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27BGSUIND-IND23": {
-"fair": 0.5098,
-"mid": 0.505,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27GSWPOR-222": {
-"fair": 0.4662,
-"mid": 0.405,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WICHUK-159": {
-"fair": 0.481,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN12": {
-"fair": 0.4378,
-"mid": 0.42,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27PHIIND-233": {
-"fair": 0.4535,
-"mid": 0.42,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PSUMSST-158": {
-"fair": 0.4754,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PSUMSST-156": {
-"fair": 0.5025,
-"mid": 0.505,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET9": {
-"fair": 0.5411,
-"mid": 0.56,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WVUUNC-WVU2": {
-"fair": 0.5539,
-"mid": 0.565,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS8": {
-"fair": 0.4485,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MIANYK-NYK2": {
-"fair": 0.5388,
-"mid": 0.55,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27NOPLAC-LAC5": {
-"fair": 0.4297,
-"mid": 0.435,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WVUUNC-WVU3": {
-"fair": 0.5276,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS12": {
-"fair": 0.4227,
-"mid": 0.415,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MIANYK-NYK6": {
-"fair": 0.4448,
-"mid": 0.425,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27MEMMIN-224": {
-"fair": 0.4789,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WICHUK-UK5": {
-"fair": 0.508,
-"mid": 0.505,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS4": {
-"fair": 0.5809,
-"mid": 0.585,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27GSWPOR-220": {
-"fair": 0.4743,
-"mid": 0.445,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET12": {
-"fair": 0.4464,
-"mid": 0.445,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CINBC-CIN9": {
-"fair": 0.4905,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN11": {
-"fair": 0.4708,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27PSUMSST-MSST8": {
-"fair": 0.483,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET11": {
-"fair": 0.4747,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WICHUK-158": {
-"fair": 0.5023,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR7": {
-"fair": 0.544,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR8": {
-"fair": 0.5106,
-"mid": 0.505,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27VILLKU-KU12": {
-"fair": 0.4641,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27MEMMIN-MIN6": {
-"fair": 0.4445,
-"mid": 0.425,
-"books": 10,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27DALPHX-227": {
-"fair": 0.491,
-"mid": 0.49,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR11": {
-"fair": 0.4703,
-"mid": 0.405,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27MEMMIN-MIN5": {
-"fair": 0.45,
-"mid": 0.435,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MEMMIN-MIN2": {
-"fair": 0.5494,
-"mid": 0.555,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27BKNTOR-219": {
-"fair": 0.5113,
-"mid": 0.505,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27NOPLAC-230": {
-"fair": 0.5164,
-"mid": 0.515,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27LALSAS-225": {
-"fair": 0.5278,
-"mid": 0.545,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WICHUK-UK6": {
-"fair": 0.4748,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CINBC-CIN8": {
-"fair": 0.529,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27WVUUNC-WVU4": {
-"fair": 0.4965,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27NOPLAC-LAC2": {
-"fair": 0.5291,
-"mid": 0.535,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CINBC-141": {
-"fair": 0.4875,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET10": {
-"fair": 0.5159,
-"mid": 0.515,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27PHIIND-231": {
-"fair": 0.4675,
-"mid": 0.465,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MIANYK-222": {
-"fair": 0.5113,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27NOPLAC-234": {
-"fair": 0.453,
-"mid": 0.425,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UGAUCF-UGA7": {
-"fair": 0.4653,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WKUILL-178": {
-"fair": 0.4606,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UGAUCF-UGA5": {
-"fair": 0.5377,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27VILLKU-160": {
-"fair": 0.4781,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27BGSUIND-153": {
-"fair": 0.4754,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27NENW-149": {
-"fair": 0.4717,
-"mid": 0.465,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27VILLKU-161": {
-"fair": 0.4566,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UGAUCF-162": {
-"fair": 0.5131,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UGAUCF-164": {
-"fair": 0.4629,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UGAUCF-163": {
-"fair": 0.4886,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27IDHOWSU-148": {
-"fair": 0.5328,
-"mid": 0.525,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27IDHOWSU-150": {
-"fair": 0.4832,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27JVSTNEOM-143": {
-"fair": 0.4601,
-"mid": 0.435,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27MRMKUVM-UVM": {
-"fair": 0.5434,
-"mid": 0.555,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27MRMKUVM-MRMK": {
-"fair": 0.4566,
-"mid": 0.435,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27MASSLHAMP-MASSL": {
-"fair": 0.5344,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27MASSLHAMP-HAMP": {
-"fair": 0.4656,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27ISUSJU-SJU": {
-"fair": 0.5286,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27ISUSJU-ISU": {
-"fair": 0.4714,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T16:45:28+00:00"
-},
-"KXNCAAMBGAME-26NOV27MELMC-ME": {
-"fair": 0.4572,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27MELMC-LMC": {
-"fair": 0.5428,
-"mid": 0.545,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27NAVYFAIR-FAIR": {
-"fair": 0.6593,
-"mid": 0.665,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27NAVYFAIR-NAVY": {
-"fair": 0.3407,
-"mid": 0.345,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27FRESUSA-FRES": {
-"fair": 0.4469,
-"mid": 0.435,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27FRESUSA-USA": {
-"fair": 0.5531,
-"mid": 0.555,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27GTWNUCLA-UCLA": {
-"fair": 0.7625,
-"mid": 0.765,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27GTWNUCLA-GTWN": {
-"fair": 0.2375,
-"mid": 0.235,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR12": {
-"fair": 0.4431,
-"mid": 0.355,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TENNLOU-LOU3": {
-"fair": 0.5378,
-"mid": 0.565,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27ODUVT-ODU": {
-"fair": 0.0505,
-"mid": 0.065,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27BGSUIND-BGSU": {
-"fair": 0.0337,
-"mid": 0.025,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27BGSUIND-IND": {
-"fair": 0.9663,
-"mid": 0.975,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27NENW-NE": {
-"fair": 0.1166,
-"mid": 0.115,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27NENW-NW": {
-"fair": 0.8834,
-"mid": 0.895,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28TULNUSF-46": {
-"fair": 0.4706,
-"mid": 0.435,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27MINNWIS-WIS11": {
-"fair": 0.4696,
-"mid": 0.445,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27BELLBUT-BELL": {
-"fair": 0.0503,
-"mid": 0.045,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27BELLBUT-BUT": {
-"fair": 0.9497,
-"mid": 0.955,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27PRINUNCW-UNCW": {
-"fair": 0.7404,
-"mid": 0.755,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27PRINUNCW-PRIN": {
-"fair": 0.2596,
-"mid": 0.245,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27VILLKU-VILL": {
-"fair": 0.1449,
-"mid": 0.155,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27VILLKU-KU": {
-"fair": 0.8551,
-"mid": 0.845,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27ODUVT-VT": {
-"fair": 0.9495,
-"mid": 0.945,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27UMBCGW-UMBC": {
-"fair": 0.0326,
-"mid": 0.035,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27UMBCGW-GW": {
-"fair": 0.9674,
-"mid": 0.965,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27NIAGLAF-LAF5": {
-"fair": 0.518,
-"mid": 0.535,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28ASUARIZ-ARIZ11": {
-"fair": 0.4665,
-"mid": 0.435,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27WKUILL-ILL": {
-"fair": 0.9844,
-"mid": 0.985,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27WKUILL-WKU": {
-"fair": 0.0156,
-"mid": 0.015,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27CHSOETSU-ETSU": {
-"fair": 0.8284,
-"mid": 0.825,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27CHSOETSU-CHSO": {
-"fair": 0.1716,
-"mid": 0.175,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27IDHOWSU-WSU": {
-"fair": 0.8709,
-"mid": 0.865,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27IDHOWSU-IDHO": {
-"fair": 0.1291,
-"mid": 0.135,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TTUSDSU-143": {
-"fair": 0.5,
-"mid": 0.485,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27ARPBMIZZ-155": {
-"fair": 0.5,
-"mid": 0.515,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27BUCKLAS-BUCK": {
-"fair": 0.1964,
-"mid": 0.205,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28TXSTUSU-TXST8": {
-"fair": 0.4796,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27CINBC-BC": {
-"fair": 0.2161,
-"mid": 0.225,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27CINBC-CIN": {
-"fair": 0.7839,
-"mid": 0.775,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27FRESUSA-145": {
-"fair": 0.499,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27RADAMER-AMER": {
-"fair": 0.7249,
-"mid": 0.735,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27RADAMER-RAD": {
-"fair": 0.2751,
-"mid": 0.265,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CREIGONZ-GONZ7": {
-"fair": 0.4887,
-"mid": 0.475,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27MELMC-LMC2": {
-"fair": 0.5113,
-"mid": 0.525,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TENNLOU-149": {
-"fair": 0.5079,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27TEXSMC-TEX": {
-"fair": 0.7534,
-"mid": 0.745,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TEXSMC-SMC": {
-"fair": 0.2466,
-"mid": 0.255,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TXSTLT-TXST": {
-"fair": 0.6364,
-"mid": 0.625,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TXSTLT-LT": {
-"fair": 0.3636,
-"mid": 0.375,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TCUBAY-TCU": {
-"fair": 0.3661,
-"mid": 0.355,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TCUBAY-BAY": {
-"fair": 0.6339,
-"mid": 0.645,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CINBC-139": {
-"fair": 0.528,
-"mid": 0.555,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27UCSBLEH-UCSB": {
-"fair": 0.9019,
-"mid": 0.905,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27UCSBLEH-LEH": {
-"fair": 0.0981,
-"mid": 0.095,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27MICHKSU-MICH": {
-"fair": 0.7997,
-"mid": 0.795,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27MICHKSU-KSU": {
-"fair": 0.2003,
-"mid": 0.205,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TENNLOU-TENN": {
-"fair": 0.3899,
-"mid": 0.385,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27TENNLOU-LOU": {
-"fair": 0.6101,
-"mid": 0.615,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27OREMD-MD4": {
-"fair": 0.5042,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLTOTAL-26NOV29TENJAC-48": {
-"fair": 0.5139,
-"mid": 0.52,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28AUBALA-ALA14": {
-"fair": 0.528,
-"mid": 0.55,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TEXSMC-TEX9": {
-"fair": 0.4795,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27MICHKSU-MICH10": {
-"fair": 0.5045,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27OAKHOU-HOU37": {
-"fair": 0.4887,
-"mid": 0.485,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UNTNDSU-UNT7": {
-"fair": 0.4701,
-"mid": 0.47,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TCUBAY-BAY5": {
-"fair": 0.4931,
-"mid": 0.485,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27GTWNUCLA-UCLA8": {
-"fair": 0.5071,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UABUNT-UNT3": {
-"fair": 0.5119,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27BUCKLAS-LAS": {
-"fair": 0.8036,
-"mid": 0.805,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV27NDSUSJSU-NDSU11": {
-"fair": 0.4775,
-"mid": 0.455,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27NIAGLAF-LAF": {
-"fair": 0.6694,
-"mid": 0.675,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27COLGHOF-COLG": {
-"fair": 0.4625,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27COLGHOF-HOF": {
-"fair": 0.5375,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27GTWNUCLA-150": {
-"fair": 0.5017,
-"mid": 0.495,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27NIAGLAF-NIAG": {
-"fair": 0.3306,
-"mid": 0.335,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27TTUSDSU-TTU": {
-"fair": 0.7743,
-"mid": 0.765,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27TTUSDSU-SDSU": {
-"fair": 0.2257,
-"mid": 0.235,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLTOTAL-26NOV29TENJAC-47": {
-"fair": 0.5364,
-"mid": 0.56,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27JVSTNEOM-JVST5": {
-"fair": 0.5091,
-"mid": 0.505,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27VILLKU-KU11": {
-"fair": 0.5,
-"mid": 0.505,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27OREMD-149": {
-"fair": 0.5,
-"mid": 0.505,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TXAMMARQ-MARQ2": {
-"fair": 0.5,
-"mid": 0.505,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLGAME-26NOV29LVCLE-LV": {
-"fair": 0.3229,
-"mid": 0.325,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLGAME-26NOV29LVCLE-CLE": {
-"fair": 0.6771,
-"mid": 0.675,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27OAKHOU-144": {
-"fair": 0.5083,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28USCUCLA-USC4": {
-"fair": 0.5285,
-"mid": 0.54,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TCUBAY-149": {
-"fair": 0.5009,
-"mid": 0.505,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TCUBAY-BAY3": {
-"fair": 0.5588,
-"mid": 0.585,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27OREMD-MD": {
-"fair": 0.6081,
-"mid": 0.605,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBGAME-26NOV27OREMD-ORE": {
-"fair": 0.3919,
-"mid": 0.395,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV27NDSUSJSU-43": {
-"fair": 0.4638,
-"mid": 0.445,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLTOTAL-26NOV29LVCLE-40": {
-"fair": 0.4982,
-"mid": 0.495,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UMBCGW-GW21": {
-"fair": 0.5373,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WVUUNC-149": {
-"fair": 0.5018,
-"mid": 0.495,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TXSTLT-TXST4": {
-"fair": 0.5273,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TTUSDSU-TTU9": {
-"fair": 0.4986,
-"mid": 0.515,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27CREIGONZ-CREI": {
-"fair": 0.3051,
-"mid": 0.305,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBGAME-26NOV27CREIGONZ-GONZ": {
-"fair": 0.6949,
-"mid": 0.695,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV27AFAUNM-UNM8": {
-"fair": 0.4773,
-"mid": 0.475,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28USCUCLA-USC5": {
-"fair": 0.5028,
-"mid": 0.51,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29LVCLE-CLE5": {
-"fair": 0.5045,
-"mid": 0.505,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27MOSUORU-ORU6": {
-"fair": 0.4516,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TEXSMC-TEX8": {
-"fair": 0.5045,
-"mid": 0.505,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27COLGHOF-138": {
-"fair": 0.5045,
-"mid": 0.505,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLTOTAL-26NOV29LVCLE-41": {
-"fair": 0.4687,
-"mid": 0.445,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TTUSDSU-TTU8": {
-"fair": 0.5417,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TEXSMC-TEX10": {
-"fair": 0.4448,
-"mid": 0.425,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TENNLOU-LOU2": {
-"fair": 0.5554,
-"mid": 0.58,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CHSOETSU-ETSU9": {
-"fair": 0.5393,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27PACUCD-PAC8": {
-"fair": 0.4742,
-"mid": 0.455,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UCSBLEH-145": {
-"fair": 0.5,
-"mid": 0.485,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27JVSTNEOM-140": {
-"fair": 0.4909,
-"mid": 0.485,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27GTWNUCLA-151": {
-"fair": 0.4764,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29LVCLE-CLE4": {
-"fair": 0.534,
-"mid": 0.545,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28JVSTDEL-57": {
-"fair": 0.534,
-"mid": 0.55,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TENNLOU-148": {
-"fair": 0.5298,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CREIGONZ-160": {
-"fair": 0.5259,
-"mid": 0.515,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27GTWNUCLA-UCLA10": {
-"fair": 0.4526,
-"mid": 0.435,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UNTNDSU-143": {
-"fair": 0.4955,
-"mid": 0.495,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27GSWPOR-216": {
-"fair": 0.536,
-"mid": 0.545,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27GTWNUCLA-152": {
-"fair": 0.4513,
-"mid": 0.435,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28OKLAMIZZ-44": {
-"fair": 0.4742,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27RADAMER-AMER8": {
-"fair": 0.4591,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV27FLAFSU-56": {
-"fair": 0.4734,
-"mid": 0.465,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CREIGONZ-GONZ5": {
-"fair": 0.5497,
-"mid": 0.565,
-"books": 6,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TCUBAY-BAY4": {
-"fair": 0.5274,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WVUUNC-150": {
-"fair": 0.4795,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27NAVYFAIR-FAIR4": {
-"fair": 0.5603,
-"mid": 0.575,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UCSBLEH-UCSB13": {
-"fair": 0.5349,
-"mid": 0.555,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27OREMD-150": {
-"fair": 0.4776,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TENNLOU-150": {
-"fair": 0.481,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28USCUCLA-48": {
-"fair": 0.4717,
-"mid": 0.465,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27ODUVT-143": {
-"fair": 0.4785,
-"mid": 0.485,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27FRESUSA-USA4": {
-"fair": 0.4488,
-"mid": 0.435,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV27TEXTXAM-43": {
-"fair": 0.4823,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27BELLBUT-152": {
-"fair": 0.4809,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV27WVUUTAH-UTAH25": {
-"fair": 0.516,
-"mid": 0.515,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27COLGHOF-HOF3": {
-"fair": 0.4698,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27MELMC-138": {
-"fair": 0.5276,
-"mid": 0.515,
-"books": 5,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27OREMD-MD3": {
-"fair": 0.5404,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV28UABUNT-UNT2": {
-"fair": 0.5376,
-"mid": 0.535,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27BELLBUT-BUT20": {
-"fair": 0.4695,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27MICHKSU-MICH9": {
-"fair": 0.5407,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27NAVYFAIR-134": {
-"fair": 0.5336,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27NIAGLAF-142": {
-"fair": 0.4788,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27BUCKLAS-LAS9": {
-"fair": 0.5386,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27GSWPOR-218": {
-"fair": 0.5,
-"mid": 0.495,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27OREMD-MD5": {
-"fair": 0.4679,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27UCSBLEH-UCSB16": {
-"fair": 0.4296,
-"mid": 0.425,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TENNLOU-151": {
-"fair": 0.4533,
-"mid": 0.465,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PACUCD-141": {
-"fair": 0.455,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CREIGONZ-GONZ8": {
-"fair": 0.4449,
-"mid": 0.445,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TCUBAY-BAY6": {
-"fair": 0.455,
-"mid": 0.445,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TCUBAY-150": {
-"fair": 0.4772,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TTUSDSU-TTU7": {
-"fair": 0.5657,
-"mid": 0.575,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27GTWNUCLA-UCLA9": {
-"fair": 0.4767,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFSPREAD-26NOV27TEMMEM-MEM21": {
-"fair": 0.4638,
-"mid": 0.465,
-"books": 6,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLSPREAD-26NOV29NYGIND-NYG5": {
-"fair": 0.5235,
-"mid": 0.53,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27CREIGONZ-GONZ6": {
-"fair": 0.5161,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27VILLKU-158": {
-"fair": 0.5266,
-"mid": 0.535,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLTOTAL-26NOV27DENPIT-39": {
-"fair": 0.4456,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27DRKEBSU-159": {
-"fair": 0.4843,
-"mid": 0.485,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27BUCKLAS-150": {
-"fair": 0.4756,
-"mid": 0.475,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27MOSUORU-141": {
-"fair": 0.5371,
-"mid": 0.545,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29LVCLE-CLE6": {
-"fair": 0.475,
-"mid": 0.475,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PACUCD-137": {
-"fair": 0.5148,
-"mid": 0.545,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27BUCKLAS-148": {
-"fair": 0.5249,
-"mid": 0.525,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27OREMD-148": {
-"fair": 0.5275,
-"mid": 0.535,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WVUUNC-148": {
-"fair": 0.5293,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CHSOETSU-145": {
-"fair": 0.4581,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PRINUNCW-150": {
-"fair": 0.5284,
-"mid": 0.535,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27MOSUORU-144": {
-"fair": 0.4693,
-"mid": 0.465,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27WVUUNC-151": {
-"fair": 0.4611,
-"mid": 0.455,
-"books": 3,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TEXSMC-TEX7": {
-"fair": 0.551,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27GTWNUCLA-UCLA7": {
-"fair": 0.5491,
-"mid": 0.555,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UGAUCF-161": {
-"fair": 0.5374,
-"mid": 0.545,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28SMUSTAN-60": {
-"fair": 0.5327,
-"mid": 0.53,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27RADAMER-142": {
-"fair": 0.5173,
-"mid": 0.52,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TXAMMARQ-160": {
-"fair": 0.5175,
-"mid": 0.52,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27OREMD-151": {
-"fair": 0.4598,
-"mid": 0.455,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNFLTOTAL-26NOV29LVCLE-39": {
-"fair": 0.5278,
-"mid": 0.53,
-"books": 10,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27BELLBUT-150": {
-"fair": 0.5304,
-"mid": 0.535,
-"books": 8,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TENNLOU-LOU5": {
-"fair": 0.4654,
-"mid": 0.465,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27ATLBOS-BOS7": {
-"fair": 0.5729,
-"mid": 0.595,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27ARPBMIZZ-MIZZ51": {
-"fair": 0.4412,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN13": {
-"fair": 0.426,
-"mid": 0.41,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27DALPHX-225": {
-"fair": 0.5365,
-"mid": 0.535,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UMBCGW-150": {
-"fair": 0.5221,
-"mid": 0.525,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAFTOTAL-26NOV28FAUECU-60": {
-"fair": 0.4604,
-"mid": 0.455,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27ARPBMIZZ-MIZZ48": {
-"fair": 0.5425,
-"mid": 0.545,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TEXSMC-160": {
-"fair": 0.5275,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27MICHKSU-167": {
-"fair": 0.4669,
-"mid": 0.465,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBASPREAD-26NOV27PHIIND-PHI6": {
-"fair": 0.4338,
-"mid": 0.415,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TCUBAY-148": {
-"fair": 0.5267,
-"mid": 0.525,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27BKNTOR-217": {
-"fair": 0.5555,
-"mid": 0.545,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27GTWNUCLA-149": {
-"fair": 0.5262,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27CHSOETSU-142": {
-"fair": 0.5256,
-"mid": 0.525,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27TCUBAY-151": {
-"fair": 0.455,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27UMBCGW-152": {
-"fair": 0.4751,
-"mid": 0.47,
-"books": 7,
-"at": "2026-11-27T18:39:05+00:00"
-},
-"KXNBATOTAL-26NOV27ATLBOS-227": {
-"fair": 0.4547,
-"mid": 0.465,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27DENUTA-233": {
-"fair": 0.4982,
-"mid": 0.5,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27BKNTOR-TOR12": {
-"fair": 0.4287,
-"mid": 0.425,
-"books": 9,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27MILDET-DET13": {
-"fair": 0.4217,
-"mid": 0.415,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27LALSAS-229": {
-"fair": 0.455,
-"mid": 0.45,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27LALSAS-SAS9": {
-"fair": 0.4227,
-"mid": 0.415,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27PHIIND-229": {
-"fair": 0.5045,
-"mid": 0.515,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27GSWPOR-POR6": {
-"fair": 0.5766,
-"mid": 0.585,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28CALMINN-MINN9": {
-"fair": 0.5023,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28CALMINN-142": {
-"fair": 0.5034,
-"mid": 0.56,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28MRMKHOF-126": {
-"fair": 0.5,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFSPREAD-26NOV28CINBYU-BYU18": {
-"fair": 0.4828,
-"mid": 0.445,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28NDSUDRKE-DRKE6": {
-"fair": 0.5181,
-"mid": 0.555,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MEMMIN-220": {
-"fair": 0.5045,
-"mid": 0.52,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27TTUSDSU-TTU11": {
-"fair": 0.4458,
-"mid": 0.415,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27NENW-146": {
-"fair": 0.5249,
-"mid": 0.545,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28LIBUNCW-UNCW7": {
-"fair": 0.4749,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28BALLUSI-BALL4": {
-"fair": 0.5259,
-"mid": 0.55,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28FORHARV-142": {
-"fair": 0.4887,
-"mid": 0.48,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28RMUUNI-UNI4": {
-"fair": 0.5497,
-"mid": 0.605,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DALPHX-PHX6": {
-"fair": 0.4272,
-"mid": 0.395,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28UCISEA-SEA5": {
-"fair": 0.526,
-"mid": 0.5,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28MRSTGMU-GMU20": {
-"fair": 0.54,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28TROYCHAT-CHAT4": {
-"fair": 0.5224,
-"mid": 0.505,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28SIEHALL-HALL17": {
-"fair": 0.5004,
-"mid": 0.53,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28LIBUNCW-152": {
-"fair": 0.4921,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28ELONNCST-NCST21": {
-"fair": 0.5591,
-"mid": 0.53,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28DELSTON-138": {
-"fair": 0.4634,
-"mid": 0.495,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28DENNMSU-145": {
-"fair": 0.4989,
-"mid": 0.48,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV27MOSUORU-ORU3": {
-"fair": 0.5542,
-"mid": 0.575,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAFTOTAL-26NOV28WASHORE-53": {
-"fair": 0.457,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28WIUCCAR-138": {
-"fair": 0.5007,
-"mid": 0.55,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28BALLUSI-142": {
-"fair": 0.4865,
-"mid": 0.47,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28PEAYFUR-FUR9": {
-"fair": 0.5115,
-"mid": 0.5,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28NIUEIU-NIU11": {
-"fair": 0.5115,
-"mid": 0.5,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28MRSTGMU-129": {
-"fair": 0.5373,
-"mid": 0.595,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28BUFFTOWS-TOWS5": {
-"fair": 0.4821,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV27PSUMSST-155": {
-"fair": 0.5274,
-"mid": 0.535,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29SEASF-SEA2": {
-"fair": 0.4832,
-"mid": 0.48,
-"books": 5,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28USTPRIN-UST3": {
-"fair": 0.4697,
-"mid": 0.48,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28UNTBSU-156": {
-"fair": 0.4986,
-"mid": 0.485,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28FORHARV-FOR4": {
-"fair": 0.492,
-"mid": 0.47,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MEMMIN-218": {
-"fair": 0.5487,
-"mid": 0.565,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28NDSUDRKE-144": {
-"fair": 0.4886,
-"mid": 0.49,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28CALMINN-MINN10": {
-"fair": 0.466,
-"mid": 0.45,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28PEAYFUR-151": {
-"fair": 0.5352,
-"mid": 0.525,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28JOESMONM-147": {
-"fair": 0.5,
-"mid": 0.5,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28CALMINN-141": {
-"fair": 0.5255,
-"mid": 0.55,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNFLSPREAD-26NOV29SEASF-SEA3": {
-"fair": 0.4535,
-"mid": 0.445,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28RMUUNI-150": {
-"fair": 0.4601,
-"mid": 0.405,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28TROYCHAT-148": {
-"fair": 0.46,
-"mid": 0.47,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28LMUUCSD-157": {
-"fair": 0.4725,
-"mid": 0.47,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28MRMKHOF-HOF6": {
-"fair": 0.4693,
-"mid": 0.455,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27PHIIND-227": {
-"fair": 0.5487,
-"mid": 0.56,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28BUFFTOWS-138": {
-"fair": 0.5373,
-"mid": 0.575,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28TOLVALP-155": {
-"fair": 0.4864,
-"mid": 0.52,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27DENUTA-235": {
-"fair": 0.458,
-"mid": 0.455,
-"books": 7,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBASPREAD-26NOV27DENUTA-DEN8": {
-"fair": 0.5667,
-"mid": 0.565,
-"books": 8,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28DENNMSU-NMSU6": {
-"fair": 0.4782,
-"mid": 0.5,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28VMIRICH-RICH17": {
-"fair": 0.4607,
-"mid": 0.485,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28USASDST-SDST2": {
-"fair": 0.4943,
-"mid": 0.495,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27MIANYK-220": {
-"fair": 0.5555,
-"mid": 0.555,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNBATOTAL-26NOV27NOPLAC-228": {
-"fair": 0.5555,
-"mid": 0.555,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28SIEHALL-158": {
-"fair": 0.5125,
-"mid": 0.475,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28LMUUCSD-UCSD3": {
-"fair": 0.4548,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28PEAYFUR-153": {
-"fair": 0.4876,
-"mid": 0.485,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28UNTBSU-BSU4": {
-"fair": 0.5226,
-"mid": 0.525,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28USTPRIN-145": {
-"fair": 0.4949,
-"mid": 0.51,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28BUFFTOWS-TOWS2": {
-"fair": 0.5884,
-"mid": 0.605,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28ELONNCST-NCST24": {
-"fair": 0.4638,
-"mid": 0.45,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28TOLVALP-VALP4": {
-"fair": 0.5626,
-"mid": 0.55,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28UNTBSU-154": {
-"fair": 0.5483,
-"mid": 0.55,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28CALMINN-MINN8": {
-"fair": 0.5359,
-"mid": 0.535,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28UTUSCU-SCU19": {
-"fair": 0.5258,
-"mid": 0.505,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28JOESMONM-JOES2": {
-"fair": 0.5271,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28DELSTON-STON4": {
-"fair": 0.5685,
-"mid": 0.555,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28CALMINN-MINN11": {
-"fair": 0.4326,
-"mid": 0.445,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28PRSTSIU-SIU7": {
-"fair": 0.52,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBSPREAD-26NOV28VMIRICH-RICH14": {
-"fair": 0.5542,
-"mid": 0.575,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28ELONNCST-152": {
-"fair": 0.4909,
-"mid": 0.5,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28USASDST-142": {
-"fair": 0.4812,
-"mid": 0.45,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28SIEHALL-155": {
-"fair": 0.5249,
-"mid": 0.535,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28RMUUNI-148": {
-"fair": 0.5039,
-"mid": 0.515,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28UCISEA-140": {
-"fair": 0.4606,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28UCISEA-138": {
-"fair": 0.501,
-"mid": 0.51,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28ELONNCST-150": {
-"fair": 0.5373,
-"mid": 0.525,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28CALMINN-143": {
-"fair": 0.4785,
-"mid": 0.465,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28TROYCHAT-145": {
-"fair": 0.5259,
-"mid": 0.535,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28NIUEIU-142": {
-"fair": 0.5242,
-"mid": 0.525,
-"books": 3,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28LIBUNCW-150": {
-"fair": 0.5373,
-"mid": 0.535,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28PRSTSIU-155": {
-"fair": 0.5122,
-"mid": 0.51,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28BRWNAFA-158": {
-"fair": 0.5257,
-"mid": 0.52,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28LMUUCSD-155": {
-"fair": 0.5135,
-"mid": 0.52,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28FORHARV-138": {
-"fair": 0.5259,
-"mid": 0.54,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28TNTCEKY-171": {
-"fair": 0.4758,
-"mid": 0.475,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28VMIRICH-150": {
-"fair": 0.5363,
-"mid": 0.53,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28VMIRICH-152": {
-"fair": 0.4871,
-"mid": 0.485,
-"books": 4,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28PRSTSIU-157": {
-"fair": 0.4627,
-"mid": 0.465,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
-},
-"KXNCAAMBTOTAL-26NOV28USASDST-140": {
-"fair": 0.5259,
-"mid": 0.52,
-"books": 2,
-"at": "2026-11-27T22:30:29+00:00"
 },
 "KXNCAAMBGAME-26NOV28SIEHALL-SIE": {
 "fair": 0.0722,
@@ -5644,5 +250,2159 @@
 "mid": 0.835,
 "books": 9,
 "at": "2026-11-28T15:45:27+00:00"
+},
+"KXNCAAFSPREAD-26NOV28WASHORE-ORE15": {
+"fair": 0.4864,
+"mid": 0.435,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28LOUCREI-LOU7": {
+"fair": 0.5,
+"mid": 0.465,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28AUBALA-ALA15": {
+"fair": 0.4799,
+"mid": 0.435,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28BAYHOU-57": {
+"fair": 0.5063,
+"mid": 0.535,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29LALMEM-MEM": {
+"fair": 0.3784,
+"mid": 0.405,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28TENNVAN-TENN15": {
+"fair": 0.4769,
+"mid": 0.435,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28TENNVAN-VAN": {
+"fair": 0.1734,
+"mid": 0.155,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28TENNVAN-TENN": {
+"fair": 0.8266,
+"mid": 0.845,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29PORTSTAN-149": {
+"fair": 0.5109,
+"mid": 0.485,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MOREETSU-136": {
+"fair": 0.5,
+"mid": 0.525,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29WMJMU-160": {
+"fair": 0.5249,
+"mid": 0.485,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28PHIHOU-HOU": {
+"fair": 0.842,
+"mid": 0.825,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29QUCHOU-162": {
+"fair": 0.4886,
+"mid": 0.465,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29USUUNM-UNM": {
+"fair": 0.4275,
+"mid": 0.405,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29USUUNM-USU": {
+"fair": 0.5725,
+"mid": 0.595,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28ASUARIZ-ARIZ11": {
+"fair": 0.4826,
+"mid": 0.445,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29LVCLE-LV": {
+"fair": 0.2953,
+"mid": 0.315,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29BOSSAS-SAS": {
+"fair": 0.6454,
+"mid": 0.625,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29BOSSAS-BOS": {
+"fair": 0.3546,
+"mid": 0.375,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28SCSTDUQ-SCST": {
+"fair": 0.0629,
+"mid": 0.055,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28SCSTDUQ-DUQ": {
+"fair": 0.9371,
+"mid": 0.945,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28JOESMONM-JOES5": {
+"fair": 0.5045,
+"mid": 0.525,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29UTSASIUE-SIUE": {
+"fair": 0.5153,
+"mid": 0.495,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29WMJMU-JMU": {
+"fair": 0.7298,
+"mid": 0.745,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28AUBALA-AUB": {
+"fair": 0.1634,
+"mid": 0.175,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28AUBALA-ALA": {
+"fair": 0.8366,
+"mid": 0.825,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29SEASF-44": {
+"fair": 0.4688,
+"mid": 0.435,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28PURIND-IND": {
+"fair": 0.9399,
+"mid": 0.945,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28PURIND-PUR": {
+"fair": 0.0601,
+"mid": 0.055,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28AUBALA-53": {
+"fair": 0.4966,
+"mid": 0.515,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28ORSTFRES-59": {
+"fair": 0.5167,
+"mid": 0.535,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PURIND-54": {
+"fair": 0.5071,
+"mid": 0.525,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28RIDARMY-RID": {
+"fair": 0.2417,
+"mid": 0.255,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28RIDARMY-ARMY": {
+"fair": 0.7583,
+"mid": 0.745,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28WASHORE-ORE": {
+"fair": 0.835,
+"mid": 0.825,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28WASHORE-WASH": {
+"fair": 0.165,
+"mid": 0.175,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29LALMEM-LAL": {
+"fair": 0.6216,
+"mid": 0.6,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29TENJAC-TEN": {
+"fair": 0.1082,
+"mid": 0.115,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29TENJAC-JAC": {
+"fair": 0.8918,
+"mid": 0.885,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NOCIN-NO": {
+"fair": 0.1743,
+"mid": 0.165,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NOCIN-CIN": {
+"fair": 0.8257,
+"mid": 0.835,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28COOKSF-SF11": {
+"fair": 0.4762,
+"mid": 0.445,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28JOESMONM-JOES": {
+"fair": 0.6507,
+"mid": 0.665,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28JOESMONM-MONM": {
+"fair": 0.3493,
+"mid": 0.335,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28COOKSF-SF": {
+"fair": 0.8239,
+"mid": 0.815,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28COOKSF-COOK": {
+"fair": 0.1761,
+"mid": 0.185,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28INDCHI-CHI": {
+"fair": 0.4704,
+"mid": 0.455,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28PHIHOU-PHI": {
+"fair": 0.158,
+"mid": 0.17,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29SDSTFRES-FRES": {
+"fair": 0.55,
+"mid": 0.535,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28STNHND-150": {
+"fair": 0.5,
+"mid": 0.515,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29QUINYALE-142": {
+"fair": 0.5,
+"mid": 0.485,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28RIDARMY-ARMY8": {
+"fair": 0.5,
+"mid": 0.485,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PITTCAL-49": {
+"fair": 0.4745,
+"mid": 0.445,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PITTCAL-48": {
+"fair": 0.4994,
+"mid": 0.485,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28UTUSCU-SCU": {
+"fair": 0.9451,
+"mid": 0.945,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28UTUSCU-UTU": {
+"fair": 0.0549,
+"mid": 0.055,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PURIND-53": {
+"fair": 0.5109,
+"mid": 0.525,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NELAC-37": {
+"fair": 0.474,
+"mid": 0.445,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28ASUARIZ-53": {
+"fair": 0.5091,
+"mid": 0.495,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28PITTCAL-PITT10": {
+"fair": 0.5009,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29MEMDAY-DAY": {
+"fair": 0.2648,
+"mid": 0.275,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29MEMDAY-MEM": {
+"fair": 0.7352,
+"mid": 0.72,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29DRKEUNT-DRKE": {
+"fair": 0.4887,
+"mid": 0.475,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29BALHOU-48": {
+"fair": 0.498,
+"mid": 0.485,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYJMIA-NYJ6": {
+"fair": 0.5021,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28PITTCAL-CAL": {
+"fair": 0.2368,
+"mid": 0.245,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28PRSTSIU-PRST": {
+"fair": 0.2845,
+"mid": 0.275,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29ATLMIN-MIN": {
+"fair": 0.7436,
+"mid": 0.735,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29LVCLE-CLE": {
+"fair": 0.7047,
+"mid": 0.695,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28SDSUWSU-47": {
+"fair": 0.5026,
+"mid": 0.515,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28TENNVAN-TENN14": {
+"fair": 0.5027,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28LMUUCSD-UCSD": {
+"fair": 0.5428,
+"mid": 0.555,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28LMUUCSD-LMU": {
+"fair": 0.4572,
+"mid": 0.445,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29WASARI-42": {
+"fair": 0.5029,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29UNDGB-GB": {
+"fair": 0.8008,
+"mid": 0.79,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28SDSUWSU-48": {
+"fair": 0.4969,
+"mid": 0.485,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28CHSOMORE-MORE": {
+"fair": 0.4041,
+"mid": 0.415,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28CHSOMORE-CHSO": {
+"fair": 0.5959,
+"mid": 0.585,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28BAYHOU-HOU4": {
+"fair": 0.4863,
+"mid": 0.475,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29SEASF-SEA2": {
+"fair": 0.4962,
+"mid": 0.485,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV30CARTB-44": {
+"fair": 0.5039,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29SEASF-41": {
+"fair": 0.5295,
+"mid": 0.555,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29UTSASIUE-UTSA": {
+"fair": 0.4847,
+"mid": 0.5,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28TXSTUSU-USU": {
+"fair": 0.2817,
+"mid": 0.275,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28TXSTUSU-TXST": {
+"fair": 0.7183,
+"mid": 0.725,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28AUBALA-54": {
+"fair": 0.4801,
+"mid": 0.505,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28AUBALA-ALA14": {
+"fair": 0.5053,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28OKCMIL-OKC": {
+"fair": 0.8441,
+"mid": 0.845,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28OKCMIL-MIL": {
+"fair": 0.1559,
+"mid": 0.155,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28BAYHOU-56": {
+"fair": 0.5312,
+"mid": 0.555,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NELAC-34": {
+"fair": 0.5415,
+"mid": 0.565,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28ORSTFRES-58": {
+"fair": 0.5416,
+"mid": 0.565,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28AUBALA-52": {
+"fair": 0.5215,
+"mid": 0.545,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29MIACLE-MIA": {
+"fair": 0.4666,
+"mid": 0.48,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV29MIACLE-CLE": {
+"fair": 0.5334,
+"mid": 0.52,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29LVCLE-CLE7": {
+"fair": 0.488,
+"mid": 0.46,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28INDCHI-IND3": {
+"fair": 0.4677,
+"mid": 0.445,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28ORSTFRES-60": {
+"fair": 0.4972,
+"mid": 0.505,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28LOUCREI-LOU": {
+"fair": 0.6802,
+"mid": 0.675,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29LVCLE-CLE6": {
+"fair": 0.5174,
+"mid": 0.495,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28WASHORE-ORE14": {
+"fair": 0.5121,
+"mid": 0.505,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28SCSTDUQ-DUQ18": {
+"fair": 0.5021,
+"mid": 0.495,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28LOUCREI-CREI": {
+"fair": 0.3198,
+"mid": 0.315,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV30CARTB-43": {
+"fair": 0.5334,
+"mid": 0.555,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28PITTCAL-PITT": {
+"fair": 0.7632,
+"mid": 0.765,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29DAVFAU-146": {
+"fair": 0.4914,
+"mid": 0.48,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28JOESMONM-147": {
+"fair": 0.5113,
+"mid": 0.505,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NYJMIA-NYJ": {
+"fair": 0.6888,
+"mid": 0.685,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NYJMIA-MIA": {
+"fair": 0.3112,
+"mid": 0.315,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NYGIND-NYG": {
+"fair": 0.7019,
+"mid": 0.705,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NYGIND-IND": {
+"fair": 0.2981,
+"mid": 0.295,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28ASUARIZ-ASU": {
+"fair": 0.2566,
+"mid": 0.255,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28ASUARIZ-ARIZ": {
+"fair": 0.7434,
+"mid": 0.745,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28SDSUWSU-SDSU": {
+"fair": 0.3999,
+"mid": 0.395,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28SDSUWSU-WSU": {
+"fair": 0.6001,
+"mid": 0.605,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29WASARI-WAS": {
+"fair": 0.7461,
+"mid": 0.745,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29WASARI-ARI": {
+"fair": 0.2539,
+"mid": 0.255,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBAGAME-26NOV28INDCHI-IND": {
+"fair": 0.5296,
+"mid": 0.535,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29ATLMIN-ATL": {
+"fair": 0.2564,
+"mid": 0.255,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28PITTCAL-PITT11": {
+"fair": 0.4752,
+"mid": 0.455,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28ORSTFRES-ORST": {
+"fair": 0.4801,
+"mid": 0.475,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28ORSTFRES-FRES": {
+"fair": 0.5199,
+"mid": 0.525,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28BAYHOU-58": {
+"fair": 0.4849,
+"mid": 0.505,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29ATLMIN-42": {
+"fair": 0.5,
+"mid": 0.495,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29MOREETSU-ETSU14": {
+"fair": 0.5,
+"mid": 0.49,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29PORTSTAN-STAN17": {
+"fair": 0.5,
+"mid": 0.49,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28UTUSCU-166": {
+"fair": 0.5,
+"mid": 0.495,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TXSTUSU-54": {
+"fair": 0.5,
+"mid": 0.49,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28CALMINN-CAL": {
+"fair": 0.2868,
+"mid": 0.285,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28CALMINN-MINN": {
+"fair": 0.7132,
+"mid": 0.715,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TENNVAN-43": {
+"fair": 0.5097,
+"mid": 0.505,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28TXSTUSU-TXST8": {
+"fair": 0.4796,
+"mid": 0.475,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28ORSTFRES-FRES2": {
+"fair": 0.4994,
+"mid": 0.495,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYGIND-42": {
+"fair": 0.5006,
+"mid": 0.505,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29WASARI-43": {
+"fair": 0.4742,
+"mid": 0.455,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29BALHOU-HOU": {
+"fair": 0.7344,
+"mid": 0.735,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29BALHOU-BAL": {
+"fair": 0.2656,
+"mid": 0.265,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28PURIND-IND24": {
+"fair": 0.5108,
+"mid": 0.515,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NOCIN-CIN10": {
+"fair": 0.5092,
+"mid": 0.505,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28INDCHI-IND2": {
+"fair": 0.5009,
+"mid": 0.505,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TXSTUSU-52": {
+"fair": 0.526,
+"mid": 0.545,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV28PRSTSIU-SIU": {
+"fair": 0.7155,
+"mid": 0.715,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29CANUIC-UIC23": {
+"fair": 0.5011,
+"mid": 0.515,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29TENJAC-49": {
+"fair": 0.4887,
+"mid": 0.485,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28OKCMIL-OKC14": {
+"fair": 0.4887,
+"mid": 0.485,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29DRKEUNT-UNT": {
+"fair": 0.5113,
+"mid": 0.515,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29SLUUSF-USF": {
+"fair": 0.3432,
+"mid": 0.355,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29SLUUSF-SLU": {
+"fair": 0.6568,
+"mid": 0.65,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV5": {
+"fair": 0.4886,
+"mid": 0.485,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28PRSTSIU-SIU7": {
+"fair": 0.5015,
+"mid": 0.505,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYGIND-NYG6": {
+"fair": 0.4916,
+"mid": 0.495,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28ASUARIZ-ARIZ10": {
+"fair": 0.5083,
+"mid": 0.505,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28NEVUNLV-UNLV": {
+"fair": 0.6267,
+"mid": 0.625,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28NEVUNLV-NEV": {
+"fair": 0.3733,
+"mid": 0.375,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29UNDGB-UND": {
+"fair": 0.1992,
+"mid": 0.205,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28BAYHOU-HOU": {
+"fair": 0.5968,
+"mid": 0.595,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFGAME-26NOV28BAYHOU-BAY": {
+"fair": 0.4032,
+"mid": 0.405,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28NEVUNLV-45": {
+"fair": 0.4974,
+"mid": 0.495,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYGIND-NYG7": {
+"fair": 0.4621,
+"mid": 0.445,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28OKCMIL-223": {
+"fair": 0.5028,
+"mid": 0.505,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28SDSUWSU-49": {
+"fair": 0.472,
+"mid": 0.455,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NELAC-NE": {
+"fair": 0.5935,
+"mid": 0.595,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29NELAC-LAC": {
+"fair": 0.4065,
+"mid": 0.405,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29BALHOU-HOU7": {
+"fair": 0.5069,
+"mid": 0.505,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV30CARTB-TB": {
+"fair": 0.6057,
+"mid": 0.605,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV30CARTB-CAR": {
+"fair": 0.3943,
+"mid": 0.395,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29DAVFAU-FAU": {
+"fair": 0.4361,
+"mid": 0.43,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28WASHORE-52": {
+"fair": 0.4962,
+"mid": 0.495,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28SCSTDUQ-144": {
+"fair": 0.4581,
+"mid": 0.435,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29LVCLE-40": {
+"fair": 0.4858,
+"mid": 0.48,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29SEASF-SF": {
+"fair": 0.4758,
+"mid": 0.475,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLGAME-26NOV29SEASF-SEA": {
+"fair": 0.5242,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU4": {
+"fair": 0.4842,
+"mid": 0.485,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28BAYHOU-HOU5": {
+"fair": 0.4606,
+"mid": 0.445,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29WASARI-WAS7": {
+"fair": 0.5043,
+"mid": 0.505,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29ATLMIN-MIN7": {
+"fair": 0.5144,
+"mid": 0.515,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29ATLMIN-41": {
+"fair": 0.5295,
+"mid": 0.545,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NOCIN-49": {
+"fair": 0.4955,
+"mid": 0.495,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28LOUCREI-LOU8": {
+"fair": 0.4472,
+"mid": 0.425,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29TENJAC-JAC15": {
+"fair": 0.472,
+"mid": 0.465,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29DAVFAU-DAV": {
+"fair": 0.5639,
+"mid": 0.555,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28WASHORE-51": {
+"fair": 0.5209,
+"mid": 0.535,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29WMJMU-WM": {
+"fair": 0.2702,
+"mid": 0.27,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28RIDARMY-134": {
+"fair": 0.5442,
+"mid": 0.565,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29SLUUSF-SLU5": {
+"fair": 0.4965,
+"mid": 0.51,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29TENJAC-JAC14": {
+"fair": 0.5015,
+"mid": 0.52,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29SDSTFRES-151": {
+"fair": 0.4932,
+"mid": 0.485,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYGIND-43": {
+"fair": 0.4779,
+"mid": 0.465,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28WASHORE-ORE13": {
+"fair": 0.5374,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29USUUNM-165": {
+"fair": 0.4873,
+"mid": 0.45,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TENNVAN-44": {
+"fair": 0.4873,
+"mid": 0.475,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28PHIHOU-HOU14": {
+"fair": 0.5018,
+"mid": 0.5,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29SEASF-SEA3": {
+"fair": 0.4667,
+"mid": 0.455,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28PURIND-IND25": {
+"fair": 0.4866,
+"mid": 0.475,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29LVCLE-41": {
+"fair": 0.4564,
+"mid": 0.445,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29WASARI-WAS6": {
+"fair": 0.5338,
+"mid": 0.545,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29MIACLE-CLE2": {
+"fair": 0.5008,
+"mid": 0.495,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBGAME-26NOV29SDSTFRES-SDST": {
+"fair": 0.45,
+"mid": 0.455,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TXSTUSU-55": {
+"fair": 0.4751,
+"mid": 0.465,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PITTCAL-46": {
+"fair": 0.5249,
+"mid": 0.535,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28PHIHOU-HOU13": {
+"fair": 0.535,
+"mid": 0.545,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28ASUARIZ-54": {
+"fair": 0.485,
+"mid": 0.475,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29SDSTFRES-FRES3": {
+"fair": 0.5,
+"mid": 0.49,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29QUINYALE-YALE10": {
+"fair": 0.5,
+"mid": 0.495,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29UNDGB-GB10": {
+"fair": 0.5,
+"mid": 0.495,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYJMIA-41": {
+"fair": 0.4849,
+"mid": 0.475,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29UTSASIUE-SIUE2": {
+"fair": 0.4994,
+"mid": 0.485,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PURIND-52": {
+"fair": 0.5357,
+"mid": 0.545,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29MILWORST-ORST20": {
+"fair": 0.4909,
+"mid": 0.495,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28CALMINN-143": {
+"fair": 0.5263,
+"mid": 0.535,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29BALHOU-HOU6": {
+"fair": 0.5364,
+"mid": 0.545,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28OKCMIL-OKC13": {
+"fair": 0.5165,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYJMIA-42": {
+"fair": 0.453,
+"mid": 0.44,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29DRKEUNT-UNT2": {
+"fair": 0.462,
+"mid": 0.47,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28UTUSCU-SCU19": {
+"fair": 0.473,
+"mid": 0.465,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29BALHOU-47": {
+"fair": 0.5271,
+"mid": 0.535,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29USUUNM-163": {
+"fair": 0.5303,
+"mid": 0.505,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29LVCLE-CLE5": {
+"fair": 0.5425,
+"mid": 0.535,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYJMIA-NYJ7": {
+"fair": 0.4725,
+"mid": 0.465,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28NEVUNLV-46": {
+"fair": 0.4725,
+"mid": 0.465,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PURIND-55": {
+"fair": 0.4822,
+"mid": 0.475,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UNDGB-148": {
+"fair": 0.4878,
+"mid": 0.51,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28LMUUCSD-UCSD3": {
+"fair": 0.478,
+"mid": 0.485,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28SCSTDUQ-141": {
+"fair": 0.5293,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYGIND-41": {
+"fair": 0.5284,
+"mid": 0.535,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28TXSTUSU-53": {
+"fair": 0.5216,
+"mid": 0.51,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYJMIA-NYJ5": {
+"fair": 0.5314,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28WASHORE-53": {
+"fair": 0.4713,
+"mid": 0.465,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28INDCHI-229": {
+"fair": 0.5442,
+"mid": 0.57,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29TENJAC-48": {
+"fair": 0.5191,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29ATLMIN-43": {
+"fair": 0.4705,
+"mid": 0.465,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28CALMINN-MINN6": {
+"fair": 0.5295,
+"mid": 0.535,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28CHSOMORE-CHSO3": {
+"fair": 0.5303,
+"mid": 0.525,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28INDCHI-IND4": {
+"fair": 0.4347,
+"mid": 0.415,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28JOESMONM-149": {
+"fair": 0.4675,
+"mid": 0.455,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV4": {
+"fair": 0.5103,
+"mid": 0.515,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29DAVFAU-DAV3": {
+"fair": 0.4706,
+"mid": 0.49,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29TENJAC-50": {
+"fair": 0.4592,
+"mid": 0.455,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28CHSOMORE-150": {
+"fair": 0.5333,
+"mid": 0.545,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28SDSUWSU-WSU5": {
+"fair": 0.4586,
+"mid": 0.455,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28PHIHOU-HOU15": {
+"fair": 0.4686,
+"mid": 0.46,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28PRSTSIU-155": {
+"fair": 0.5215,
+"mid": 0.525,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29BALHOU-49": {
+"fair": 0.4685,
+"mid": 0.465,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28LOUCREI-160": {
+"fair": 0.4784,
+"mid": 0.475,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28SDSUWSU-46": {
+"fair": 0.5317,
+"mid": 0.535,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28OKCMIL-OKC16": {
+"fair": 0.4227,
+"mid": 0.405,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28PHIHOU-222": {
+"fair": 0.4819,
+"mid": 0.49,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NOCIN-50": {
+"fair": 0.4622,
+"mid": 0.465,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28STNHND-ND29": {
+"fair": 0.5424,
+"mid": 0.545,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28NEVUNLV-44": {
+"fair": 0.5223,
+"mid": 0.525,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29WASARI-41": {
+"fair": 0.5324,
+"mid": 0.54,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UTSASIUE-145": {
+"fair": 0.4873,
+"mid": 0.43,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29WCUCHAR-144": {
+"fair": 0.5127,
+"mid": 0.565,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28NEVUNLV-UNLV6": {
+"fair": 0.4629,
+"mid": 0.465,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28COOKSF-148": {
+"fair": 0.4771,
+"mid": 0.475,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYJMIA-39": {
+"fair": 0.5431,
+"mid": 0.545,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28PRSTSIU-157": {
+"fair": 0.473,
+"mid": 0.475,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28LOUCREI-LOU6": {
+"fair": 0.5167,
+"mid": 0.515,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28CHSOMORE-152": {
+"fair": 0.4835,
+"mid": 0.485,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28PHIHOU-220": {
+"fair": 0.5262,
+"mid": 0.54,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFSPREAD-26NOV28ORSTFRES-FRES3": {
+"fair": 0.4737,
+"mid": 0.475,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29ATLMIN-MIN6": {
+"fair": 0.5438,
+"mid": 0.55,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NOCIN-CIN11": {
+"fair": 0.4642,
+"mid": 0.465,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAFTOTAL-26NOV28PITTCAL-47": {
+"fair": 0.5144,
+"mid": 0.515,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29NYJMIA-40": {
+"fair": 0.5145,
+"mid": 0.515,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV30CARTB-45": {
+"fair": 0.4745,
+"mid": 0.475,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28STNHND-152": {
+"fair": 0.4627,
+"mid": 0.455,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLTOTAL-26NOV29LVCLE-39": {
+"fair": 0.5148,
+"mid": 0.515,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29RICEARST-171": {
+"fair": 0.4751,
+"mid": 0.42,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29DRKEUNT-141": {
+"fair": 0.49,
+"mid": 0.49,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29NDSUBSU-153": {
+"fair": 0.5,
+"mid": 0.505,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29SLUUSF-166": {
+"fair": 0.5,
+"mid": 0.5,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29EWUWYO-149": {
+"fair": 0.5,
+"mid": 0.5,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29NDSUBSU-BSU11": {
+"fair": 0.4753,
+"mid": 0.505,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28LMUUCSD-152": {
+"fair": 0.5378,
+"mid": 0.55,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28LMUUCSD-155": {
+"fair": 0.4678,
+"mid": 0.475,
+"books": 8,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS6": {
+"fair": 0.4887,
+"mid": 0.485,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29MIACLE-237": {
+"fair": 0.5464,
+"mid": 0.515,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28LOUCREI-LOU5": {
+"fair": 0.5512,
+"mid": 0.555,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29WMJMU-JMU7": {
+"fair": 0.5187,
+"mid": 0.53,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28PHIHOU-HOU16": {
+"fair": 0.4356,
+"mid": 0.425,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNFLSPREAD-26NOV29NYGIND-NYG5": {
+"fair": 0.5197,
+"mid": 0.52,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV28CALMINN-MINN8": {
+"fair": 0.4571,
+"mid": 0.455,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28CALMINN-145": {
+"fair": 0.4764,
+"mid": 0.475,
+"books": 9,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28OKCMIL-221": {
+"fair": 0.5471,
+"mid": 0.555,
+"books": 7,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28INDCHI-231": {
+"fair": 0.5152,
+"mid": 0.51,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29MEMDAY-MEM7": {
+"fair": 0.5164,
+"mid": 0.505,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29TNSTOKST-171": {
+"fair": 0.5362,
+"mid": 0.52,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28INDCHI-233": {
+"fair": 0.4709,
+"mid": 0.46,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29DARTAPP-138": {
+"fair": 0.5242,
+"mid": 0.555,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28OKCMIL-OKC12": {
+"fair": 0.5496,
+"mid": 0.555,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV28UTUSCU-164": {
+"fair": 0.5372,
+"mid": 0.54,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28OKCMIL-OKC15": {
+"fair": 0.4502,
+"mid": 0.445,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV28OKCMIL-225": {
+"fair": 0.4601,
+"mid": 0.45,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29WMJMU-162": {
+"fair": 0.4751,
+"mid": 0.425,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29BOSSAS-213": {
+"fair": 0.5,
+"mid": 0.505,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29MENIAG-ME3": {
+"fair": 0.5115,
+"mid": 0.53,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29MIACLE-CLE4": {
+"fair": 0.4346,
+"mid": 0.41,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV28PHIHOU-HOU12": {
+"fair": 0.5679,
+"mid": 0.57,
+"books": 10,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29MIACLE-239": {
+"fair": 0.5022,
+"mid": 0.5,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29COLGMRMK-129": {
+"fair": 0.5135,
+"mid": 0.55,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS5": {
+"fair": 0.5141,
+"mid": 0.52,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29WCUCHAR-CHAR14": {
+"fair": 0.4646,
+"mid": 0.475,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29RADMASSL-138": {
+"fair": 0.5373,
+"mid": 0.57,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29RADMASSL-MASSL2": {
+"fair": 0.5,
+"mid": 0.49,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29TNSTOKST-OKST24": {
+"fair": 0.5247,
+"mid": 0.51,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MILWORST-159": {
+"fair": 0.5127,
+"mid": 0.51,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29MIACLE-CLE3": {
+"fair": 0.4676,
+"mid": 0.47,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29WCUCHAR-146": {
+"fair": 0.4629,
+"mid": 0.475,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29QUCHOU-HOU41": {
+"fair": 0.4572,
+"mid": 0.43,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29RICEARST-ARST7": {
+"fair": 0.4785,
+"mid": 0.47,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29USUUNM-USU2": {
+"fair": 0.5446,
+"mid": 0.565,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29USUUNM-USU5": {
+"fair": 0.4451,
+"mid": 0.45,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29MEMDAY-MEM9": {
+"fair": 0.4452,
+"mid": 0.455,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MILWORST-161": {
+"fair": 0.4635,
+"mid": 0.42,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29UWFLFSU-FSU27": {
+"fair": 0.5725,
+"mid": 0.55,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29NICHTXST-TXST21": {
+"fair": 0.4753,
+"mid": 0.465,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29HAMPAMER-AMER9": {
+"fair": 0.5,
+"mid": 0.5,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29DARTAPP-APP13": {
+"fair": 0.4638,
+"mid": 0.45,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29EWUWYO-WYO14": {
+"fair": 0.4824,
+"mid": 0.48,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29BOSSAS-215": {
+"fair": 0.464,
+"mid": 0.47,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29UMESLONG-LONG17": {
+"fair": 0.4458,
+"mid": 0.42,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS8": {
+"fair": 0.4227,
+"mid": 0.41,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29COLGMRMK-COLG4": {
+"fair": 0.4931,
+"mid": 0.495,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29CANUIC-138": {
+"fair": 0.4873,
+"mid": 0.51,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS7": {
+"fair": 0.4478,
+"mid": 0.435,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS4": {
+"fair": 0.5473,
+"mid": 0.535,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29TNSTOKST-173": {
+"fair": 0.4989,
+"mid": 0.51,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29UNHHC-UNH5": {
+"fair": 0.481,
+"mid": 0.48,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29LIPOSU-OSU27": {
+"fair": 0.4819,
+"mid": 0.485,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29MIACLE-241": {
+"fair": 0.4593,
+"mid": 0.45,
+"books": 6,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBASPREAD-26NOV29BOSSAS-SAS3": {
+"fair": 0.5776,
+"mid": 0.57,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNBATOTAL-26NOV29BOSSAS-211": {
+"fair": 0.5426,
+"mid": 0.545,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MEMDAY-152": {
+"fair": 0.5313,
+"mid": 0.55,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBSPREAD-26NOV29LMCLAF-LAF7": {
+"fair": 0.4753,
+"mid": 0.475,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29IONABRY-129": {
+"fair": 0.4875,
+"mid": 0.505,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MEMDAY-151": {
+"fair": 0.5561,
+"mid": 0.575,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MEMDAY-154": {
+"fair": 0.4923,
+"mid": 0.5,
+"books": 5,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UNHHC-138": {
+"fair": 0.4868,
+"mid": 0.475,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UTSASIUE-143": {
+"fair": 0.5357,
+"mid": 0.54,
+"books": 4,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29MENIAG-138": {
+"fair": 0.4629,
+"mid": 0.45,
+"books": 3,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29FGCUUNO-148": {
+"fair": 0.5,
+"mid": 0.5,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UWFLFSU-155": {
+"fair": 0.4751,
+"mid": 0.465,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29SLUUSF-168": {
+"fair": 0.4513,
+"mid": 0.445,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29NJITSHU-148": {
+"fair": 0.5125,
+"mid": 0.51,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UMESLONG-142": {
+"fair": 0.4751,
+"mid": 0.475,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29NICHTXST-142": {
+"fair": 0.4875,
+"mid": 0.485,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29GRAMUSM-152": {
+"fair": 0.4875,
+"mid": 0.485,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29HAMPAMER-134": {
+"fair": 0.4875,
+"mid": 0.485,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29TARLTXSO-155": {
+"fair": 0.5239,
+"mid": 0.525,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29SDSTFRES-149": {
+"fair": 0.5373,
+"mid": 0.535,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29LMCLAF-145": {
+"fair": 0.4627,
+"mid": 0.465,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29LMCLAF-142": {
+"fair": 0.5373,
+"mid": 0.535,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29NJITSHU-150": {
+"fair": 0.4627,
+"mid": 0.46,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29UVMHOF-134": {
+"fair": 0.4641,
+"mid": 0.455,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29LIPOSU-162": {
+"fair": 0.5373,
+"mid": 0.53,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29GRAMUSM-150": {
+"fair": 0.5373,
+"mid": 0.535,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29HOWCOFC-155": {
+"fair": 0.5373,
+"mid": 0.53,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
+},
+"KXNCAAMBTOTAL-26NOV29HOWCOFC-158": {
+"fair": 0.4627,
+"mid": 0.46,
+"books": 2,
+"at": "2026-11-28T23:15:34+00:00"
 }
 }
