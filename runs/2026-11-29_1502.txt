@@ -1,0 +1,79 @@
+  NBA: 706 open Kalshi markets, 36 games in the next 3 days
+  NBA: 6 games with sportsbook odds (21 credits left this month)
+  NFL: 307 open Kalshi markets, 5 games in the next 3 days
+  NFL: 2 games with sportsbook odds (18 credits left this month)
+  NCAA basketball: 950 open Kalshi markets, 144 games in the next 3 days
+  NCAA basketball: 13 games with sportsbook odds (15 credits left this month)
+  NCAA football: 703 open Kalshi markets, 0 games in the next 3 days
+  NCAA football: skipping the sportsbook odds (saves 3 credits)
+  Heads up: Only 15 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
+  Injury check: NBA, NCAAB, NFL reports read, 120 Kalshi sides have injury news.
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-11-29 15:02  ·  bankroll $1,500
+========================================================================
+Compared 112 Kalshi markets with sportsbook prices.
+
+SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
+That's normal: Kalshi's sports prices usually track the books closely.
+
+CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
+   - NCAA basketball Washington St Cougars at Murray St Racers: Murray St Racers to win  (Kalshi: YES on "Murray St." @ $0.84, fair 85%, edge +0.002)
+   - NBA New Orleans Pelicans at Portland Trail Blazers: Portland Trail Blazers to win  (Kalshi: YES on "Portland" @ $0.83, fair 83%, edge -0.013, WEAK (worse than fair))
+       🩹 Your side, Portland Trail Blazers: Chris Youngblood (G) Out 🆕, Damian Lillard (G) Out 🆕, Robert Williams III (C) Out 🆕, +1 more
+       🩹 Opponent, New Orleans Pelicans: Bennedict Mathurin (G) Out 🆕, Zion Williamson (F) Out 🆕, Julian Reese (F) Day-To-Day
+   - NBA Minnesota Timberwolves at Sacramento Kings: Minnesota Timberwolves to win (NO on Sacramento Kings)  (Kalshi: NO on "Sacramento" @ $0.76, fair 77%, edge -0.001, WEAK (worse than fair))
+       🩹 Your side, Minnesota Timberwolves: Jaylen Clark (G) Out 🆕, LaMelo Ball (G) Out 🆕, Rocco Zikarsky (C) Day-To-Day 🆕, +1 more
+       🩹 Opponent, Sacramento Kings: Zach LaVine (G) Out 🆕
+   - NCAA basketball Lindenwood Lions at Missouri St Bears: Missouri St Bears to win  (Kalshi: YES on "Missouri St." @ $0.77, fair 75%, edge -0.028, WEAK (worse than fair))
+   - NFL Las Vegas Raiders at Cleveland Browns: Cleveland Browns to win (NO on Las Vegas Raiders)  (Kalshi: NO on "Las Vegas" @ $0.70, fair 70%, edge -0.015, WEAK (worse than fair))
+       🩹 Your side, Cleveland Browns: Derek Barnett (DE) Out, Austin Barber (OT) Questionable, Denzel Boston (WR) Questionable 🆕
+       🩹 Opponent, Las Vegas Raiders: Adam Butler (DT) Out, Darrell Luter Jr. (CB) Out 🆕, Tonka Hemingway (DT) Out, +3 more
+   - NCAA basketball Montana St Bobcats at South Dakota Coyotes: Montana St Bobcats to win  (Kalshi: YES on "Montana St." @ $0.66, fair 66%, edge -0.020, WEAK (worse than fair))
+   - NBA Atlanta Hawks at New York Knicks: New York Knicks to win  (Kalshi: YES on "New York" @ $0.65, fair 65%, edge -0.020, WEAK (worse than fair))
+       🩹 Your side, New York Knicks: Andre Drummond (C) Out, Josh Hart (G) Out 🆕
+       🩹 Opponent, Atlanta Hawks: Jock Landale (C) Out 🆕
+   First game starts Sun Nov 29, 3:10 PM PST.
+   Hits 12.1% of the time (about 1 in 8). Fair payout: 8.2x, so $2.00 should pay about $16.47.
+   Legs multiplied at Kalshi prices: $0.123 per $1 (pays 8.2x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 8.2x,
+   you're paying extra for the chalk. Fun money only ($2.00).
+
+BOLD: sitting out. Needs 4 games with a leg within 2 cents of fair, and at least one leg beating fair by 0.5 cents; found 0 that beat it.
+
+Closest calls (not recommended):
+  +0.003  NCAA basketball Drake Bulldogs at North Texas Mean Green: North Texas Mean Green -1.5 (must win by more than 1.5), Kalshi YES on "North Texas wins by over 1.5 points" @ $0.48 vs fair 50.0%
+  +0.002  NCAA basketball Norfolk St Spartans at Washington Huskies: Norfolk St Spartans to win, Kalshi YES on "Norfolk St." @ $0.03 vs fair 3.4%
+  +0.002  NCAA basketball Washington St Cougars at Murray St Racers: Murray St Racers to win, Kalshi YES on "Murray St." @ $0.84 vs fair 85.1%
+  -0.001  NBA Minnesota Timberwolves at Sacramento Kings: Minnesota Timberwolves to win (NO on Sacramento Kings), Kalshi NO on "Sacramento" @ $0.76 vs fair 77.2%
+  -0.006  NCAA basketball Drake Bulldogs at North Texas Mean Green: North Texas Mean Green to win (NO on Drake Bulldogs), Kalshi NO on "Drake" @ $0.51 vs fair 52.1%
+
+Skipped:
+    772  game already started
+    658  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+    346  no sportsbook odds for this game (not posted yet, or team names didn't match)
+     73  game more than 3 days out (--days)
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Dec 02: Minnesota wins  [KXNBAGAME-26DEC02MINLAC]
+  NBA Dec 02: Sacramento wins  [KXNBAGAME-26DEC02SACPHX]
+  NBA Dec 02: Toronto wins  [KXNBAGAME-26DEC02TORSAS]
+  NBA Dec 02: New York wins  [KXNBAGAME-26DEC02NYKMIL]
+  NBA Dec 02: Indiana wins  [KXNBAGAME-26DEC02INDATL]
+  NBA Dec 02: Oklahoma City wins  [KXNBAGAME-26DEC02BKNOKC]
+  NBA Dec 02: New Orleans wins  [KXNBAGAME-26DEC02LALNOP]
+  NBA Dec 02: Charlotte wins  [KXNBAGAME-26DEC02CHABOS]
+  ...and 140 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Not logged again (CHALK): one slip per tier per day is paper-traded.
+  WON  CHALK: Notre Dame Fighting Irish to win + Utah Utes to win (NO on West Virginia Mountaineers) + Indiana Hoosiers to win + Boise State Broncos to win (NO on Colorado State Rams) + Alabama Crimson Tide to win (NO on Kansas St Wildcats) + Jacksonville Jaguars to win (NO on Tennessee Titans) + Ole Miss Rebels to win (+1.41)
+
+OPEN PAPER TRADES  ·  $16.80 at risk, slips included
+  San Francisco 49ers -1.5 (must win by more than 1.5)  (Seattle Seahawks at San Francisco 49ers)  YES @ $0.46, $14.80 at risk
+
+Problems this run:
+  - Only 15 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
+Posted to Discord. (2 posts, Discord's size limit)
