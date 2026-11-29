@@ -1,1 +1,6 @@
-Lag check skipped: the last one was 2 minutes ago (checks at most every 30 minutes; LAG_EVERY_MINUTES).
+Lag check 2026-11-29 14:15: games starting in the next 3 hours, h2h (1 credit per league).
+  NBA: skipped. 24 credits left and the daily runs need about 28 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
+  NFL: skipped. 24 credits left and the daily runs need about 28 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
+  NCAA basketball: skipped. 24 credits left and the daily runs need about 28 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
+  NCAA football: no games starting soon on Kalshi (no credits used)
+Nothing to compare this time.
