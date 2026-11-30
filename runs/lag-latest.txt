@@ -1,4 +1,4 @@
-Lag check 2026-11-30 15:15: games starting in the next 3 hours, h2h (1 credit per league).
+Lag check 2026-11-30 15:45: games starting in the next 3 hours, h2h (1 credit per league).
   NBA: skipped. 5 credits left and the daily runs need about 14 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
   NFL: skipped. 5 credits left and the daily runs need about 14 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
   NCAA basketball: skipped. 5 credits left and the daily runs need about 14 until the monthly reset, so no lag check this time. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
