@@ -1,7 +1,6 @@
-Lag check 2026-12-03 12:45: games starting in the next 3 hours, h2h (1 credit per league).
+Lag check 2026-12-03 13:15: games starting in the next 3 hours, h2h (1 credit per league).
   NBA: no games starting soon on Kalshi (no credits used)
   NFL: no games starting soon on Kalshi (no credits used)
-  NCAA basketball: 2 games soon, odds fetched (471 credits left)
+  NCAA basketball: skipped. today's share of the spare credits (about 2) is used up; lag checks resume tomorrow. (LAG_RESERVE_PER_DAY; README, "Lag alerts")
   NCAA football: no games starting soon on Kalshi (no credits used)
-Compared 2 Kalshi markets; 2 had an earlier snapshot to compare with. 0 possible lag(s), 0 after the usual checks.
-No lags right now. Nothing posted.
+Nothing to compare this time.
