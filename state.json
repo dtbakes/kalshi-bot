@@ -1,10 +1,10 @@
 {
- "odds_credits": 398,
- "odds_credits_at": "2026-12-08T20:45:44+00:00",
+ "odds_credits": 386,
+ "odds_credits_at": "2026-12-08T23:15:32+00:00",
  "lag_spent": 2,
  "lag_spent_on": "2026-12-08",
- "last_lag_at": "2026-12-08T22:45:35+00:00",
- "last_run_at": "2026-12-07T23:15:38+00:00",
- "picks_attempt_at": "2026-12-07T15:15:31-08:00",
- "lag_budget_skip_at": "2026-12-08T22:45:35+00:00"
+ "last_lag_at": "2026-12-08T23:15:37+00:00",
+ "last_run_at": "2026-12-08T23:15:35+00:00",
+ "picks_attempt_at": "2026-12-08T15:15:27-08:00",
+ "lag_budget_skip_at": "2026-12-08T23:15:37+00:00"
 }
