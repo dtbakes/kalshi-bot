@@ -1,64 +1,65 @@
-  NBA: 164 open Kalshi markets, 15 games in the next 3 days
-  NBA: 2 games with sportsbook odds (395 credits left this month)
+  NBA: 618 open Kalshi markets, 22 games in the next 3 days
+  NBA: 11 games with sportsbook odds (381 credits left this month)
   NFL: 732 open Kalshi markets, 1 games in the next 3 days
-  NFL: 1 games with sportsbook odds (392 credits left this month)
-  NCAA basketball: 2402 open Kalshi markets, 115 games in the next 3 days
-  NCAA basketball: 71 games with sportsbook odds (389 credits left this month)
-  NCAA football: 298 open Kalshi markets, 1 games in the next 3 days
-  NCAA football: 0 games with sportsbook odds (386 credits left this month)
-  Injury check: NBA, NCAAB, NFL reports read, 52 Kalshi sides have injury news.
+  NFL: 1 games with sportsbook odds (378 credits left this month)
+  NCAA basketball: 1768 open Kalshi markets, 159 games in the next 3 days
+  NCAA basketball: 43 games with sportsbook odds (375 credits left this month)
+  NCAA football: 468 open Kalshi markets, 6 games in the next 3 days
+  NCAA football: 1 games with sportsbook odds (372 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 152 Kalshi sides have injury news.
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-12-08 15:15  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-12-09 15:15  ·  bankroll $1,500
 ========================================================================
-Compared 276 Kalshi markets with sportsbook prices.
+Compared 263 Kalshi markets with sportsbook prices.
 
 SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
 That's normal: Kalshi's sports prices usually track the books closely.
 
 CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
-   - NCAA basketball UTSA Roadrunners at SMU Mustangs: SMU Mustangs to win (NO on UTSA Roadrunners)  (Kalshi: NO on "UTSA" @ $0.96, fair 95%, edge -0.013, WEAK (worse than fair))
-   - NCAA basketball Colgate Raiders at Syracuse Orange: Syracuse Orange to win (NO on Colgate Raiders)  (Kalshi: NO on "Colgate" @ $0.90, fair 90%, edge -0.009, WEAK (worse than fair))
-   - NCAA basketball Loyola Marymount Lions at Nevada Wolf Pack: Nevada Wolf Pack to win  (Kalshi: YES on "Nevada" @ $0.88, fair 90%, edge +0.008)
-   - NCAA basketball UT Rio Grande Valley Vaqueros at Texas State Bobcats: Texas State Bobcats to win (NO on UT Rio Grande Valley Vaqueros)  (Kalshi: NO on "UT Rio Grande Valley" @ $0.89, fair 89%, edge -0.010, WEAK (worse than fair))
-   - NCAA basketball Georgia Bulldogs at Duke Blue Devils: Duke Blue Devils to win (NO on Georgia Bulldogs)  (Kalshi: NO on "Georgia" @ $0.87, fair 87%, edge -0.005, WEAK (worse than fair))
-   - NCAA basketball Illinois Fighting Illini at Minnesota Golden Gophers: Illinois Fighting Illini to win (NO on Minnesota Golden Gophers)  (Kalshi: NO on "Minnesota" @ $0.86, fair 86%, edge -0.008, WEAK (worse than fair))
-   - NCAA basketball Queens University Royals at Colorado St Rams: Colorado St Rams to win  (Kalshi: YES on "Colorado St." @ $0.85, fair 85%, edge -0.006, WEAK (worse than fair))
-   First game starts Tue Dec 08, 4:00 PM PST.
-   Hits 43.4% of the time (about 1 in 2). Fair payout: 2.3x, so $2.00 should pay about $4.61.
-   Legs multiplied at Kalshi prices: $0.430 per $1 (pays 2.3x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 2.3x,
+   - NCAA basketball Jacksonville Dolphins at South Florida Bulls: South Florida Bulls to win  (Kalshi: YES on "South Florida" @ $0.96, fair 94%, edge -0.022, WEAK (worse than fair))
+   - NCAA basketball New Mexico St Aggies at Saint Mary's Gaels: Saint Mary's Gaels to win  (Kalshi: YES on "Saint Mary's" @ $0.95, fair 94%, edge -0.015, WEAK (worse than fair))
+   - NCAA basketball Northeastern Huskies at Boston College Eagles: Boston College Eagles to win (NO on Northeastern Huskies)  (Kalshi: NO on "Northeastern" @ $0.93, fair 92%, edge -0.016, WEAK (worse than fair))
+   - NCAA basketball The Citadel Bulldogs at Georgia Tech Yellow Jackets: Georgia Tech Yellow Jackets to win  (Kalshi: YES on "Georgia Tech" @ $0.93, fair 92%, edge -0.019, WEAK (worse than fair))
+   - NCAA basketball American Eagles at GW Revolutionaries: GW Revolutionaries to win  (Kalshi: YES on "George Washington" @ $0.92, fair 90%, edge -0.022, WEAK (worse than fair))
+   - NCAA basketball Long Beach St 49ers at Illinois St Redbirds: Illinois St Redbirds to win (NO on Long Beach St 49ers)  (Kalshi: NO on "Long Beach St." @ $0.91, fair 89%, edge -0.025, WEAK (worse than fair))
+   - NCAA basketball Loyola Marymount Lions at Nevada Wolf Pack: Nevada Wolf Pack to win  (Kalshi: YES on "Nevada" @ $0.90, fair 89%, edge -0.015, WEAK (worse than fair))
+   First game starts Wed Dec 09, 4:00 PM PST.
+   Hits 53.1% of the time (about 1 in 2). Fair payout: 1.9x, so $2.00 should pay about $3.76.
+   Legs multiplied at Kalshi prices: $0.594 per $1 (pays 1.7x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 1.9x,
    you're paying extra for the chalk. Fun money only ($2.00).
 
 BOLD: sitting out. Needs 4 games with a leg within 2 cents of fair, and at least one leg beating fair by 0.5 cents; found 0 that beat it.
 
 Closest calls (not recommended):
-  +0.008  NCAA basketball Loyola Marymount Lions at Nevada Wolf Pack: Nevada Wolf Pack to win, Kalshi YES on "Nevada" @ $0.88 vs fair 89.6%
-  +0.007  NCAA basketball Oakland Golden Grizzlies at Arkansas Razorbacks: Oakland Golden Grizzlies to win, Kalshi YES on "Oakland" @ $0.02 vs fair 2.8%
-  +0.007  NCAA basketball Bryant Bulldogs at Kentucky Wildcats: Bryant Bulldogs to win (NO on Kentucky Wildcats), Kalshi NO on "Kentucky" @ $0.02 vs fair 2.8%
-  +0.007  NCAA basketball LIU Sharks at Notre Dame Fighting Irish: LIU Sharks to win (NO on Notre Dame Fighting Irish), Kalshi NO on "Notre Dame" @ $0.02 vs fair 2.8%
-  +0.003  NCAA basketball Hampton Pirates at Wake Forest Demon Deacons: Hampton Pirates to win, Kalshi YES on "Hampton" @ $0.03 vs fair 3.5%
+  +0.006  NCAA basketball Jacksonville Dolphins at South Florida Bulls: Jacksonville Dolphins to win (NO on South Florida Bulls), Kalshi NO on "South Florida" @ $0.05 vs fair 6.0%
+  +0.005  NCAA basketball Queens University Royals at Baylor Bears: Queens University Royals to win, Kalshi YES on "Queens University" @ $0.02 vs fair 2.7%
+  +0.005  NCAA basketball Michigan Wolverines at Rutgers Scarlet Knights: Rutgers Scarlet Knights +6.5 (Michigan Wolverines doesn't win by more than 6.5), Kalshi NO on "Michigan wins by over 6.5 points" @ $0.48 vs fair 50.2%
+  +0.003  NCAA basketball Iowa State Cyclones at Iowa Hawkeyes: Iowa Hawkeyes to win, Kalshi YES on "Iowa" @ $0.45 vs fair 47.0%
+  +0.003  NCAA basketball Southern Miss Golden Eagles at McNeese Cowboys: McNeese Cowboys to win (NO on Southern Miss Golden Eagles), Kalshi NO on "Southern Miss" @ $0.88 vs fair 89.0%
 
 Skipped:
-   1637  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-   1116  game more than 3 days out (--days)
-    535  no sportsbook odds for this game (not posted yet, or team names didn't match)
-     32  game already started
+   1459  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1045  game more than 3 days out (--days)
+    745  no sportsbook odds for this game (not posted yet, or team names didn't match)
+     74  game already started
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
-  NBA Dec 10: Portland wins  [KXNBAGAME-26DEC10PORDAL]
-  NBA Dec 10: Philadelphia wins  [KXNBAGAME-26DEC10DETPHI]
-  NBA Dec 10: Los Angeles C wins  [KXNBAGAME-26DEC10HOULAC]
-  NBA Dec 10: Sacramento wins  [KXNBAGAME-26DEC10MINSAC]
-  NBA Dec 10: Utah wins  [KXNBAGAME-26DEC10UTALAL]
-  NBA Dec 10: Golden State wins  [KXNBAGAME-26DEC10DENGSW]
-  NBA Dec 10: Phoenix wins  [KXNBAGAME-26DEC10OKCPHX]
-  NBA Dec 10: Toronto wins  [KXNBAGAME-26DEC10TORMIL]
-  ...and 61 more
+  NBA Dec 12: Utah wins  [KXNBAGAME-26DEC12DENUTA]
+  NBA Dec 12: Phoenix wins  [KXNBAGAME-26DEC12MINPHX]
+  NBA Dec 12: Golden State wins  [KXNBAGAME-26DEC12GSWCLE]
+  NBA Dec 12: New York wins  [KXNBAGAME-26DEC12NYKMIA]
+  NBA Dec 12: Philadelphia wins  [KXNBAGAME-26DEC12ORLPHI]
+  NBA Dec 12: Washington wins  [KXNBAGAME-26DEC12CHAWAS]
+  NBA Dec 12: Milwaukee wins  [KXNBAGAME-26DEC12MILMEM]
+  NBA Dec 12: Portland wins  [KXNBAGAME-26DEC12ATLPOR]
+  ...and 131 more
 
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
 Paper-traded this run: CHALK. Saved in output/ and scored automatically.
-  LOST BOLD ⚠️: Under 150.5 total points + Under 154.5 total points + Over 234.5 total points + Charlotte Hornets +5.5 (Toronto Raptors doesn't win by more than 5.5) (-5.00)
+  WON  BEST 2: Under 150.5 total points + Under 154.5 total points (+17.64)
+  WON  CHALK: McNeese Cowboys to win + Duke Blue Devils to win (NO on Georgia Bulldogs) + Illinois Fighting Illini to win (NO on Minnesota Golden Gophers) + Houston Cougars to win + Lamar Cardinals to win (NO on East Texas A&M Lions) + USC Trojans to win (NO on San Diego Toreros) + Nebraska Cornhuskers to win (NO on Penn State Nittany Lions) (+4.40)
 Posted to Discord.
