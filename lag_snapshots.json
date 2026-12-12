@@ -852,10 +852,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12GWBC-GW": {
-"fair": 0.3905,
+"fair": 0.3901,
 "mid": 0.385,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNBAGAME-26DEC12GSWCLE-GSW": {
 "fair": 0.4285,
@@ -930,16 +930,16 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12UCFIND-UCF": {
-"fair": 0.1097,
+"fair": 0.1077,
 "mid": 0.115,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12UCFIND-IND": {
-"fair": 0.8903,
+"fair": 0.8923,
 "mid": 0.895,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC11UNCGNCST-UNCG": {
 "fair": 0.029,
@@ -972,10 +972,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12GWBC-BC": {
-"fair": 0.6095,
+"fair": 0.6099,
 "mid": 0.615,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNBAGAME-26DEC12DENUTA-UTA": {
 "fair": 0.3293,
@@ -996,16 +996,16 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12GTFLA-GT": {
-"fair": 0.0307,
+"fair": 0.0304,
 "mid": 0.025,
 "books": 6,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12GTFLA-FLA": {
-"fair": 0.9693,
+"fair": 0.9696,
 "mid": 0.975,
 "books": 6,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12YSUSCAR-YSU": {
 "fair": 0.0581,
@@ -1164,10 +1164,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12UNCGTWN-UNC": {
-"fair": 0.4457,
-"mid": 0.455,
+"fair": 0.4448,
+"mid": 0.435,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12CLEMTCU-TCU": {
 "fair": 0.8471,
@@ -1218,16 +1218,16 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12ODUGMU-ODU": {
-"fair": 0.1496,
+"fair": 0.1492,
 "mid": 0.155,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12ODUGMU-GMU": {
-"fair": 0.8504,
+"fair": 0.8508,
 "mid": 0.845,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12URITULN-TULN": {
 "fair": 0.3571,
@@ -1254,10 +1254,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12WISVILL-VILL": {
-"fair": 0.6369,
+"fair": 0.6397,
 "mid": 0.645,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12NIULINW-NIU": {
 "fair": 0.6715,
@@ -1404,16 +1404,16 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12MOSUTARL-TARL": {
-"fair": 0.7196,
+"fair": 0.7189,
 "mid": 0.725,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12MOSUTARL-MOSU": {
-"fair": 0.2804,
+"fair": 0.2811,
 "mid": 0.275,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12UNCWGASO-UNCW": {
 "fair": 0.775,
@@ -1452,16 +1452,16 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12MINNSMU-SMU": {
-"fair": 0.431,
-"mid": 0.435,
-"books": 5,
-"at": "2026-12-11T23:15:32+00:00"
+"fair": 0.4543,
+"mid": 0.455,
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12MINNSMU-MINN": {
-"fair": 0.569,
-"mid": 0.565,
-"books": 5,
-"at": "2026-12-11T23:15:32+00:00"
+"fair": 0.5457,
+"mid": 0.545,
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12ELONRICH-RICH": {
 "fair": 0.7449,
@@ -1656,10 +1656,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12UNCGTWN-GTWN": {
-"fair": 0.5543,
-"mid": 0.555,
+"fair": 0.5552,
+"mid": 0.565,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNBATOTAL-26DEC11SASBOS-214": {
 "fair": 0.5042,
@@ -1770,10 +1770,10 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12WISVILL-WIS": {
-"fair": 0.3631,
-"mid": 0.36,
+"fair": 0.3603,
+"mid": 0.365,
 "books": 9,
-"at": "2026-12-12T15:15:34+00:00"
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBSPREAD-26DEC12UCFIND-IND16": {
 "fair": 0.4561,
@@ -3048,63 +3048,63 @@
 "at": "2026-12-11T23:15:32+00:00"
 },
 "KXNCAAMBGAME-26DEC12UMBCWAG-UMBC": {
-"fair": 0.5017,
-"mid": 0.485,
-"books": 6,
-"at": "2026-12-12T15:15:34+00:00"
+"fair": 0.4981,
+"mid": 0.495,
+"books": 8,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12UMBCWAG-WAG": {
-"fair": 0.4983,
-"mid": 0.515,
-"books": 6,
-"at": "2026-12-12T15:15:34+00:00"
+"fair": 0.5019,
+"mid": 0.505,
+"books": 8,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12DARTUNH-UNH": {
-"fair": 0.4511,
+"fair": 0.4565,
 "mid": 0.465,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12DARTUNH-DART": {
-"fair": 0.5489,
-"mid": 0.535,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"fair": 0.5435,
+"mid": 0.54,
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12MOHHP-MOH": {
-"fair": 0.2084,
+"fair": 0.209,
 "mid": 0.215,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12MOHHP-HP": {
-"fair": 0.7916,
+"fair": 0.791,
 "mid": 0.785,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12PRINLIU-LIU": {
-"fair": 0.3148,
+"fair": 0.3175,
 "mid": 0.305,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12PRINLIU-PRIN": {
-"fair": 0.6852,
+"fair": 0.6825,
 "mid": 0.695,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12CAMPWEBB-WEBB": {
-"fair": 0.2642,
+"fair": 0.2636,
 "mid": 0.265,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC12CAMPWEBB-CAMP": {
-"fair": 0.7358,
-"mid": 0.74,
-"books": 7,
-"at": "2026-12-12T15:15:34+00:00"
+"fair": 0.7364,
+"mid": 0.735,
+"books": 9,
+"at": "2026-12-12T15:45:30+00:00"
 }
 }
