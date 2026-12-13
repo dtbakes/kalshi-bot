@@ -1,53 +1,80 @@
-  NBA: 440 open Kalshi markets, 32 games in the next 3 days
-  NBA: 6 games with sportsbook odds (322 credits left this month)
-  NFL: 818 open Kalshi markets, 14 games in the next 3 days
-  NFL: 14 games with sportsbook odds (319 credits left this month)
-  NCAA basketball: 1167 open Kalshi markets, 128 games in the next 3 days
-  NCAA basketball: 31 games with sportsbook odds (316 credits left this month)
+  NBA: 312 open Kalshi markets, 30 games in the next 3 days
+  NBA: 3 games with sportsbook odds (310 credits left this month)
+  NFL: 889 open Kalshi markets, 5 games in the next 3 days
+  NFL: 2 games with sportsbook odds (307 credits left this month)
+  NCAA basketball: 856 open Kalshi markets, 111 games in the next 3 days
+  NCAA basketball: 12 games with sportsbook odds (304 credits left this month)
   NCAA football: 517 open Kalshi markets, 3 games in the next 3 days
-  NCAA football: 2 games with sportsbook odds (313 credits left this month)
-  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 286 Kalshi sides have injury news.
+  NCAA football: 2 games with sportsbook odds (301 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 64 Kalshi sides have injury news.
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-12-13 09:45  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-12-13 15:15  ·  bankroll $1,500
 ========================================================================
-Compared 262 Kalshi markets with sportsbook prices.
+Compared 87 Kalshi markets with sportsbook prices.
 
-SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
-That's normal: Kalshi's sports prices usually track the books closely.
+SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
+
+1. NBA  ·  Los Angeles Clippers at San Antonio Spurs  ·  Sun Dec 13, 4:10 PM PST
+   BET:    Los Angeles Clippers to win (NO on San Antonio Spurs)
+   Kalshi: BUY NO on "San Antonio" @ $0.23  (order book checked; only at this price or lower)
+   Fair:   26.7% (Pinnacle-weighted, 9 books, exact line)
+   Edge:   $+0.024 per contract after Kalshi's fee
+   Injury: Your side, Los Angeles Clippers: Yanic Konan Niederhauser (C) Out
+   Injury: Opponent, San Antonio Spurs: De'Aaron Fox (G) Out 🆕, Tobias Harris (F) Out 🆕, Dylan Harper (G) Day-To-Day 🆕, +1 more
+   Stake:  49 contracts = $11.27 + $0.61 fee = $11.88 (0.8% of bankroll; set by kelly, cap $15)
+   Payoff: win +$37.12  |  lose -$11.88  |  expected +$1.20 (+10.1%)
+   Kelly:  full Kelly 3.2% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxnbagame-26dec13lacsas   [KXNBAGAME-26DEC13LACSAS-SAS]
+
+Total at risk on new SAFE picks: $11.88 (0.8% of bankroll)
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games  ·  BELOW THE BAR (1 real, 1 filler, 2 weak)
+   - NBA Los Angeles Clippers at San Antonio Spurs: Los Angeles Clippers +8.5 (San Antonio Spurs doesn't win by more than 8.5)  (Kalshi: NO on "San Antonio wins by over 8.5 points" @ $0.46, fair 49%, edge +0.011)
+       🩹 Your side, Los Angeles Clippers: Yanic Konan Niederhauser (C) Out
+       🩹 Opponent, San Antonio Spurs: De'Aaron Fox (G) Out 🆕, Tobias Harris (F) Out 🆕, Dylan Harper (G) Day-To-Day 🆕, +1 more
+   - NCAA basketball Queens University Royals at Sacred Heart Pioneers: Sacred Heart Pioneers to win  (Kalshi: YES on "Sacred Heart" @ $0.35, fair 37%, edge +0.002, FILLER)
+   - NCAA football North Texas Mean Green at Buffalo Bulls: North Texas Mean Green to win  (Kalshi: YES on "North Texas" @ $0.79, fair 80%, edge -0.002, WEAK (worse than fair))
+   - NCAA basketball Charleston Cougars at Belmont Bruins: Charleston Cougars to win  (Kalshi: YES on "Charleston" @ $0.49, fair 50%, edge -0.006, WEAK (worse than fair))
+   First game starts Sun Dec 13, 4:10 PM PST.
+   Hits 7.2% of the time (about 1 in 14). Fair payout: 13.9x, so $5.00 should pay about $69.28.
+   Legs multiplied at Kalshi prices: $0.062 per $1 (pays 16.0x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 13.9x,
+   this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
 
 CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
-   - NFL Chicago Bears at Miami Dolphins: Chicago Bears to win (NO on Miami Dolphins)  (Kalshi: NO on "Miami" @ $0.93, fair 92%, edge -0.012, WEAK (worse than fair))
-       🩹 Your side, Chicago Bears: 🔑 Case Keenum (QB) Out 🆕, Colston Loveland (TE) Out 🆕, D'Andre Swift (RB) Out 🆕, +2 more
-       🩹 Opponent, Miami Dolphins: Austin Jackson (OT) Out 🆕, Christian Haynes (G) Out 🆕, Jared Wayne (WR) Out 🆕, +2 more
-   - NCAA basketball American Eagles at Maryland-Eastern Shore Hawks: American Eagles to win (NO on Maryland-Eastern Shore Hawks)  (Kalshi: NO on "Maryland-Eastern Shore" @ $0.90, fair 90%, edge -0.011, WEAK (worse than fair))
-   - NCAA basketball North Dakota St Bison at Illinois St Redbirds: Illinois St Redbirds to win (NO on North Dakota St Bison)  (Kalshi: NO on "North Dakota St." @ $0.90, fair 89%, edge -0.015, WEAK (worse than fair))
-   - NCAA basketball Abilene Christian Wildcats at Utah Utes: Utah Utes to win  (Kalshi: YES on "Utah" @ $0.87, fair 87%, edge -0.006, WEAK (worse than fair))
-   - NCAA basketball LSU Tigers at Houston Cougars: Houston Cougars to win (NO on LSU Tigers)  (Kalshi: NO on "LSU" @ $0.85, fair 86%, edge +0.000)
-   - NCAA basketball UCLA Bruins at Washington Huskies: UCLA Bruins to win (NO on Washington Huskies)  (Kalshi: NO on "Washington" @ $0.81, fair 81%, edge -0.007, WEAK (worse than fair))
-   - NFL Tennessee Titans at Detroit Lions: Detroit Lions to win  (Kalshi: YES on "Detroit" @ $0.81, fair 81%, edge -0.014, WEAK (worse than fair))
-       🩹 Your side, Detroit Lions: DeAndre Carter (WR) Out 🆕, Ennis Rakestraw Jr. (CB) Out 🆕, Jahmyr Gibbs (RB) Out 🆕, +3 more
-       🩹 Opponent, Tennessee Titans: Corey Thornton (CB) Out 🆕, Dan Moore Jr. (OT) Out 🆕, Dorian Mausi (LB) Out 🆕, +4 more
-   First game starts Sun Dec 13, 10:00 AM PST.
-   Hits 36.2% of the time (about 1 in 3). Fair payout: 2.8x, so $2.00 should pay about $5.52.
-   Legs multiplied at Kalshi prices: $0.365 per $1 (pays 2.7x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 2.8x,
+   - NCAA basketball UCLA Bruins at Washington Huskies: UCLA Bruins to win (NO on Washington Huskies)  (Kalshi: NO on "Washington" @ $0.81, fair 81%, edge -0.008, WEAK (worse than fair))
+   - NCAA football North Texas Mean Green at Buffalo Bulls: North Texas Mean Green to win  (Kalshi: YES on "North Texas" @ $0.79, fair 80%, edge -0.002, WEAK (worse than fair))
+   - NFL Pittsburgh Steelers at Jacksonville Jaguars: Jacksonville Jaguars to win (NO on Pittsburgh Steelers)  (Kalshi: NO on "Pittsburgh" @ $0.73, fair 72%, edge -0.021, WEAK (worse than fair))
+       🩹 Your side, Jacksonville Jaguars: Parker Washington (WR) Out 🆕, Bhayshul Tuten (RB) Questionable 🆕
+       🩹 Opponent, Pittsburgh Steelers: Brandin Echols (CB) Out, Donte Kent (CB) Out, Jack Sawyer (LB) Out, +1 more
+   - NCAA football Kennesaw State Owls at Tulsa Golden Hurricane: Tulsa Golden Hurricane to win  (Kalshi: YES on "Tulsa" @ $0.69, fair 69%, edge -0.015, WEAK (worse than fair))
+   - NBA New Orleans Pelicans at Sacramento Kings: New Orleans Pelicans to win (NO on Sacramento Kings)  (Kalshi: NO on "Sacramento" @ $0.63, fair 62%, edge -0.022, WEAK (worse than fair))
+       🩹 Your side, New Orleans Pelicans: Bennedict Mathurin (G) Out 🆕, Karlo Matkovic (F) Out 🆕
+       🩹 Opponent, Sacramento Kings: Keegan Murray (F) Out 🆕
+   - NCAA basketball McNeese Cowboys at Loyola Marymount Lions: McNeese Cowboys to win (NO on Loyola Marymount Lions)  (Kalshi: NO on "Loyola Marymount" @ $0.63, fair 62%, edge -0.022, WEAK (worse than fair))
+   - NFL Buffalo Bills at Green Bay Packers: Buffalo Bills to win  (Kalshi: YES on "Buffalo" @ $0.58, fair 58%, edge -0.018, WEAK (worse than fair))
+       🩹 Your side, Buffalo Bills: Greg Rousseau (LB) Out
+       🩹 Opponent, Green Bay Packers: Skyy Moore (WR) Out, Aaron Banks (G) Questionable, Jacob Monk (C) Questionable 🆕, +3 more
+   First game starts Sun Dec 13, 4:00 PM PST.
+   Hits 7.3% of the time (about 1 in 14). Fair payout: 13.7x, so $2.00 should pay about $27.33.
+   Legs multiplied at Kalshi prices: $0.074 per $1 (pays 13.5x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 13.7x,
    you're paying extra for the chalk. Fun money only ($2.00).
 
-BOLD: sitting out. Needs 4 games with a leg within 2 cents of fair, and at least one leg beating fair by 0.5 cents; found 0 that beat it.
-
 Closest calls (not recommended):
-  +0.004  NCAA basketball Radford Highlanders at Virginia Tech Hokies: Radford Highlanders to win (NO on Virginia Tech Hokies), Kalshi NO on "Virginia Tech" @ $0.04 vs fair 4.6%
-  +0.000  NCAA basketball LSU Tigers at Houston Cougars: Houston Cougars to win (NO on LSU Tigers), Kalshi NO on "LSU" @ $0.85 vs fair 85.9%
-  -0.001  NCAA basketball Radford Highlanders at Virginia Tech Hokies: Over 141.5 total points, Kalshi YES on "Over 141.5 points" @ $0.48 vs fair 49.7%
-  -0.001  NCAA football North Texas Mean Green at Buffalo Bulls: North Texas Mean Green to win, Kalshi YES on "North Texas" @ $0.79 vs fair 80.1%
-  -0.002  NCAA basketball Drexel Dragons at NJIT Highlanders: Under 133.5 total points, Kalshi NO on "Over 133.5 points" @ $0.48 vs fair 49.6%
+  +0.011  NBA Los Angeles Clippers at San Antonio Spurs: Los Angeles Clippers +8.5 (San Antonio Spurs doesn't win by more than 8.5), Kalshi NO on "San Antonio wins by over 8.5 points" @ $0.46 vs fair 48.9%
+  +0.040  NBA Los Angeles Clippers at San Antonio Spurs: Los Angeles Clippers +6.5 (San Antonio Spurs doesn't win by more than 6.5), Kalshi NO on "San Antonio wins by over 6.5 points" @ $0.43 vs fair 48.7% (line nudged 2 pt, so it needs more)
+  +0.002  NCAA basketball Queens University Royals at Sacred Heart Pioneers: Sacred Heart Pioneers to win, Kalshi YES on "Sacred Heart" @ $0.35 vs fair 36.8%
+  +0.032  NBA Los Angeles Clippers at San Antonio Spurs: Los Angeles Clippers +7.5 (San Antonio Spurs doesn't win by more than 7.5), Kalshi NO on "San Antonio wins by over 7.5 points" @ $0.44 vs fair 48.9% (line nudged 2 pt, so it needs more)
+  -0.002  NCAA football North Texas Mean Green at Buffalo Bulls: North Texas Mean Green to win, Kalshi YES on "North Texas" @ $0.79 vs fair 80.0%
 
 Skipped:
-   1687  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-    583  game more than 3 days out (--days)
-    351  no sportsbook odds for this game (not posted yet, or team names didn't match)
-     59  game already started
+   1075  game more than 3 days out (--days)
+    519  game already started
+    501  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+    392  no sportsbook odds for this game (not posted yet, or team names didn't match)
+      1  already have a pick of this type on this game
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
   NBA Dec 16: Minnesota wins  [KXNBAGAME-26DEC16LALMIN]
@@ -58,13 +85,17 @@ Games on Kalshi with no sportsbook match (send these to Claude if a real game is
   NBA Dec 16: Toronto wins  [KXNBAGAME-26DEC16SASTOR]
   NBA Dec 16: Dallas wins  [KXNBAGAME-26DEC16DALBKN]
   NBA Dec 16: Orlando wins  [KXNBAGAME-26DEC16CLEORL]
-  ...and 116 more
+  ...and 111 more
 
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
-Paper-traded this run: CHALK. Saved in output/ and scored automatically.
-  LOST SAFE: Missouri Tigers to win (Nebraska Cornhuskers at Missouri Tigers) (-11.74)
-  LOST BEST 2: Missouri Tigers to win + Cleveland Cavaliers to win (-5.00)
-  LOST CHALK: Chicago Bears to win (NO on Miami Dolphins) + Illinois St Redbirds to win (NO on North Dakota St Bison) + Utah Utes to win + Houston Cougars to win (NO on LSU Tigers) + Colorado Buffaloes to win (NO on Central Arkansas Bears) + Detroit Lions to win (NO on Tennessee Titans) + Seattle Seahawks to win (-2.00)
-Posted to Discord.
+Paper-traded this run: 1 SAFE pick. Tracked apart as below the bar: BOLD. Saved in output/ and scored automatically.
+Not logged again (CHALK): one slip per tier per day is paper-traded.
+  WON  CHALK: Chicago Bears to win (NO on Miami Dolphins) + Illinois St Redbirds to win (NO on Long Beach St 49ers) + Fordham Rams to win + Rice Owls to win (NO on Nicholls St Colonels) + McNeese Cowboys to win (NO on Southern Miss Golden Eagles) + St. Thomas (MN) Tommies to win (NO on UNC Asheville Bulldogs) + Detroit Lions to win (NO on Tennessee Titans) (+3.04)
+  WON  CHALK: Drake Bulldogs to win + South Carolina Gamecocks to win + California Golden Bears to win + Michigan Wolverines to win (NO on Northwestern Wildcats) + Chicago Bears to win (NO on Miami Dolphins) + Oregon St Beavers to win + San Diego St Aztecs to win (+1.19)
+  LOST CHALK: Chicago Bears to win (NO on Miami Dolphins) + American Eagles to win (NO on Maryland-Eastern Shore Hawks) + Illinois St Redbirds to win (NO on North Dakota St Bison) + Utah Utes to win + Houston Cougars to win (NO on LSU Tigers) + UCLA Bruins to win (NO on Washington Huskies) + Detroit Lions to win (-2.00)
+
+OPEN PAPER TRADES  ·  $11.88 at risk, slips included
+  Los Angeles Clippers to win (NO on San Antonio Spurs)  (Los Angeles Clippers at San Antonio Spurs)  NO @ $0.23, $11.88 at risk
+Posted to Discord. (2 posts, Discord's size limit)
