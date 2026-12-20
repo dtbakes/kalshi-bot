@@ -1,0 +1,122 @@
+  NBA: 696 open Kalshi markets, 38 games in the next 3 days
+  NBA: 10 games with sportsbook odds (207 credits left this month)
+  NFL: 905 open Kalshi markets, 13 games in the next 3 days
+  NFL: 13 games with sportsbook odds (204 credits left this month)
+  NCAA basketball: 1435 open Kalshi markets, 184 games in the next 3 days
+  NCAA basketball: 30 games with sportsbook odds (201 credits left this month)
+  NCAA football: 1041 open Kalshi markets, 9 games in the next 3 days
+  NCAA football: 5 games with sportsbook odds (198 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 352 Kalshi sides have injury news.
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-12-20 09:45  ·  bankroll $1,500
+========================================================================
+Compared 336 Kalshi markets with sportsbook prices.
+
+SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
+That's normal: Kalshi's sports prices usually track the books closely.
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games  ·  BELOW THE BAR (1 real, 2 filler, 1 weak)
+   - NCAA football Toledo Rockets at Georgia Southern Eagles: Georgia Southern Eagles to win (NO on Toledo Rockets)  (Kalshi: NO on "Toledo" @ $0.76, fair 79%, edge +0.013)
+   - NCAA football Delaware Blue Hens at Miami (OH) RedHawks: Delaware Blue Hens to win  (Kalshi: YES on "Delaware" @ $0.55, fair 57%, edge +0.002, FILLER)
+   - NCAA basketball Florida Atlantic Owls at Colorado St Rams: Colorado St Rams -5.5 (must win by more than 5.5)  (Kalshi: YES on "Colorado St. wins by over 5.5 points" @ $0.47, fair 49%, edge +0.001, FILLER)
+   - NCAA football Arizona State Sun Devils at Washington Huskies: Washington Huskies to win  (Kalshi: YES on "Washington" @ $0.74, fair 75%, edge -0.000, WEAK (worse than fair))
+   First game starts Sun Dec 20, 3:00 PM PST.
+   Hits 16.5% of the time (about 1 in 6). Fair payout: 6.1x, so $5.00 should pay about $30.38.
+   Legs multiplied at Kalshi prices: $0.145 per $1 (pays 6.9x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 6.1x,
+   this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
+
+CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
+   - NCAA basketball Niagara Purple Eagles at Duquesne Dukes: Duquesne Dukes to win  (Kalshi: YES on "Duquesne" @ $0.93, fair 93%, edge +0.000)
+   - NCAA basketball Northwestern Wildcats at Oklahoma St Cowboys: Oklahoma St Cowboys to win  (Kalshi: YES on "Oklahoma St." @ $0.93, fair 93%, edge -0.006, WEAK (worse than fair))
+   - NCAA basketball Portland St Vikings at Oregon Ducks: Oregon Ducks to win  (Kalshi: YES on "Oregon" @ $0.91, fair 91%, edge -0.008, WEAK (worse than fair))
+   - NCAA basketball San Diego Toreros at Arizona St Sun Devils: Arizona St Sun Devils to win (NO on San Diego Toreros)  (Kalshi: NO on "San Diego" @ $0.89, fair 89%, edge -0.003, WEAK (worse than fair))
+   - NCAA basketball Houston Cougars at Florida St Seminoles: Houston Cougars to win  (Kalshi: YES on "Houston" @ $0.89, fair 89%, edge -0.005, WEAK (worse than fair))
+   - NFL Miami Dolphins at Green Bay Packers: Green Bay Packers to win (NO on Miami Dolphins)  (Kalshi: NO on "Miami" @ $0.89, fair 89%, edge -0.011, WEAK (worse than fair))
+       🩹 Your side, Green Bay Packers: Aaron Banks (G) Out 🆕, Brandon Cisse (CB) Out 🆕, Donovan Jennings (G) Out 🆕, +3 more
+       🩹 Opponent, Miami Dolphins: 🔑 Brady Cook (QB) Out 🆕, Christian Haynes (G) Out 🆕, Dante Trader Jr. (S) Out 🆕, +2 more
+   - NBA Sacramento Kings at Miami Heat: Miami Heat to win  (Kalshi: YES on "Miami" @ $0.86, fair 85%, edge -0.019, WEAK (worse than fair))
+       🩹 Your side, Miami Heat: Andrew Wiggins (F) Day-To-Day 🆕, Davion Mitchell (G) Day-To-Day 🆕
+       🩹 Opponent, Sacramento Kings: Keegan Murray (F) Out 🆕
+   First game starts Sun Dec 20, 10:00 AM PST.
+   Hits 47.3% of the time (about 1 in 2). Fair payout: 2.1x, so $2.00 should pay about $4.23.
+   Legs multiplied at Kalshi prices: $0.477 per $1 (pays 2.1x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 2.1x,
+   you're paying extra for the chalk. Fun money only ($2.00).
+
+Closest calls (not recommended):
+  +0.013  NCAA football Toledo Rockets at Georgia Southern Eagles: Georgia Southern Eagles to win (NO on Toledo Rockets), Kalshi NO on "Toledo" @ $0.76 vs fair 78.5%
+  +0.007  NCAA basketball Central Connecticut St Blue Devils at Fordham Rams: Fordham Rams to win, Kalshi YES on "Fordham" @ $0.95 vs fair 96.1%
+  +0.002  NCAA football Western Michigan Broncos at Texas State Bobcats: Texas State Bobcats to win, Kalshi YES on "Texas St." @ $0.81 vs fair 82.3%
+  +0.002  NCAA football Delaware Blue Hens at Miami (OH) RedHawks: Delaware Blue Hens to win, Kalshi YES on "Delaware" @ $0.55 vs fair 57.0%
+  +0.001  NCAA basketball Florida Atlantic Owls at Colorado St Rams: Colorado St Rams -5.5 (must win by more than 5.5), Kalshi YES on "Colorado St. wins by over 5.5 points" @ $0.47 vs fair 48.9%
+
+Skipped:
+   1926  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1086  game more than 3 days out (--days)
+    625  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    100  game already started
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Dec 23: Los Angeles C wins  [KXNBAGAME-26DEC23GSWLAC]
+  NBA Dec 23: Los Angeles L wins  [KXNBAGAME-26DEC23DENLAL]
+  NBA Dec 23: Phoenix wins  [KXNBAGAME-26DEC23INDPHX]
+  NBA Dec 23: Oklahoma City wins  [KXNBAGAME-26DEC23OKCNOP]
+  NBA Dec 23: Minnesota wins  [KXNBAGAME-26DEC23MINMIL]
+  NBA Dec 23: Toronto wins  [KXNBAGAME-26DEC23TORMEM]
+  NBA Dec 23: Miami wins  [KXNBAGAME-26DEC23CHIMIA]
+  NBA Dec 23: San Antonio wins  [KXNBAGAME-26DEC23SASBKN]
+  ...and 177 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Paper-traded this run: CHALK. Tracked apart as below the bar: BOLD. Saved in output/ and scored automatically.
+  WON  CHALK: Wright St Raiders to win + Northwestern Wildcats to win + Boise State Broncos to win + Texas Longhorns to win + Western Kentucky Hilltoppers to win + North Texas Mean Green to win (NO on Winthrop Eagles) + Texas Longhorns to win (NO on Boise State Broncos) (+1.44)
+  WON  BEST 2: Kentucky Wildcats -2.5 (must win by more than 2.5) + Seattle Redhawks to win (+13.76)
+Posted to Discord. (2 posts, Discord's size limit)
+Checking Kalshi for results...
+
+WEEKLY REPORT CARD  ·  Dec 13 to Dec 20
+========================================================================
+This week:
+⚪ SAFE 0-1 · -$11.88 (-100%) · books expected +$1.20
+
+By sport this week:
+⚪ NBA 0-1 · -$11.88 (-100%) · books expected +$1.20
+
+By bet type this week:
+⚪ winners 0-1 · -$11.88 (-100%) · books expected +$1.20
+
+Slips this week:
+🔴 BEST 2 1-3 · -$1.24 (-6%) · books expected +$3.92
+🔴 BOLD 0-4 · -$20.00 (-100%) · books expected +$5.81
+🟢 CHALK 5-2 · +$6.44 (+46%) · books expected -$0.34
+🔴 BELOW THE BAR 0-3 · -$15.00 (-100%) · books expected +$2.38
+
+All time, sport and bet type:
+🔴 NCAA basketball spreads 0-3 · -$14.40 (-100%) · books expected +$1.56
+⚪ NFL spreads 1-1 · +$1.61 (+5%) · books expected +$2.91
+⚪ NCAA football winners 0-1 · -$8.43 (-100%) · books expected +$5.72
+⚪ NCAA football totals 0-1 · -$14.95 (-100%) · books expected +$1.87
+⚪ NCAA basketball totals 0-1 · -$24.35 (-100%) · books expected +$1.73
+⚪ NBA spreads 1-0 · +$24.33 (+166%) · books expected +$2.61
+⚪ NCAA basketball winners 0-1 · -$11.74 (-100%) · books expected +$0.72
+⚪ NBA winners 0-1 · -$11.88 (-100%) · books expected +$1.20
+
+All time, by tier:
+🔴 SAFE 2-9 · -$59.81 (-46%) · books expected +$18.32
+🔴 BEST 2 5-15 · +$2.27 (+2%) · books expected +$19.23
+🔴 BOLD 1-20 · -$40.23 (-38%) · books expected +$31.84
+🟢 CHALK 16-16 · +$3.18 (+5%) · books expected -$1.66
+🔴 BELOW THE BAR 0-21 · -$80.00 (-100%) · books expected +$17.16
+🔴 SHARP 0-3 · -$15.00 (-100%) · books expected +$2.67
+🔴 CRAZY 0-3 · -$6.00 (-100%) · books expected +$3.13
+
+🧪 11 SAFE + LAG picks settled so far. Under 50, a record is mostly luck: don't change settings on it yet.
+No sport and bet type has 20 settled picks yet, so there's no best or worst to call.
+📈 SAFE: Kalshi's price moved our way after 2 of 4 picks (50%), a good sign: the edges look real.
+🎲 Luck check: P/L -$59.81 vs +$18.32 expected from the books' prices, so luck has been against us by $78.13.
+
+Posted the report card to Discord.
