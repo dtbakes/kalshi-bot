@@ -1,0 +1,75 @@
+  NBA: 1316 open Kalshi markets, 28 games in the next 3 days
+  NBA: 20 games with sportsbook odds (151 credits left this month)
+  NFL: 775 open Kalshi markets, 6 games in the next 3 days
+  NFL: 5 games with sportsbook odds (148 credits left this month)
+  NCAA basketball: 184 open Kalshi markets, 5 games in the next 3 days
+  NCAA basketball: 3 games with sportsbook odds (145 credits left this month)
+  NCAA football: 1076 open Kalshi markets, 10 games in the next 3 days
+  NCAA football: 8 games with sportsbook odds (142 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 434 Kalshi sides have injury news.
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-12-23 15:15  ·  bankroll $1,500
+========================================================================
+Compared 289 Kalshi markets with sportsbook prices.
+
+SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
+That's normal: Kalshi's sports prices usually track the books closely.
+
+CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
+   - NBA Minnesota Timberwolves at Milwaukee Bucks: Minnesota Timberwolves to win  (Kalshi: YES on "Minnesota" @ $0.82, fair 82%, edge -0.012, WEAK (worse than fair))
+       🩹 Your side, Minnesota Timberwolves: Terrence Shannon Jr. (G) Out 🆕, Bones Hyland (G) Day-To-Day
+       🩹 Opponent, Milwaukee Bucks: Caris LeVert (G) Out, Jaime Jaquez Jr. (F) Out, Tyler Herro (G) Out 🆕, +1 more
+   - NBA San Antonio Spurs at Brooklyn Nets: San Antonio Spurs to win  (Kalshi: YES on "San Antonio" @ $0.82, fair 81%, edge -0.020, WEAK (worse than fair))
+       🩹 Your side, San Antonio Spurs: Maliq Brown (F) Day-To-Day
+   - NBA Portland Trail Blazers at Boston Celtics: Boston Celtics to win (NO on Portland Trail Blazers)  (Kalshi: NO on "Portland" @ $0.80, fair 80%, edge -0.009, WEAK (worse than fair))
+       🩹 Your side, Boston Celtics: Amari Williams (F) Out 🆕, Neemias Queta (C) Day-To-Day
+       🩹 Opponent, Portland Trail Blazers: Ja Morant (G) Out 🆕, Robert Williams III (C) Day-To-Day
+   - NBA Cleveland Cavaliers at Washington Wizards: Cleveland Cavaliers to win (NO on Washington Wizards)  (Kalshi: NO on "Washington" @ $0.78, fair 78%, edge -0.009, WEAK (worse than fair))
+       🩹 Your side, Cleveland Cavaliers: Jaylon Tyson (G) Out 🆕, Peyton Watson (G) Day-To-Day
+       🩹 Opponent, Washington Wizards: Anthony Davis (F) Out 🆕
+   - NCAA basketball St. John's Red Storm at Seton Hall Pirates: St. John's Red Storm to win  (Kalshi: YES on "St. John's" @ $0.76, fair 76%, edge -0.011, WEAK (worse than fair))
+   - NFL Houston Texans at Philadelphia Eagles: Houston Texans to win (NO on Philadelphia Eagles)  (Kalshi: NO on "Philadelphia" @ $0.76, fair 76%, edge -0.015, WEAK (worse than fair))
+       🩹 Your side, Houston Texans: Ed Ingram (G) Out 🆕, Henry To'oTo'o (LB) Out 🆕, Tommy Togiai (DT) Out 🆕, +2 more
+       🩹 Opponent, Philadelphia Eagles: Darius Cooper (WR) Out 🆕, Riq Woolen (CB) Out 🆕, Will Shipley (RB) Out 🆕, +3 more
+   - NFL Cincinnati Bengals at Indianapolis Colts: Cincinnati Bengals to win (NO on Indianapolis Colts)  (Kalshi: NO on "Indianapolis" @ $0.77, fair 75%, edge -0.027, WEAK (worse than fair))
+       🩹 Your side, Cincinnati Bengals: 🔑 Joe Burrow (QB) Questionable 🆕, Cedric Johnson (DE) Out 🆕, Swayze Bozeman (LB) Out, +5 more
+       🩹 Opponent, Indianapolis Colts: Anthony Gould (WR) Questionable 🆕, Justin Walley (CB) Questionable
+   First game starts Wed Dec 23, 4:10 PM PST.
+   Hits 18.1% of the time (about 1 in 6). Fair payout: 5.5x, so $2.00 should pay about $11.02.
+   Legs multiplied at Kalshi prices: $0.187 per $1 (pays 5.4x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 5.5x,
+   you're paying extra for the chalk. Fun money only ($2.00).
+
+BOLD: sitting out. Needs 4 games with a leg within 2 cents of fair, and at least one leg beating fair by 0.5 cents; found 0 that beat it.
+
+Closest calls (not recommended):
+  +0.004  NBA Denver Nuggets at Golden State Warriors: Golden State Warriors to win (NO on Denver Nuggets), Kalshi NO on "Denver" @ $0.46 vs fair 48.2%
+  +0.004  NBA San Antonio Spurs at New York Knicks: New York Knicks +3.5 (San Antonio Spurs doesn't win by more than 3.5), Kalshi NO on "San Antonio wins by over 3.5 points" @ $0.47 vs fair 49.1%
+  +0.001  NBA Oklahoma City Thunder at Minnesota Timberwolves: Oklahoma City Thunder +3.5 (Minnesota Timberwolves doesn't win by more than 3.5), Kalshi NO on "Minnesota wins by over 3.5 points" @ $0.47 vs fair 48.9%
+  -0.001  NCAA basketball Idaho Vandals at Arizona St Sun Devils: Idaho Vandals to win, Kalshi YES on "Idaho" @ $0.03 vs fair 3.2%
+  -0.001  NBA Philadelphia 76ers at Los Angeles Lakers: Los Angeles Lakers to win (NO on Philadelphia 76ers), Kalshi NO on "Philadelphia" @ $0.71 vs fair 72.3%
+
+Skipped:
+   1705  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1180  game more than 3 days out (--days)
+    129  game already started
+     48  no sportsbook odds for this game (not posted yet, or team names didn't match)
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Dec 26: Phoenix wins  [KXNBAGAME-26DEC26PHXDAL]
+  NBA Dec 26: Memphis wins  [KXNBAGAME-26DEC26MEMLAC]
+  NBA Dec 26: New Orleans wins  [KXNBAGAME-26DEC26NOPBKN]
+  NBA Dec 26: Utah wins  [KXNBAGAME-26DEC26INDUTA]
+  NBA Dec 26: Detroit wins  [KXNBAGAME-26DEC26DETCHI]
+  NBA Dec 26: Toronto wins  [KXNBAGAME-26DEC26TORORL]
+  NBA Dec 26: Charlotte wins  [KXNBAGAME-26DEC26CHAATL]
+  NBA Dec 26: Washington wins  [KXNBAGAME-26DEC26PORWAS]
+  ...and 1 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Paper-traded this run: CHALK. Saved in output/ and scored automatically.
+  WON  CHALK: George Mason Patriots to win (NO on Bryant Bulldogs) + Saint Mary's Gaels to win + Seattle Redhawks to win (NO on UC Davis Aggies) + Utah Utes to win + UConn Huskies to win (NO on Georgetown Hoyas) + Tennessee Tech Golden Eagles to win + UNLV Rebels to win (+1.68)
+Posted to Discord. (2 posts, Discord's size limit)
