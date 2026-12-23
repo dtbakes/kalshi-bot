@@ -5,12 +5,6 @@
 "books": 10,
 "at": "2026-12-22T23:15:48+00:00"
 },
-"KXNCAAMBGAME-26DEC22TOWSUCF-TOWS": {
-"fair": 0.1754,
-"mid": 0.185,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
 "KXNCAAFSPREAD-26DEC23ULLJVST-ULL3": {
 "fair": 0.5227,
 "mid": 0.545,
@@ -53,12 +47,6 @@
 "books": 10,
 "at": "2026-12-22T23:15:48+00:00"
 },
-"KXNCAAMBGAME-26DEC22TOWSUCF-UCF": {
-"fair": 0.8246,
-"mid": 0.825,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
 "KXNCAAFGAME-26DEC23ULLJVST-ULL": {
 "fair": 0.5908,
 "mid": 0.595,
@@ -82,18 +70,6 @@
 "mid": 0.585,
 "books": 10,
 "at": "2026-12-22T23:15:48+00:00"
-},
-"KXNCAAFGAME-26DEC22DELMOH-MOH": {
-"fair": 0.4192,
-"mid": 0.415,
-"books": 9,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAFGAME-26DEC22DELMOH-DEL": {
-"fair": 0.5808,
-"mid": 0.585,
-"books": 9,
-"at": "2026-12-22T15:45:29+00:00"
 },
 "KXNCAAFTOTAL-26DEC24WYOTULN-46": {
 "fair": 0.5186,
@@ -515,42 +491,6 @@
 "books": 4,
 "at": "2026-12-22T23:15:48+00:00"
 },
-"KXNCAAMBGAME-26DEC22CCARWM-CCAR": {
-"fair": 0.2606,
-"mid": 0.255,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAMBGAME-26DEC22CCARWM-WM": {
-"fair": 0.7394,
-"mid": 0.745,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAMBGAME-26DEC22WKUTULN-WKU": {
-"fair": 0.8069,
-"mid": 0.805,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAMBGAME-26DEC22WKUTULN-TULN": {
-"fair": 0.1931,
-"mid": 0.195,
-"books": 10,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAMBGAME-26DEC22FAIRUNH-UNH": {
-"fair": 0.3849,
-"mid": 0.385,
-"books": 9,
-"at": "2026-12-22T15:45:29+00:00"
-},
-"KXNCAAMBGAME-26DEC22FAIRUNH-FAIR": {
-"fair": 0.6151,
-"mid": 0.615,
-"books": 9,
-"at": "2026-12-22T15:45:29+00:00"
-},
 "KXNCAAMBGAME-26DEC23GTWNCONN-GTWN": {
 "fair": 0.0754,
 "mid": 0.105,
@@ -822,16 +762,16 @@
 "at": "2026-12-22T23:15:48+00:00"
 },
 "KXNCAAMBGAME-26DEC23NJITWAG-WAG": {
-"fair": 0.6392,
-"mid": 0.645,
+"fair": 0.6455,
+"mid": 0.655,
 "books": 9,
-"at": "2026-12-23T15:15:32+00:00"
+"at": "2026-12-23T15:45:30+00:00"
 },
 "KXNCAAMBGAME-26DEC23NJITWAG-NJIT": {
-"fair": 0.3608,
-"mid": 0.365,
+"fair": 0.3545,
+"mid": 0.355,
 "books": 9,
-"at": "2026-12-23T15:15:32+00:00"
+"at": "2026-12-23T15:45:30+00:00"
 },
 "KXNCAAMBSPREAD-26DEC22USFCOFC-USF3": {
 "fair": 0.5113,
