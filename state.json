@@ -1,9 +1,9 @@
 {
- "odds_credits": 128,
- "odds_credits_at": "2026-12-25T15:15:31+00:00",
- "lag_spent": 2,
+ "odds_credits": 126,
+ "odds_credits_at": "2026-12-25T15:45:31+00:00",
+ "lag_spent": 4,
  "lag_spent_on": "2026-12-25",
- "last_lag_at": "2026-12-25T15:15:31+00:00",
+ "last_lag_at": "2026-12-25T15:45:31+00:00",
  "last_run_at": "2026-12-24T23:15:43+00:00",
  "picks_attempt_at": "2026-12-24T15:15:32-08:00",
  "lag_budget_skip_at": "2026-12-25T01:45:28+00:00"
