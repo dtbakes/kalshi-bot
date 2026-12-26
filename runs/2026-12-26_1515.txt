@@ -1,0 +1,117 @@
+  NBA: 502 open Kalshi markets, 31 games in the next 3 days
+  NBA: 5 games with sportsbook odds (106 credits left this month)
+  NFL: 679 open Kalshi markets, 12 games in the next 3 days
+  NFL: 11 games with sportsbook odds (103 credits left this month)
+  NCAA basketball: 466 open Kalshi markets, 89 games in the next 3 days
+  NCAA basketball: 6 games with sportsbook odds (100 credits left this month)
+  NCAA football: 1064 open Kalshi markets, 8 games in the next 3 days
+  NCAA football: 5 games with sportsbook odds (97 credits left this month)
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 252 Kalshi sides have injury news.
+
+========================================================================
+KALSHI SPORTS PICKS  ·  2026-12-26 15:15  ·  bankroll $1,500
+========================================================================
+Compared 181 Kalshi markets with sportsbook prices.
+
+SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
+
+1. NBA  ·  Oklahoma City Thunder at Houston Rockets  ·  Sun Dec 27, 12:40 PM PST
+   BET:    Oklahoma City Thunder +8.5 (Houston Rockets doesn't win by more than 8.5)
+   Kalshi: BUY NO on "Houston wins by over 8.5 points" @ $0.47  (order book checked; still a pick up to $0.49)
+   Fair:   55.8% (sharp-book-weighted (BetOnline.ag, LowVig.ag), 8 books, books have Houston Rockets -6.5 / -7.5, moved up to 2 pt to Kalshi's line)
+   Edge:   $+0.071 per contract after Kalshi's fee
+   Injury: Your side, Oklahoma City Thunder: Jaylin Williams (F) Out
+   Injury: Opponent, Houston Rockets: Jabari Smith Jr. (F) Day-To-Day 🆕
+   Stake:  1 contracts = $0.47 + $0.02 fee = $0.49 (0.0% of bankroll; set by top of book, cap $15)
+   Payoff: win +$0.51  |  lose -$0.49  |  expected +$0.07 (+14.3%)
+   Kelly:  full Kelly 13.8% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxnbaspread-26dec27okchou   [KXNBASPREAD-26DEC27OKCHOU-HOU9]
+
+Total at risk on new SAFE picks: $0.49 (0.0% of bankroll)
+
+BEST 2  ·  the two strongest legs today  ·  2 legs from different games
+   - NBA Oklahoma City Thunder at Houston Rockets: Oklahoma City Thunder +8.5 (Houston Rockets doesn't win by more than 8.5)  (Kalshi: NO on "Houston wins by over 8.5 points" @ $0.47, fair 56%, edge +0.071, line nudged 2 pt)
+       🩹 Your side, Oklahoma City Thunder: Jaylin Williams (F) Out
+       🩹 Opponent, Houston Rockets: Jabari Smith Jr. (F) Day-To-Day 🆕
+   - NCAA basketball Syracuse Orange at Florida St Seminoles: Over 160.5 total points  (Kalshi: YES on "Over 160.5 points" @ $0.46, fair 50%, edge +0.024)
+   First game starts Sun Dec 27, 12:40 PM PST.
+   Hits 28.0% of the time (about 1 in 4). Fair payout: 3.6x, so $5.00 should pay about $17.87.
+   Legs multiplied at Kalshi prices: $0.216 per $1 (pays 4.6x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 3.6x,
+   the small edge is gone. Fun money only ($5.00).
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games  ·  BELOW THE BAR (2 real, 1 filler, 1 weak)
+   - NBA Oklahoma City Thunder at Houston Rockets: Oklahoma City Thunder +7.5 (Houston Rockets doesn't win by more than 7.5)  (Kalshi: NO on "Houston wins by over 7.5 points" @ $0.45, fair 50%, edge +0.034)
+       🩹 Your side, Oklahoma City Thunder: Jaylin Williams (F) Out
+       🩹 Opponent, Houston Rockets: Jabari Smith Jr. (F) Day-To-Day 🆕
+   - NCAA basketball Syracuse Orange at Florida St Seminoles: Over 160.5 total points  (Kalshi: YES on "Over 160.5 points" @ $0.46, fair 50%, edge +0.024)
+   - NBA Memphis Grizzlies at Los Angeles Clippers: Over 222.5 total points  (Kalshi: YES on "Over 222.5 points" @ $0.48, fair 50%, edge +0.003, FILLER)
+       🩹 Memphis Grizzlies: Quinten Post (C) Out 🆕, Lawson Lovering (C) Day-To-Day
+       🩹 Los Angeles Clippers: Darius Garland (G) Out 🆕, Isaiah Jackson (F) Out 🆕
+   - NCAA basketball Virginia Cavaliers at Clemson Tigers: Under 140.5 total points  (Kalshi: NO on "Over 140.5 points" @ $0.49, fair 51%, edge -0.001, WEAK (worse than fair))
+   First game starts Sat Dec 26, 7:40 PM PST.
+   Hits 6.4% of the time (about 1 in 16). Fair payout: 15.7x, so $5.00 should pay about $78.67.
+   Legs multiplied at Kalshi prices: $0.049 per $1 (pays 20.5x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 15.7x,
+   this one is BELOW THE BAR: for fun only, tracked on its own scoreboard line.
+
+CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
+   - NCAA football East Carolina Pirates at South Carolina Gamecocks: South Carolina Gamecocks to win  (Kalshi: YES on "South Carolina" @ $0.85, fair 85%, edge -0.011, WEAK (worse than fair))
+   - NBA Memphis Grizzlies at Los Angeles Clippers: Memphis Grizzlies to win  (Kalshi: YES on "Memphis" @ $0.77, fair 76%, edge -0.018, WEAK (worse than fair))
+       🩹 Your side, Memphis Grizzlies: Quinten Post (C) Out 🆕, Lawson Lovering (C) Day-To-Day
+       🩹 Opponent, Los Angeles Clippers: Darius Garland (G) Out 🆕, Isaiah Jackson (F) Out 🆕
+   - NFL Washington Commanders at Minnesota Vikings: Minnesota Vikings to win (NO on Washington Commanders)  (Kalshi: NO on "Washington" @ $0.76, fair 75%, edge -0.027, WEAK (worse than fair))
+       🩹 Your side, Minnesota Vikings: Kyle Van Noy (LB) Out, James Pierre (CB) Questionable
+       🩹 Opponent, Washington Commanders: Charles Omenihu (DE) Out, Quan Martin (S) Out, Treylon Burks (WR) Out, +1 more
+   - NBA Oklahoma City Thunder at Houston Rockets: Houston Rockets to win (NO on Oklahoma City Thunder)  (Kalshi: NO on "Oklahoma City" @ $0.72, fair 72%, edge -0.014, WEAK (worse than fair))
+       🩹 Your side, Houston Rockets: Jabari Smith Jr. (F) Day-To-Day 🆕
+       🩹 Opponent, Oklahoma City Thunder: Jaylin Williams (F) Out
+   - NFL Arizona Cardinals at New Orleans Saints: New Orleans Saints to win (NO on Arizona Cardinals)  (Kalshi: NO on "Arizona" @ $0.72, fair 71%, edge -0.021, WEAK (worse than fair))
+       🩹 Your side, New Orleans Saints: Anfernee Jennings (LB) Out 🆕
+       🩹 Opponent, Arizona Cardinals: 🔑 Kedon Slovis (QB) Out, Karson Sharar (LB) Out, Andrew Wingard (S) Questionable 🆕, +2 more
+   - NFL New York Giants at Detroit Lions: Detroit Lions to win (NO on New York Giants)  (Kalshi: NO on "New York G" @ $0.72, fair 71%, edge -0.025, WEAK (worse than fair))
+       🩹 Your side, Detroit Lions: Amon-Ra St. Brown (WR) Questionable 🆕, Christian Izien (S) Questionable, Devin Cochran (OT) Questionable, +3 more
+       🩹 Opponent, New York Giants: Darnell Mooney (WR) Out 🆕, Deonte Banks (CB) Out 🆕, Jon Runyan (G) Out 🆕, +1 more
+   - NCAA football Duke Blue Devils at Arizona Wildcats: Arizona Wildcats to win  (Kalshi: YES on "Arizona" @ $0.69, fair 69%, edge -0.019, WEAK (worse than fair))
+   First game starts Sat Dec 26, 5:00 PM PST.
+   Hits 12.1% of the time (about 1 in 8). Fair payout: 8.3x, so $2.00 should pay about $16.58.
+   Legs multiplied at Kalshi prices: $0.128 per $1 (pays 7.8x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 8.3x,
+   you're paying extra for the chalk. Fun money only ($2.00).
+
+Closest calls (not recommended):
+  +0.037  NBA Oklahoma City Thunder at Houston Rockets: Oklahoma City Thunder +4.5 (Houston Rockets doesn't win by more than 4.5), Kalshi NO on "Houston wins by over 4.5 points" @ $0.38 vs fair 43.4% (line nudged 2 pt, so it needs more)
+  +0.007  NCAA basketball Syracuse Orange at Florida St Seminoles: Florida St Seminoles to win (NO on Syracuse Orange), Kalshi NO on "Syracuse" @ $0.49 vs fair 51.4%
+  +0.003  NBA Memphis Grizzlies at Los Angeles Clippers: Over 222.5 total points, Kalshi YES on "Over 222.5 points" @ $0.48 vs fair 50.0%
+  -0.001  NCAA basketball Virginia Cavaliers at Clemson Tigers: Under 140.5 total points, Kalshi NO on "Over 140.5 points" @ $0.49 vs fair 50.6%
+  -0.006  NCAA football Minnesota Golden Gophers at UCF Knights: Minnesota Golden Gophers to win, Kalshi YES on "Minnesota" @ $0.39 vs fair 40.1%
+
+Skipped:
+   1058  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+    913  game more than 3 days out (--days)
+    281  game already started
+    276  no sportsbook odds for this game (not posted yet, or team names didn't match)
+      3  already have a pick of this type on this game
+      2  not a winner/spread/total market we can read
+      2  no one is selling that side right now
+
+Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
+  NBA Dec 29: San Antonio wins  [KXNBAGAME-26DEC29SASMEM]
+  NBA Dec 29: Los Angeles C wins  [KXNBAGAME-26DEC29LACIND]
+  NBA Dec 29: Portland wins  [KXNBAGAME-26DEC29BKNPOR]
+  NBA Dec 29: Sacramento wins  [KXNBAGAME-26DEC29PHISAC]
+  NBA Dec 29: Orlando wins  [KXNBAGAME-26DEC29ORLCHA]
+  NBA Dec 29: Los Angeles L wins  [KXNBAGAME-26DEC29HOULAL]
+  NBA Dec 29: Oklahoma City wins  [KXNBAGAME-26DEC29MILOKC]
+  NBA Dec 28: Minnesota wins  [KXNBAGAME-26DEC28MINDEN]
+  ...and 99 more
+
+Sportsbook odds can move before you trade. Check the Kalshi price again first.
+Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
+
+Paper-traded this run: 1 SAFE pick, BEST 2, CHALK. Tracked apart as below the bar: BOLD. Saved in output/ and scored automatically.
+  LOST BEST 2: Over 149.5 total points + Los Angeles Lakers to win (NO on Philadelphia 76ers) (-5.00)
+
+OPEN PAPER TRADES  ·  $13.49 at risk, slips included
+  Oklahoma City Thunder +8.5 (Houston Rockets doesn't win by more than 8.5)  (Oklahoma City Thunder at Houston Rockets)  NO @ $0.47, $0.49 at risk
+Posted to Discord. (2 posts, Discord's size limit)
