@@ -1,68 +1,106 @@
-  NBA: 636 open Kalshi markets, 30 games in the next 3 days
-  NBA: 9 games with sportsbook odds (47 credits left this month)
-  NFL: 749 open Kalshi markets, 1 games in the next 3 days
-  NFL: 1 games with sportsbook odds (44 credits left this month)
-  NCAA basketball: 3359 open Kalshi markets, 156 games in the next 3 days
-  NCAA basketball: 86 games with sportsbook odds (41 credits left this month)
-  NCAA football: 805 open Kalshi markets, 12 games in the next 3 days
-  NCAA football: 10 games with sportsbook odds (38 credits left this month)
-  Heads up: Only 38 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
-  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 178 Kalshi sides have injury news.
+  NBA: 444 open Kalshi markets, 31 games in the next 3 days
+  NBA: 6 games with sportsbook odds (30 credits left this month)
+  NFL: 749 open Kalshi markets, 3 games in the next 3 days
+  NFL: 2 games with sportsbook odds (27 credits left this month)
+  NCAA basketball: 2612 open Kalshi markets, 228 games in the next 3 days
+  NCAA basketball: 59 games with sportsbook odds (24 credits left this month)
+  NCAA football: 654 open Kalshi markets, 13 games in the next 3 days
+  NCAA football: 11 games with sportsbook odds (21 credits left this month)
+  Heads up: Only 21 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
+  Injury check: NBA, NCAAB, NCAAF, NFL reports read, 144 Kalshi sides have injury news.
 
 ========================================================================
-KALSHI SPORTS PICKS  ·  2026-12-29 15:15  ·  bankroll $1,500
+KALSHI SPORTS PICKS  ·  2026-12-30 15:15  ·  bankroll $1,500
 ========================================================================
-Compared 509 Kalshi markets with sportsbook prices.
+Compared 363 Kalshi markets with sportsbook prices.
 
-SAFE PICKS: none new. No Kalshi price beats the sportsbooks by 0.02 or more after fees.
-That's normal: Kalshi's sports prices usually track the books closely.
+SAFE PICKS  ·  each has an edge over the sportsbooks, sized with 0.25x Kelly
+
+1. NCAA basketball  ·  Richmond Spiders at George Mason Patriots  ·  Wed Dec 30, 4:00 PM PST
+   BET:    Under 144.5 total points
+   Kalshi: BUY NO on "Over 144.5 points" @ $0.45  (order book checked; only at this price or lower)
+   Fair:   49.2% (Pinnacle-weighted, 4 books, exact line)
+   Edge:   $+0.025 per contract after Kalshi's fee
+   Stake:  37 contracts = $16.65 + $0.65 fee = $17.30 (1.2% of bankroll; set by kelly, cap $30)
+   Payoff: win +$19.70  |  lose -$17.30  |  expected +$0.91 (+5.3%)
+   Kelly:  full Kelly 4.7% of bankroll, you bet 0.25x of that
+   https://kalshi.com/markets/kxncaambtotal-26dec30richgmu   [KXNCAAMBTOTAL-26DEC30RICHGMU-145]
+
+Total at risk on new SAFE picks: $17.30 (1.2% of bankroll)
+
+BEST 2  ·  the two strongest legs today  ·  2 legs from different games
+   - NCAA basketball Richmond Spiders at George Mason Patriots: Under 144.5 total points  (Kalshi: NO on "Over 144.5 points" @ $0.45, fair 49%, edge +0.025)
+   - NCAA basketball UConn Huskies at Butler Bulldogs: Butler Bulldogs +8.5 (UConn Huskies doesn't win by more than 8.5)  (Kalshi: NO on "UConn wins by over 8.5 points" @ $0.48, fair 52%, edge +0.019)
+   First game starts Wed Dec 30, 4:00 PM PST.
+   Hits 25.4% of the time (about 1 in 4). Fair payout: 3.9x, so $5.00 should pay about $19.67.
+   Legs multiplied at Kalshi prices: $0.216 per $1 (pays 4.6x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 3.9x,
+   the small edge is gone. Fun money only ($5.00).
+
+BOLD  ·  just for fun, a long shot  ·  4 legs from different games
+   - NCAA basketball Richmond Spiders at George Mason Patriots: Under 144.5 total points  (Kalshi: NO on "Over 144.5 points" @ $0.45, fair 49%, edge +0.025)
+   - NCAA basketball UConn Huskies at Butler Bulldogs: Butler Bulldogs +8.5 (UConn Huskies doesn't win by more than 8.5)  (Kalshi: NO on "UConn wins by over 8.5 points" @ $0.48, fair 52%, edge +0.019)
+   - NCAA basketball Colorado St Rams at Wisconsin Badgers: Colorado St Rams +10.5 (Wisconsin Badgers doesn't win by more than 10.5)  (Kalshi: NO on "Wisconsin wins by over 10.5 points" @ $0.46, fair 48%, edge +0.005)
+   - NCAA basketball Middle Tennessee Blue Raiders at Jacksonville St Gamecocks: Under 139.5 total points  (Kalshi: NO on "Over 139.5 points" @ $0.48, fair 50%, edge +0.004, FILLER)
+   First game starts Wed Dec 30, 4:00 PM PST.
+   Hits 6.2% of the time (about 1 in 16). Fair payout: 16.2x, so $5.00 should pay about $81.20.
+   Legs multiplied at Kalshi prices: $0.048 per $1 (pays 21.0x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 16.2x,
+   you're paying extra for the fun. Fun money only ($5.00).
 
 CHALK  ·  the day's biggest favorites, no edge claimed  ·  7 legs from different games
-   - NCAA basketball South Dakota St Jackrabbits at Nevada Wolf Pack: Nevada Wolf Pack to win (NO on South Dakota St Jackrabbits)  (Kalshi: NO on "South Dakota St." @ $0.95, fair 95%, edge -0.007, WEAK (worse than fair))
-   - NCAA basketball Omaha Mavericks at Kansas St Wildcats: Kansas St Wildcats to win  (Kalshi: YES on "Kansas St." @ $0.95, fair 95%, edge -0.008, WEAK (worse than fair))
-   - NCAA basketball Southern Illinois Salukis at Arizona St Sun Devils: Arizona St Sun Devils to win (NO on Southern Illinois Salukis)  (Kalshi: NO on "Southern Illinois" @ $0.96, fair 94%, edge -0.020, WEAK (worse than fair))
-   - NCAA basketball Chicago St Cougars at Northwestern Wildcats: Northwestern Wildcats to win  (Kalshi: YES on "Northwestern" @ $0.93, fair 93%, edge -0.009, WEAK (worse than fair))
-   - NCAA basketball Denver Pioneers at Colorado Buffaloes: Colorado Buffaloes to win (NO on Denver Pioneers)  (Kalshi: NO on "Denver" @ $0.91, fair 92%, edge -0.000, WEAK (worse than fair))
-   - NCAA basketball Princeton Tigers at Saint Mary's Gaels: Saint Mary's Gaels to win  (Kalshi: YES on "Saint Mary's" @ $0.92, fair 91%, edge -0.014, WEAK (worse than fair))
-   - NCAA football BYU Cougars at Georgia Bulldogs: Georgia Bulldogs to win  (Kalshi: YES on "Georgia" @ $0.87, fair 88%, edge +0.000)
-   First game starts Tue Dec 29, 5:00 PM PST.
-   Hits 57.2% of the time (about 1 in 2). Fair payout: 1.7x, so $2.00 should pay about $3.50.
-   Legs multiplied at Kalshi prices: $0.587 per $1 (pays 1.7x).
-   Build it as a combo on Kalshi and compare: if Kalshi pays less than 1.7x,
+   - NCAA basketball East Carolina Pirates at Memphis Tigers: Memphis Tigers to win  (Kalshi: YES on "Memphis" @ $0.94, fair 94%, edge -0.007, WEAK (worse than fair))
+   - NCAA football BYU Cougars at Georgia Bulldogs: Georgia Bulldogs to win  (Kalshi: YES on "Georgia" @ $0.88, fair 88%, edge -0.009, WEAK (worse than fair))
+   - NCAA basketball Wright St Raiders at Cleveland St Vikings: Wright St Raiders to win (NO on Cleveland St Vikings)  (Kalshi: NO on "Cleveland St." @ $0.86, fair 87%, edge -0.003, WEAK (worse than fair))
+   - NCAA basketball Colorado St Rams at Wisconsin Badgers: Wisconsin Badgers to win  (Kalshi: YES on "Wisconsin" @ $0.85, fair 84%, edge -0.014, WEAK (worse than fair))
+   - NBA Boston Celtics at Chicago Bulls: Boston Celtics to win  (Kalshi: YES on "Boston" @ $0.84, fair 84%, edge -0.014, WEAK (worse than fair))
+       🩹 Your side, Boston Celtics: Devin Carter (G) Out 🆕
+   - NFL Baltimore Ravens at Cincinnati Bengals: Cincinnati Bengals to win  (Kalshi: YES on "Cincinnati" @ $0.84, fair 83%, edge -0.016, WEAK (worse than fair))
+       🩹 Your side, Cincinnati Bengals: Cedric Johnson (DE) Out 🆕, Dalton Risner (G) Out 🆕, Dax Hill (CB) Out 🆕, +2 more
+       🩹 Opponent, Baltimore Ravens: Chidobe Awuzie (CB) Out 🆕, Kyle Hamilton (S) Out 🆕, Marlon Humphrey (CB) Out 🆕, +1 more
+   - NCAA basketball La Salle Explorers at Dayton Flyers: Dayton Flyers to win (NO on La Salle Explorers)  (Kalshi: NO on "La Salle" @ $0.82, fair 82%, edge -0.008, WEAK (worse than fair))
+   First game starts Wed Dec 30, 4:00 PM PST.
+   Hits 34.4% of the time (about 1 in 3). Fair payout: 2.9x, so $2.00 should pay about $5.81.
+   Legs multiplied at Kalshi prices: $0.350 per $1 (pays 2.9x).
+   Build it as a combo on Kalshi and compare: if Kalshi pays less than 2.9x,
    you're paying extra for the chalk. Fun money only ($2.00).
 
-BOLD: sitting out. Needs 4 games with a leg within 2 cents of fair, and at least one leg beating fair by 0.5 cents; found 0 that beat it.
-
 Closest calls (not recommended):
-  +0.009  NCAA basketball Colorado St Rams at Wisconsin Badgers: Colorado St Rams to win, Kalshi YES on "Colorado St." @ $0.18 vs fair 20.0%
-  +0.004  NCAA basketball Southern Illinois Salukis at Arizona St Sun Devils: Southern Illinois Salukis to win (NO on Arizona St Sun Devils), Kalshi NO on "Arizona St." @ $0.05 vs fair 5.7%
-  +0.003  NCAA basketball UT Rio Grande Valley Vaqueros at Arkansas Razorbacks: UT Rio Grande Valley Vaqueros to win, Kalshi YES on "UT Rio Grande Valley" @ $0.02 vs fair 2.4%
-  +0.003  NCAA basketball Pacific Tigers at Utah State Aggies: Pacific Tigers to win (NO on Utah State Aggies), Kalshi NO on "Utah St." @ $0.03 vs fair 3.5%
-  +0.003  NCAA basketball Chattanooga Mocs at Western Carolina Catamounts: Under 147.5 total points, Kalshi NO on "Over 147.5 points" @ $0.48 vs fair 50.0%
+  +0.019  NCAA basketball UConn Huskies at Butler Bulldogs: Butler Bulldogs +8.5 (UConn Huskies doesn't win by more than 8.5), Kalshi NO on "UConn wins by over 8.5 points" @ $0.48 vs fair 51.7%
+  +0.014  NCAA basketball Tennessee St Tigers at Southern Indiana Screaming Eagles: Southern Indiana Screaming Eagles to win (NO on Tennessee St Tigers), Kalshi NO on "Tennessee St." @ $0.23 vs fair 25.6%
+  +0.005  NCAA basketball Colorado St Rams at Wisconsin Badgers: Colorado St Rams +10.5 (Wisconsin Badgers doesn't win by more than 10.5), Kalshi NO on "Wisconsin wins by over 10.5 points" @ $0.46 vs fair 48.3%
+  +0.004  NCAA basketball Middle Tennessee Blue Raiders at Jacksonville St Gamecocks: Under 139.5 total points, Kalshi NO on "Over 139.5 points" @ $0.48 vs fair 50.2%
+  +0.004  NCAA football Memphis Tigers at Louisiana Tech Bulldogs: Louisiana Tech Bulldogs to win, Kalshi YES on "Louisiana Tech" @ $0.20 vs fair 21.5%
 
 Skipped:
-   2870  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
-   1202  game more than 3 days out (--days)
-    668  no sportsbook odds for this game (not posted yet, or team names didn't match)
-    299  game already started
+   1947  fewer than 2 sportsbooks at or near Kalshi's line (Kalshi lists many alternate lines)
+   1071  no sportsbook odds for this game (not posted yet, or team names didn't match)
+    765  game more than 3 days out (--days)
+    313  game already started
 
 Games on Kalshi with no sportsbook match (send these to Claude if a real game is missing):
-  NBA Jan 01: Utah wins  [KXNBAGAME-27JAN01BOSUTA]
-  NBA Jan 01: Philadelphia wins  [KXNBAGAME-27JAN01PHIMIL]
-  NBA Jan 01: Toronto wins  [KXNBAGAME-27JAN01LACTOR]
-  NBA Jan 01: Orlando wins  [KXNBAGAME-27JAN01ORLDET]
-  NBA Jan 01: Washington wins  [KXNBAGAME-27JAN01SASWAS]
-  NBA Dec 31: Phoenix wins  [KXNBAGAME-26DEC31NYKPHX]
-  NBA Jan 01: Houston wins  [KXNBAGAME-27JAN01DALHOU]
-  NBA Dec 31: Oklahoma City wins  [KXNBAGAME-26DEC31MIAOKC]
-  ...and 90 more
+  NBA Jan 02: Utah wins  [KXNBAGAME-27JAN02UTAOKC]
+  NBA Jan 02: New Orleans wins  [KXNBAGAME-27JAN02MIANOP]
+  NBA Jan 02: Sacramento wins  [KXNBAGAME-27JAN02SACPHX]
+  NBA Jan 02: New York wins  [KXNBAGAME-27JAN02NYKDEN]
+  NBA Jan 02: Dallas wins  [KXNBAGAME-27JAN02DALATL]
+  NBA Jan 02: Minnesota wins  [KXNBAGAME-27JAN02MININD]
+  NBA Jan 02: Cleveland wins  [KXNBAGAME-27JAN02CLECHA]
+  NBA Jan 02: Golden State wins  [KXNBAGAME-27JAN02BKNGSW]
+  ...and 194 more
 
 Sportsbook odds can move before you trade. Check the Kalshi price again first.
 Research only, not financial advice. Fair prices come from sportsbook consensus, which is sharp but not perfect, and a small edge loses often. Never risk money you can't afford to lose.
 
-Paper-traded this run: CHALK. Saved in output/ and scored automatically.
-  LOST BOLD ⚠️: Over 159.5 total points + Duke Blue Devils +6.5 (Arizona Wildcats doesn't win by more than 6.5) + Under 220.5 total points + Cleveland Cavaliers to win (NO on Washington Wizards) (-5.00)
+Paper-traded this run: 1 SAFE pick, BEST 2, BOLD, CHALK. Saved in output/ and scored automatically.
+  LOST BEST 2: Oklahoma City Thunder +8.5 (Houston Rockets doesn't win by more than 8.5) + Over 160.5 total points (-5.00)
+  WON  BEST 2: San Francisco Dons to win (NO on Yale Bulldogs) + Loyola Marymount Lions to win (+10.64)
+  LOST BOLD: San Francisco Dons to win (NO on Yale Bulldogs) + Loyola Marymount Lions to win + Louisville Cardinals +10.5 (Auburn Tigers doesn't win by more than 10.5) + Over 47.5 total points (-5.00)
+  WON  CHALK: Kansas St Wildcats to win + Mississippi St Bulldogs to win + Nevada Wolf Pack to win (NO on South Dakota St Jackrabbits) + Arizona St Sun Devils to win + Colorado Buffaloes to win + Washington Huskies to win + Saint Mary's Gaels to win (+0.99)
+
+OPEN PAPER TRADES  ·  $31.30 at risk, slips included
+  Under 144.5 total points  (Richmond Spiders at George Mason Patriots)  NO @ $0.45, $17.30 at risk
 
 Problems this run:
-  - Only 38 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
-Posted to Discord.
+  - Only 21 sportsbook-odds credits left this month. A run uses 3 per league (up to 12); --leagues nba,nfl uses fewer.
+Posted to Discord. (2 posts, Discord's size limit)
